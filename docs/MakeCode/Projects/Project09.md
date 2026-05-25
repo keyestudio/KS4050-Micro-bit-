@@ -83,27 +83,31 @@ At the same time, the rotation of the fan on the 130 motor module can be control
 
 **Brief explanation:**
 
-① Initialize OLED pixels, clear the OLED. The 5×5LED matrix shows ![Img](./media/ab3.png). Define the initial values of variables UV, Rain, Temperature, Light, Sound and pm2.5_dust to 0.
+① Initialize OLED pixels, clear the OLED. The 5×5LED matrix shows ![Img](./media/ab3.png). Define the initial values of variables Total_Sound, Sample_Num, Threshold_Value, Final_Volume, UV, Rain, Temperature, Light、Sound, and pm2.5_dust to 0.
 
 ![Img](./media/cou42.png)
 
-② Read the values of light intensity, sound volume, temperature, ultraviolet, rain volume and PM2.5 dust concentration.
+② The intensity of the sound after filtering.
+
+![Img](./media/cou43-1.png)
+
+③ Read the values of light intensity, sound volume, temperature, ultraviolet, rain volume and PM2.5 dust concentration.
 
 ![Img](./media/cou43.png)
 
-③ Judgement statement: if()...else...
+④ Judgement statement: if()...else...
 
 Press the button A on the micro:bit board, and the motor will drive the fan to work. Otherwise, the fan will not rotate.
 
 ![Img](./media/cou44.png)
 
-④ Judgement statement: if()...else...
+⑤ Judgement statement: if()...else...
 
 Press the button B on the micro:bit board, and the atomization module will spray water mist. Otherwise, it will not work.
 
 ![Img](./media/cou440.png)
 
-⑤ Display the values of ultraviolet, temperature, rain volume, light intensity, sound volume and PM2.5 dust concentration on the OLED.
+⑥ Display the values of ultraviolet, temperature, rain volume, light intensity, sound volume and PM2.5 dust concentration on the OLED.
 
 ![Img](./media/cou45.png)
 
@@ -121,9 +125,11 @@ Blow air (or make a very loud noise) into the microphone on the Microbit board (
 
 When button A on the micro: bit board is pressed, the fan on the motor module rotates. When button B on the board is pressed, the atomization module sprays water mist.
 
-⚠️ <span style="color: rgb(255, 76, 65);">Special reminder:</span> Sometimes the external power supply voltage may be insufficient. In such cases, it might be necessary to press the button twice on the micro: bit board before the fan starts to rotate or the misting module begins to spray water mist.
+⚠️ <span style="color: rgb(255, 76, 65);">**Special reminder:**</span> Sometimes the external power supply voltage may be insufficient. In such cases, it might be necessary to press the button twice on the micro: bit board before the fan starts to rotate or the misting module begins to spray water mist.
 
 ![Img](./media/dongtu-9.gif)
+
+⚠️ <span style="color: rgb(255, 76, 65);">**Special Note: If the data displayed on the OLED screen experiences intermittent freezing, this is because multiple sensor modules are working together, resulting in insufficient voltage and current. Please press the reset button on the back of the Micro:bit motherboard.**</span>
 
 ⚠️ **Note: The building blocks in the experiment are not included in this kit.**
 
