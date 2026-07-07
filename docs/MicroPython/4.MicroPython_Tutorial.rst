@@ -2,7 +2,6 @@
 4. MicroPython_Tutorial
 =========
 
-
 4.1 Resource Download
 =========
 
@@ -20,10 +19,8 @@
 
     MU_development_environment
 
-
 4.3 Projects
 =========
-
 
 .. toctree::
     :maxdepth: 1
@@ -42,13 +39,10 @@
 4.4 Troubleshooting
 =========
 
-
 .. toctree::
     :maxdepth: 1
 
     Troubleshooting
     
-
-
 
     

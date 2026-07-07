@@ -92,7 +92,7 @@ The LED matrix of micro:bit board contains 25 LEDs in a grid. We can control a c
 ```Python
 '''
 Theme: Solar ultraviolet detector
-Function: OLED displays the intensity of ultraviolet rays and the ultraviolet sensor controls the 5*5 dot matrix and speaker
+Function: OLED displays the intensity of ultraviolet rays and the ultraviolet sensor controls the 5×5 dot matrix and speaker
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''

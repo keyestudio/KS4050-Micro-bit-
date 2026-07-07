@@ -88,7 +88,7 @@ The PM2.5 dust sensor comes with a GP2Y1014AU0F chip to effectively detect extre
 ```Python
 '''
 Theme: PM2.5 dust detection
-Function: OLED displays the amount of PM2.5 dust and the PM2.5 dust sensor controls the micro:bit 5*5 dot matrix, speaker and atomization module
+Function: OLED displays the amount of PM2.5 dust and the PM2.5 dust sensor controls the micro:bit 5×5 dot matrix, speaker and atomization module
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''

@@ -16,7 +16,7 @@ When the indoor temperature exceeds the pre-set standard value, the smart fan wi
 
 ![Img](./media/j501.png)
 
-The micro:bit main board is actually not equipped with a temperature sensor, but uses nNFR52833 chip for temperature detection. Therefore, the detected value is much closer to the temperature of the processor, so there maybe deviation from the ambient value.
+The micro:bit main board is actually not equipped with a dedicated temperature sensor, but uses the nRF52833 chip for temperature detection. Therefore, the detected value is much closer to the temperature of the processor, so there may be some deviation from the ambient value.
 
 Its detection range is -40 ~ 105℃.
 
@@ -26,7 +26,7 @@ Its detection range is -40 ~ 105℃.
 
 OLED technology has significant advantages of rich color performance, high contrast and wide perspective, providing clear and vivid pictures, especially outstanding in black.
 
-Each pixel of the OLED display emits light itself without backlight, so it consumes relatively low power. With small size(0.9 inches), high resolution(128*96 pixels) and low power consumption, it is very suitable for wearable devices.
+Each pixel of the OLED display emits light itself without a backlight, so it consumes relatively low power. With its small size (0.96 inches), high resolution (128×64 pixels) and low power consumption, it is very suitable for wearable devices.
 
 ⚠️ **Note:** In this project, the OLED display module connects the SDA interface to pin P20 and SCL to pin P19.
 
@@ -182,16 +182,16 @@ add_text(13, 0, str(Temperature) + " C")  # Display temperature in the correspon
 
 ⑤ Judgement statement: if()...else...
 
-When the temperature detected by the sensor is greater than or equal to 28℃, the OLED displays “Fan on”, and the fan rotates. Otherwise, the OLED shows “Fan off”and the fan does not work.
+When the temperature detected by the sensor is greater than or equal to 28℃, the OLED displays "Fan on", and the fan rotates. Otherwise, the OLED shows "Fan off" and the fan does not work.
 
 ```Python
-if Temperature > 28:  # when Temperature > 28℃, fan rotates
+if Temperature >= 28:  # when Temperature >= 28℃, fan rotates
    add_text(0, 2, "Fan on")  # Display the character string in the corresponding position of OLED
-   pin2.write_analog(500)  # set P10 pin to analog 500
+   pin2.write_analog(500)  # set P2 pin to analog 500
    pin16.write_analog(0)  # set P16 pin to analog 0
 else:  # or fan does not work
    add_text(0, 2, "Fan off")  # Display the character string in the corresponding position of OLED
-   pin2.write_analog(0)  # set P10 pin to analog 0
+   pin2.write_analog(0)  # set P2 pin to analog 0
    pin16.write_analog(0)  # set P16 pin to analog 0
 ```
 

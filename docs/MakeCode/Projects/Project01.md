@@ -16,7 +16,7 @@ When the indoor temperature exceeds the pre-set standard value, the smart fan wi
 
 ![Img](./media/j501.png)
 
-The micro:bit main board is actually not equipped with a temperature sensor, but uses nNFR52833 chip for temperature detection. Therefore, the detected value is much closer to the temperature of the processor, so there maybe deviation from the ambient value.
+The micro:bit main board is actually not equipped with a dedicated temperature sensor, but uses the nRF52833 chip for temperature detection. Therefore, the detected value is much closer to the temperature of the processor, so there may be some deviation from the ambient value.
 
 Its detection range is -40 ~ 105℃.
 
@@ -26,7 +26,7 @@ Its detection range is -40 ~ 105℃.
 
 OLED technology has significant advantages of rich color performance, high contrast and wide perspective, providing clear and vivid pictures, especially outstanding in black.
 
-Each pixel of the OLED display emits light itself without backlight, so it consumes relatively low power. With small size(0.9 inches), high resolution(128*96 pixels) and low power consumption, it is very suitable for wearable devices.
+Each pixel of the OLED display emits light itself without a backlight, so it consumes relatively low power. With its small size (0.96 inches), high resolution (128×64 pixels) and low power consumption, it is very suitable for wearable devices.
 
 ⚠️ **Note:** In this project, the OLED display module connects the SDA interface to pin P20 and SCL to pin P19.
 
@@ -117,7 +117,7 @@ There are two control modes: by high and low level (controlling rotation and sto
 
 **Brief explanation:**
 
-① Initialize OLED pixels, clear the OLED, and the Microbit 5*5LED dot matrix shows ![Img](./media/ab3.png).
+① Initialize OLED pixels, clear the OLED, and the Micro:bit 5×5 LED dot matrix shows ![Img](./media/ab3.png).
 
 ![Img](./media/cou00.png)
 

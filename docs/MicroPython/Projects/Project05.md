@@ -74,7 +74,7 @@ The X, Y, and Z directions corresponding to the accelerometer are shown below:
 ```Python
 '''
 Theme: Earthquake detection alarm
-Function: OLEDn displays information related to earthquake intensity and the microbit accelerometer controls a 5*5 dot matrix and speaker.
+Function: OLED displays information related to earthquake intensity and the microbit accelerometer controls a 5×5 dot matrix and speaker.
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''

@@ -70,7 +70,7 @@ Micro: Bit board boasts an built-in speaker, which makes sound to the programs e
 ```Python
 '''
 Theme: Light intensity detector
-Function: OLED displays the light intensity and the microbit light sensor controls the 5*5 dot matrix and speaker
+Function: OLED displays the light intensity and the microbit light sensor controls the 5×5 dot matrix and speaker
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''

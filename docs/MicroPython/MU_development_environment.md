@@ -90,9 +90,7 @@ MU main interface:
 
 ⚠️ **Note:** Here we demonstrate how to use it on Windows system (as a reference for MacOSX and Linux).
 
-Set “**Mode**” to BBC micro:bit when used for the first time.
-
-Open MU, click the “**Mode**” to select “**BBC micro：bit**”, and then click “**OK**”.
+Open MU, click the "**Mode**" to select "**BBC micro:bit**", and then click "**OK**".
 
 ![Img](./media/A022.png)
 
@@ -158,7 +156,7 @@ Reference: [https://codewith.mu/en/tutorials/1.0/files](https://codewith.mu/en/t
 
 ![Img](./media/AB12.png)
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Note:</span> After importing libraries, click “**Flash**” to download the .py code file to micro:bit board. If the on-board 5*5 LED matrix shows the error, you need to re-load these libraries.**
+⚠️ **<span style="color: rgb(255, 76, 65);">Note:</span> After importing libraries, click “**Flash**” to download the .py code file to micro:bit board. If the on-board 5×5 LED matrix shows the error, you need to re-load these libraries.**
 
 ## 4.5 Load Code to MU
 
@@ -190,7 +188,7 @@ Loaded:
 
 ![Img](./media/A354.png)
 
-## 4.6 Download Code to Mciro:bit
+## 4.6 Download Code to Micro:bit
 
 ⚠️ **Note:** After uploading a code to the micro:bit board, the original content will be overwritten, so it needs to be re-imported the next time you use it.
 
@@ -206,7 +204,7 @@ After downloading, **power on via micro USB cable**, and the on-board 5×5 LED m
 
 ![Img](./media/A22.png)
 
-⚠️ **Note:** If the code includes errors, it can also be downloaded to micro: bit, but it does not work properly.
+⚠️ **Note:** If the code includes errors, it can also be downloaded to micro:bit, but it does not work properly.
 
 For example, when sleep() is wrongly written to sleeps(), click “**Flash**” to download the code to the board, and the 5×5 LED matrix may show error message and incorrect line number.
 

@@ -102,7 +102,7 @@ Detailed step:
 
 ### 3.2.3.1 Import Code
 
-Here we take “**heatbeat**” project as an example to introduce how to import code to MakeCode.
+Here we take the "**heartbeat**" project as an example to introduce how to import code to MakeCode.
 
 ![Img](./media/Animation-2.gif)
 
@@ -228,11 +228,11 @@ Or directly drag “**.hex**” into MICROBIT.
 
 ![Img](./media/A345.png)
 
-② After uploading the code to micro: bit board, the on-board 5 x 5 LED matrix shows ![Img](./media/A903.png) and ![Img](./media/A910.png) in a loop.
+② After uploading the code to micro:bit board, the on-board 5×5 LED matrix shows ![Img](./media/A903.png) and ![Img](./media/A910.png) in a loop.
 
 ![Img](./media/A22.png)
 
-⚠️ **Tip 1:** For Windows 10 system, you can also choose MackCode Windows 10 APP. Click to [Get Windows 10 App](https://apps.microsoft.com/detail/9nmqdq2xzkwk?hl=en-gb&gl=CN) for programming, and then just click “**Download**” to save code in micro:bit board.
+⚠️ **Tip 1:** For Windows 10 system, you can also choose the MakeCode Windows 10 App. Click to [Get Windows 10 App](https://apps.microsoft.com/detail/9nmqdq2xzkwk?hl=en-gb&gl=CN) for programming, and then just click “**Download**” to save code in micro:bit board.
 
 ⚠️ **Tip 2:** Each time you program, the MICROBIT disk will automatically pop up and return, but the hexadecimal(**.hex**) file you have copied to it will not be displayed. The board only receives and runs the latest uploaded file(**.hex**) but will not store it!
 
