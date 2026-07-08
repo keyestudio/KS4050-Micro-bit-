@@ -1,40 +1,40 @@
 ## 3.2.1 About MakeCode
 
-⚠️ **Le seguenti istruzioni sono applicate per il sistema Windows (nel browser Google Chrome o Microsoft Edge) ma possono servire anche come riferimento se si utilizza un sistema diverso.**
+⚠️ **以下の手順は Windows システム（Google Chrome または Microsoft Edge ブラウザ）向けに適用されますが、他のシステムを使用している場合の参考にもなります。**
 
-**Programmazione MakeCode:**
+**MakeCode プログラミング：**
 
-Aprire la versione online di Makecode: [https://makecode.microbit.org/](https://makecode.microbit.org/)
+オンライン版 Makecode を開きます: [https://makecode.microbit.org/](https://makecode.microbit.org/)
 
 MakeCode:
 
 ![Img](./media/A637.png)
 
-Nell'area di editing del codice ci sono sempre due blocchi, “**on start**” e “**forever**”. **Dopo l'accensione/reset, il codice in “on start” viene eseguito una volta, mentre quello in “forever” viene eseguito in loop.**
+コード編集領域には常に 2 つのブロック「**on start**」と「**forever**」があります。**電源投入／リセット後、“on start” の中のコードは一度だけ実行され、“forever” の中のコードはループして実行されます。**
 
-Cliccare “**JS JavaScript**” per visualizzare il linguaggio JavaScript.
+「**JS JavaScript**」をクリックして JavaScript 言語を確認します。
 
 ![Img](./media/A754.png)
 
-Cliccare la freccia per passare al linguaggio “**Python**”.
+矢印をクリックして「**Python**」言語に切り替えます。
 
 ![Img](./media/A814.png)
 
-**Seleziona la lingua dell'interfaccia:**
+**インターフェイスの言語を選択：**
 
 ![Img](./media/Animation-3.gif)
 
-Passaggi dettagliati:
+詳細手順：
 
-(1) Cliccare impostazioni:
+(1) settings をクリック：
 
 ![Img](./media/A301.png)
 
-(2) Cliccare “Language”:
+(2) 「Language」をクリック：
 
 ![Img](./media/A302.png)
 
-(3) Selezionare la lingua preferita. Qui impostiamo “English”.
+(3) 自分の使いやすい言語を選択します。ここでは「English」に設定します。
 
 ![Img](./media/A303.png)
 
@@ -42,59 +42,59 @@ Passaggi dettagliati:
 
 ### 3.2.2.1 Add an Extension
 
-⚠️ **Forniamo i file di codice esadecimale (.hex) di ciascun progetto. È possibile importarli direttamente in MakeCode o costruire i blocchi di codice manualmente. Per quest'ultimo metodo, è necessario aggiungere i file delle librerie.**
+⚠️ **各プロジェクトの hexadecimal コードファイル（.hex）を提供しています。これを直接 MakeCode にインポートするか、コードブロックを手動で作成してください。手動で作成する場合はライブラリファイルを追加する必要があります。**
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Nota:</span>** Cercare questo link nella pagina delle estensioni: `https://github.com/keyestudio/pxt-environment-kit-master`
+⚠️ **<span style="color: rgb(255, 76, 65);">注意：</span>** 拡張機能ページで次のリンクを検索してください: `https://github.com/keyestudio/pxt-environment-kit-master`
 
 ![Img](./media/Animation-4.gif)
 
-Passaggi dettagliati:
+詳細手順：
 
-1\. Open MakeCode and click ![Img](./media/A806.png)(settings) to enter “**Extensions**”.
+1\. MakeCode を開き、![Img](./media/A806.png)(settings) をクリックして「**Extensions**」に入ります。
 
 ![Img](./media/A842.png)
 
-Oppure cliccare “**Extensions**” sotto **Advanced**.
+または、**Advanced** の上にある「**Extensions**」をクリックします。
 
 ![Img](./media/A900.png)
 
-2\. Cercare le parole chiave o il link GitHub dell'estensione che si desidera caricare.
+2\. 読み込みたい拡張機能のキーワードまたは GitHub リンクを検索します。
 
 ![Img](./media/A909.png)
 
-3\. Qui cercare: `https://github.com/keyestudio/pxt-environment-kit-master`. Cliccare ![Img](./media/A3257.png) e vedrete “**Environment-and-Science**”
+3\. ここでは `https://github.com/keyestudio/pxt-environment-kit-master` を検索します。![Img](./media/A3257.png) をクリックすると「**Environment-and-Science**」が表示されます。
 
 ![Img](./media/A306.png)
 
-4\. Caricarla.
+4\. 読み込みます。
 
 ![Img](./media/A3316.png)
 
-5\. Caricata:
+5\. 読み込まれました：
 
 ![Img](./media/A335.png)
 
 ### 3.2.2.2 Update/Delete Extensions
 
-⚠️ **In condizioni normali, una volta aggiunte le estensioni non è necessario eliminarle. La seguente parte serve solo per imparare come rimuovere estensioni non necessarie.**
+⚠️ **通常は拡張機能を追加した後に削除する必要はありません。以下は不要な拡張機能を削除する方法を学ぶための手順です。**
 
 ![Img](./media/Animation-4.gif)
 
-Passaggio dettagliato:
+詳細手順：
 
-1\. Cliccare “**JavaScript**” per passare al codice testuale.
+1\. 「**JavaScript**」をクリックしてテキストコードに切り替えます。
 
 ![Img](./media/A724.png)
 
-2\. Cliccare “**Explorer**”.
+2\. 「**Explorer**」をクリックします。
 
 ![Img](./media/A749.png)
 
-3\. Trovare “**Environment-and-Science**” e cliccare ![Img](./media/A813.png) per eliminarla.
+3\. 「**Environment-and-Science**」を見つけ、![Img](./media/A813.png) をクリックして削除します。
 
 ![Img](./media/A824.png)
 
-4\. “**Remove it**”.
+4\. 「**Remove it**」。
 
 ![Img](./media/A727.png)
 
@@ -102,136 +102,136 @@ Passaggio dettagliato:
 
 ### 3.2.3.1 Import Code
 
-Qui prendiamo il progetto "**heartbeat**" come esempio per introdurre come importare codice in MakeCode.
+ここでは「**heartbeat**」プロジェクトを例に、MakeCode へコードをインポートする方法を紹介します。
 
 ![Img](./media/Animation-2.gif)
 
-Passaggi dettagliati:
+詳細手順：
 
-1\. Collegare la scheda al computer tramite cavo USB.
+1\. USB ケーブルでボードをコンピュータに接続します。
 
 ![Img](./media/A800.png)
 
-Se il LED rosso sul retro della scheda è acceso, significa che la scheda è alimentata. Quando il computer comunica con la scheda principale tramite il cavo USB, il LED giallo su di essa lampeggia.
+ボード裏面の赤い LED が点灯していれば電源が供給されています。コンピュータが USB ケーブルを通じてメインボードと通信すると、黄の LED が点滅します。
 
-La scheda micro:bit apparirà quindi sul computer come un driver chiamato “MICROBIT”. Si noti che non è un normale disco USB come mostrato sotto.
+その後、micro:bit ボードはコンピュータ上で「MICROBIT」というドライブとして表示されます。これは下図のような通常の USB ディスクではないことに注意してください。
 
 ![Img](./media/A849.png)
 
-2\. Aprire la versione Web di MakeCode o l'APP per Windows 10 per programmare, e cliccare “**Import**”.
+2\. Web 版の MakeCode または Windows 10 アプリを開いてプログラミングし、「**Import**」をクリックします。
 
 ![Img](./media/A956.png)
 
-3\. “**Import File...**”
+3\. 「**Import File...**」
 
 ![Img](./media/A042.png)
 
-4\. “**Choose File**”.
+4\. 「**Choose File**」。
 
 ![Img](./media/A06.png)
 
-5\. Scegliere il file di codice che si desidera aprire. Qui scegliamo “**heartbeat.hex**”.
+5\. 開きたいコードファイルを選択します。ここでは「**heartbeat.hex**」を選びます。
 
 ![Img](./media/A28.png)
 
-6\. “**Go ahead √**” per importarlo in MakeCode.
+6\. 「**Go ahead √**」で MakeCode にインポートします。
 
 ![Img](./media/A149.png)
 
-Inoltre, è possibile trascinare direttamente il file in MakeCode.
+また、ファイルを直接 MakeCode にドラッグすることもできます。
 
 ![Img](./media/A202.png)
 
-7\. Importato:
+7\. インポートされました：
 
 ![Img](./media/A217.png)
 
 ### 3.2.3.2 Download Code (WebUSB)
 
-Se WebUSB di **Google Chrome**/**Microsoft Edge** è abilitato, è possibile accedere al dispositivo hardware micro USB direttamente tramite la pagina web online. Pertanto, è sufficiente cliccare “**Download**” per scaricare il codice sulla scheda micro:bit.
+Google Chrome / Microsoft Edge の WebUSB が有効になっている場合、オンラインページから直接 micro USB ハードウェアデバイスにアクセスできます。したがって、「**Download**」をクリックするだけでコードを micro:bit ボードにダウンロードできます。
 
 ![Img](./media/Animation.gif)
 
-Passaggi dettagliati:
+詳細手順：
 
 #### 3.2.3.2.1 Devices Pairing
 
-1\. Collegare la scheda al computer tramite cavo USB.
+1\. USB ケーブルでボードをコンピュータに接続します。
 
 ![Img](./media/A951.png)
 
-2\. Cliccare “**...**” e “**Connect device**”.
+2\. 「**...**」をクリックして「**Connect device**」を選びます。
 
 ![Img](./media/A028.png)
 
-3\. “**Next**”.
+3\. 「**Next**」。
 
 ![Img](./media/A046.png)
 
-4\. “**Pair**”.
+4\. 「**Pair**」。
 
 ![Img](./media/A104.png)
 
-5\. Selezionare il “**device**” corrispondente e cliccare “**Connect**”.
+5\. 対応する「**device**」を選択して「**Connect**」。
 
 ![Img](./media/A127.png)
 
-6\. “**Done**”.
+6\. 「**Done**」。
 
 ![Img](./media/A144.png)
 
 #### 3.2.3.2.2 Download Program
 
-Dopo la connessione, cliccare “**Download**”![Img](./media/A212.png) e si trasformerà in ![Img](./media/A220.png).
+接続後、「**Download**」をクリックします。![Img](./media/A212.png) すると ![Img](./media/A220.png) に変わります。
 
 ![Img](./media/A232.png)
 
-⚠️ **ATTENZIONE:**
+⚠️ **注意：**
 
-Se non c'è alcun dispositivo da scegliere, fare riferimento al seguente link per la risoluzione dei problemi:
+選択できるデバイスが表示されない場合は、次のリンクのトラブルシューティングを参照してください：
 
 [https://makecode.microbit.org/device/usb/webusb/troubleshoot](https://makecode.microbit.org/device/usb/webusb/troubleshoot)
 
-Se la scheda micro:bit necessita di aggiornamento del firmware, consultare:
+micro:bit ボードのファームウェアを更新する必要がある場合は、次を参照してください：
 
 [https://microbit.org/guide/firmware/](https://microbit.org/guide/firmware/)
 
 ### 3.2.3.3 Download Code (non-WebUSB)
 
-1\. Collegare la scheda al computer tramite cavo USB.
+1\. USB ケーブルでボードをコンピュータに接続します。
 
 ![Img](./media/A800.png)
 
-Se il LED rosso sul retro della scheda è acceso, significa che la scheda è alimentata. Quando il computer comunica con la scheda principale tramite il cavo USB, il LED giallo su di essa lampeggia.
+ボード裏面の赤い LED が点灯していれば電源が供給されています。コンピュータが USB ケーブルを通じてメインボードと通信すると、黄の LED が点滅します。
 
-La scheda micro:bit apparirà quindi sul computer come un driver chiamato “MICROBIT”. Si noti che non è un normale disco USB come mostrato sotto.
+その後、micro:bit ボードはコンピュータ上で「MICROBIT」というドライブとして表示されます。これは下図のような通常の USB ディスクではないことに注意してください。
 
 ![Img](./media/A849.png)
 
-2\. Se si importa il codice da un altro browser, seguire:
+2\. 別のブラウザでコードをインポートした場合は、次に従ってください：
 
 ![Img](./media/Animations-1.gif)
 
-Passaggi dettagliati:
+詳細手順：
 
-① Cliccare “**Download**” per salvare un file “**.hex**” (un formato leggibile da micro:bit). Successivamente, copiare e incollare il file nella scheda micro:bit.
+① 「**Download**」をクリックして「**.hex**」ファイル（micro:bit が読み取れる形式）を保存します。その後、それを micro:bit ドライブにコピー＆ペーストします。
 
-Per Windows, è anche possibile selezionare “**Send to → MICROBIT**” per copiare il “**.hex**” su micro:bit. Durante questo processo, l'indicatore giallo sul retro della scheda lampeggerà. Quando termina, la luce smette di lampeggiare e rimane accesa.
+Windows では、「**Send to → MICROBIT**」を選択して「**.hex**」を micro:bit にコピーすることもできます。この操作中、ボード裏面の黄のインジケータが点滅します。完了すると点滅が止まり点灯したままになります。
 
 ![Img](./media/A319.png)
 
 ![Img](./media/A449.png)
 
-Oppure trascinare direttamente il “**.hex**” nella cartella MICROBIT.
+または、直接「**.hex**」を MICROBIT にドラッグします。
 
 ![Img](./media/A341.png)
 
 ![Img](./media/A345.png)
 
-② Dopo aver caricato il codice sulla scheda micro:bit, la matrice LED 5×5 integrata mostra ![Img](./media/A903.png) e ![Img](./media/A910.png) in loop.
+② コードを micro:bit ボードにアップロードすると、オンボードの 5×5 LED マトリクスが ![Img](./media/A903.png) と ![Img](./media/A910.png) をループ表示します。
 
 ![Img](./media/A22.png)
 
-⚠️ **Suggerimento 1:** Per il sistema Windows 10, è possibile scegliere anche la App MakeCode per Windows 10. Cliccare su [Get Windows 10 App](https://apps.microsoft.com/detail/9nmqdq2xzkwk?hl=en-gb&gl=CN) per programmare, e poi cliccare semplicemente “**Download**” per salvare il codice sulla scheda micro:bit.
+⚠️ **ヒント 1：** Windows 10 システムでは、MakeCode Windows 10 アプリを選ぶこともできます。プログラミングのために [Get Windows 10 App](https://apps.microsoft.com/detail/9nmqdq2xzkwk?hl=en-gb&gl=CN) をクリックし、その後「**Download**」をクリックするだけで micro:bit ボードにコードを保存できます。
 
-⚠️ **Suggerimento 2:** Ogni volta che si programma, il disco MICROBIT apparirà e poi tornerà automaticamente, ma il file esadecimale(**.hex**) che avete copiato non verrà visualizzato. La scheda riceve ed esegue solo l'ultimo file caricato(**.hex**) ma non lo memorizza!
+⚠️ **ヒント 2：** プログラミングするたびに、MICROBIT ドライブが自動的にポップアップして戻りますが、そこにコピーした hexadecimal（**.hex**）ファイルは表示されません。ボードは最新のアップロードされたファイル（**.hex**）のみを受信して実行しますが、保存はしません。

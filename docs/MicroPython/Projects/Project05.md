@@ -1,75 +1,75 @@
-### 4.3.5 Allarme per il rilevamento dei terremoti
+### 4.3.5 Earthquake Detection Alarm
 
-#### 4.3.5.1 Panoramica
+#### 4.3.5.1 概要
 
 ![Img](./media/top1.png)
 
-Un allarme per il rilevamento dei terremoti è un dispositivo che attiva un allarme acustico e visivo rilevando onde sismiche o vibrazioni meccaniche. Viene utilizzato principalmente per la segnalazione precoce dei rischi sismici.
+地震検知アラームは、地震波や機械的振動を検知して、音声および視覚的な警報を発する装置です。主に地震リスクの早期警報に使用されます。
 
-In questo progetto, il display OLED mostrerà in tempo reale i valori rilevati dall'accelerometro di micro:bit. Quando viene rilevata un'inclinazione o una lieve scossa, l'altoparlante suonerà e la matrice LED 5×5 mostrerà un pattern di allarme per avvertire e richiamare l'attenzione.
+このプロジェクトでは、OLEDディスプレイはmicro:bitの加速度センサーが検出した値をリアルタイムで表示します。傾きや軽い揺れを検出したときにスピーカーが鳴り、5×5 LEDマトリクスは警告・注意喚起のための表示パターンを表示します。
 
-Questi dispositivi (riferendosi specificamente ai terminali riceventi di allerta precoce per i terremoti) sono ampiamente utilizzati nelle scuole, nelle famiglie, nei luoghi pubblici e nelle aree di monitoraggio dei disastri geologici. Il loro valore centrale risiede nel «correre contro il tempo».
+これらの装置（ここでは特に地震早期警報受信端末を指します）は、学校、家庭、公共の場所、地質災害監視地域などで広く使用されています。これらの核心的価値は「時間との闘い」にあります。
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.5.2 Conoscenze sui componenti
+#### 4.3.5.2 コンポーネントの知識
 
 ![Img](./media/2top.png)
 
-**Accelerometro del micro:bit**
+**Microbit 加速度センサー**
 
 ![Img](./media/j701.png)
 
-L'SLM303AGR è un accelerometro ad alte prestazioni e ultra-basso consumo integrato nella scheda micro:bit, ed è utilizzato principalmente per il rilevamento del movimento tridimensionale (asse X, Y, Z). Integra un accelerometro lineare digitale e un magnetometro per ottenere una misurazione precisa dell'assetto. Le caratteristiche principali di questo sensore includono:
+LSM303AGRは、micro:bit基板に統合された超低消費電力の高性能加速度計で、主に三次元（X軸、Y軸、Z軸）の運動検出に使用されます。デジタル線形加速度計と磁力計を統合して正確な姿勢測定を実現します。 このセンサーの主な特徴は次のとおりです：
 
-Interfaccia di comunicazione: supporta l'interfaccia bus seriale I2C (compatibile con standard, fast mode, fast mode plus e high-speed mode, con velocità massime fino a 100kHz, 400kHz, 1MHz e 3.4MHz) e l'interfaccia seriale standard SPI, facilitando la connessione con microcontrollori o altre periferiche.
+通信インターフェース: I2Cシリアルバスインターフェースをサポート（標準、ファストモード、ファストモードプラスおよびハイスピードモードに対応し、最大100kHz、400kHz、1MHz、3.4MHzまで）およびSPIシリアル標準インターフェースをサポートし、マイコンやその他周辺機器との接続を容易にします。
 
-Risoluzione: può essere configurato con uscite a 8 bit, 10 bit o 12 bit, a seconda della modalità di funzionamento (ad esempio: 8 bit in modalità a basso consumo e 12 bit in modalità ad alta risoluzione).
+分解能: 動作モードに応じて8ビット、10ビット、12ビット出力に設定可能（例：低消費電力モードでは8ビット、高解像度モードでは12ビット）。
 
-Impostazione dell'intervallo: l'intervallo di accelerazione può essere programmato in ±2g, ±4g, ±8g o ±16g, soddisfacendo i requisiti di sensibilità di diversi scenari applicativi.
+レンジ設定: 加速度レンジは±2g、±4g、±8g、±16gにプログラム可能で、さまざまなアプリケーションシナリオの感度要件を満たします。
 
-Le direzioni X, Y e Z corrispondenti all'accelerometro sono mostrate di seguito:
+加速度計に対応するX、Y、Z方向は以下の通りです：
 
 ![Img](./media/j701-1.png)
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.5.3 Componenti richiesti
+#### 4.3.5.3 必要部品
 
 | ![Img](./media/microbitV2.png)|![Img](./media/ExpansionBoard.png)|![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    scheda principale micro:bit V2 ×1    |         shield per micro:bit ×1         |         display OLED ×1         |
+|    micro:bit V2 main board ×1    |         micro:bit shield ×1         |         OLED display ×1         |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-|        cavo micro USB ×1        | cavo a 4 pin ×1 |        portabatterie ×1        |
+|        micro USB cable ×1        | 4 pin wire ×1 |        battery holder ×1        |
 |![Img](./media/AAbattery.png)| | |
-|Batterie AA (**autopreparate**) ×6| | |
+|AA battery(**自分で用意**) ×6| | |
 
-#### 4.3.5.4 Schema di collegamento
+#### 4.3.5.4 配線図
 
-⚠️ **Quando si eseguono i collegamenti, fare attenzione al colore dei fili.**
+⚠️ **配線する際は、ワイヤーの色にご注意ください。**
 
-| Display OLED | colore filo | pin shield micro:bit | pin scheda micro:bit |
+| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
-|     GND      |   nero     |          G           |          G          |
-|     VCC      |    rosso   |          V2          |          V          |
-|     SDA      |    blu     |          20          |         P20         |
-|     SCL      |   verde    |          19          |         P19         |
+|     GND      |   黒色    |          G           |          G          |
+|     VCC      |    赤色     |          V2          |          V          |
+|     SDA      |    青色    |          20          |         P20         |
+|     SCL      |   緑色    |          19          |         P19         |
 
 ![Img](./media/couj5.png)
 
-#### 4.3.5.5 Flusso del codice
+#### 4.3.5.5 コードの流れ
 
 ![Img](./media/flow-chart-05.png)
 
-#### 4.3.5.6 Codice di test
+#### 4.3.5.6 テスト用コード
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Suggerimento 1: Prima di scaricare il codice sulla scheda micro:bit, importare il file di libreria “oled_ssd1306\.py” facendo riferimento a</span>** “[Importare la libreria su MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: Before downloading the code to the Microbit board, please import the library file “oled_ssd1306\.py” refering to </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Suggerimento 2: le soglie 900 e 1200 nella condizione if() possono essere modificate in base alla situazione effettiva.**
+⚠️ **Tip 2: if() 構文中の閾値 900 と 1200 は、実際の状況に応じて変更できます。**
 
-**Codice completo:**
+**完全なコード:**
 
 ```Python
 '''
@@ -78,69 +78,66 @@ Function: OLED displays information related to earthquake intensity and the micr
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''
-# importa le librerie correlate
+# 関連ライブラリをインポート
 from microbit import *
 from oled_ssd1306 import *
 import music
 
-# inizializza e pulisci l'OLED
-initialize()  # initialize oled
-clear_oled()  # clear oled
+# oled を初期化してクリア
+initialize()  # oled を初期化
+clear_oled()  # oled をクリア
 
 def get_acceleration_strength():
     """
     Read the combined acceleration intensity of the accelerometer
     Return the magnitude of the total acceleration rate (unit: mg, milli-g)
     """
-    # Legge i valori di accelerazione sui tre assi
+    # 三軸の加速度値を読み取る
     x = accelerometer.get_x()
     y = accelerometer.get_y()
     z = accelerometer.get_z()
 
-    # Calcola l'accelerazione risultante (modulo del vettore)
+    # 合成加速度（ベクトルの大きさ）を計算
     strength = (x**2 + y**2 + z**2) ** 0.5
 
     return strength
 
 while True:
-    strenght = get_acceleration_strength()  # Legge l'intensità rilevata dall'accelerometro sulla scheda micro:bit
-    if strenght < 900 or strenght > 1200:    # Quando l'intensità rilevata dall'accelerometro è inferiore a 900 o superiore a 1200
-       clear_oled()   # pulisce l'OLED
-       add_text(0, 0, 'Earthquake Warning')  # Visualizza la stringa nella posizione corrispondente dell'OLED
-       add_text(0, 2, 'Earthquake Level: ')  # Visualizza la stringa nella posizione corrispondente dell'OLED
-       add_text(0, 4, str(int(strenght)))  # Visualizza il valore di strength nella posizione corrispondente dell'OLED
-       music.play("C4:1")   # l'altoparlante suona la nota C4
-       display.show(Image.GHOST) # la matrice LED mostra un pattern a forma di fantasma
-    else: # altrimenti
-       clear_oled()  # pulisce l'OLED
-       display.clear() # Imposta la luminosità di tutti i LED a 0 (spento)
-       music.reset()  # nessun suono
+    strenght = get_acceleration_strength()  # micro:bit の加速度センサーが検出した強度を読み取る
+    if strenght < 900 or strenght > 1200:    # 加速度が900未満または1200より大きいとき
+       clear_oled()   # OLED をクリア
+       add_text(0, 0, 'Earthquake Warning')  # OLED の該当位置に文字列を表示
+       add_text(0, 2, 'Earthquake Level: ')  # OLED の該当位置に文字列を表示
+       add_text(0, 4, str(int(strenght)))  # OLED の該当位置に strength の値を表示
+       music.play("C4:1")   # スピーカーで C4 の音を再生
+       display.show(Image.GHOST) # LED マトリクスにゴーストパターンを表示
+    else: # それ以外
+       clear_oled()  # OLED をクリア
+       display.clear() # 全ての LED の明るさを0（オフ）にする
+       music.reset()  # 音を停止
     sleep(500)
 ```
 
 ![Img](./media/line1.png)
 
-**Breve spiegazione:**
+**簡単な説明:**
 
-① Importare le librerie microbit, oled_ssd1306 e music.
+① microbit、oled_ssd1306、music のライブラリをインポートします。
 
 ```Python
-# importa le librerie microbit, oled_ssd1306 e music.
 from microbit import *
 from oled_ssd1306 import *
 import music
 ```
 
-② Inizializzare i pixel dell'OLED, cancellare l'OLED.
+② OLED の初期化とクリアを行います。
 
 ```Python
-# inizializza l'OLED
-initialize()  # initialize oled
-# pulisce l'OLED
-clear_oled()  # clear oled
+initialize()  # oled を初期化
+clear_oled()  # oled をクリア
 ```
 
-③ Definire la sottofunzione per il valore di accelerazione rilevato dall'accelerometro del micro:bit.
+③ micro:bit 加速度センサーが検出する加速度値のサブ関数を定義します。
 
 ```Python
 def get_acceleration_strength():
@@ -148,59 +145,59 @@ def get_acceleration_strength():
     Read the combined acceleration intensity of the accelerometer
     Return the magnitude of the total acceleration rate (unit: mg, milli-g)
     """
-    # Legge i valori di accelerazione sui tre assi
+    # 三軸の加速度値を読み取る
     x = accelerometer.get_x()
     y = accelerometer.get_y()
     z = accelerometer.get_z()
 
-    # Calcola l'accelerazione risultante (modulo del vettore)
+    # 合成加速度（ベクトルの大きさ）を計算
     strength = (x**2 + y**2 + z**2) ** 0.5
 
     return strength
 ```
 
-④ Assegnare il valore di accelerazione letto alla variabile strength.
+④ 読み取った加速度値を変数 strength に代入します。
 
 ```Python
-strenght = get_acceleration_strength()  # Legge l'intensità rilevata dall'accelerometro sulla scheda micro:bit
+strenght = get_acceleration_strength()  # micro:bit の加速度センサーが検出した強度を読み取る
 ```
 
-⑤ Istruzione di controllo: if()...else...
+⑤ 判定文: if()...else...
 
-Quando il valore di accelerazione rilevato è inferiore a 900 o superiore a 1200, l'OLED visualizza la stringa e il valore di accelerazione, la matrice LED 5×5 mostra ![Img](./media/ab4.png) e l'altoparlante suona. Altrimenti, l'OLED e la matrice LED 5×5 non mostrano nulla e l'altoparlante non emette suono.
+検出した加速度値が900未満または1200より大きいとき、OLED に文字列と加速度値を表示し、5×5 LED マトリクスは ![Img](./media/ab4.png) を表示し、スピーカーが警報を鳴らします。そうでない場合は、OLED と 5×5 LED マトリクスには何も表示されず、スピーカーも鳴りません。
 
 ```Python
-if strenght < 900 or strenght > 1200:    # Quando l'intensità rilevata dall'accelerometro è inferiore a 900 o superiore a 1200
-   clear_oled()   # pulisce l'OLED
-   add_text(0, 0, 'Earthquake Warning')  # Visualizza la stringa nella posizione corrispondente dell'OLED
-   add_text(0, 2, 'Earthquake Level: ')  # Visualizza la stringa nella posizione corrispondente dell'OLED
-   add_text(0, 4, str(int(strenght)))  # Visualizza il valore di strength nella posizione corrispondente dell'OLED
-   music.play("C4:1")   # l'altoparlante suona la nota C4
-   display.show(Image.GHOST) # la matrice LED mostra un pattern a forma di fantasma
-else: # altrimenti
-   clear_oled()  # pulisce l'OLED
-   display.clear() # Imposta la luminosità di tutti i LED a 0 (spento)
-   music.reset()  # nessun suono
+if strenght < 900 or strenght > 1200:    # 加速度が900未満または1200より大きいとき
+   clear_oled()   # OLED をクリア
+   add_text(0, 0, 'Earthquake Warning')  # OLED の該当位置に文字列を表示
+   add_text(0, 2, 'Earthquake Level: ')  # OLED の該当位置に文字列を表示
+   add_text(0, 4, str(int(strenght)))  # OLED の該当位置に strength の値を表示
+   music.play("C4:1")   # スピーカーで C4 の音を再生
+   display.show(Image.GHOST) # LED マトリクスにゴーストパターンを表示
+else: # それ以外
+   clear_oled()  # OLED をクリア
+   display.clear() # 全ての LED の明るさを0（オフ）にする
+   music.reset()  # 音を停止
 ```
 
-#### 4.3.5.7 Risultato del test
+#### 4.3.5.7 テスト結果
 
 ![Img](./media/4top.png)
 
-Dopo aver eseguito i collegamenti e aver alimentato tramite il cavo micro USB, collegare l'alimentazione esterna (6 batterie AA) per garantire una fornitura di energia sufficiente, e cliccare “Flash” per scaricare il codice sulla scheda micro:bit.
+配線を行い、micro USB ケーブルで電源を入れた後、外部電源（AA電池6本）に接続して十分な電源供給を確保し、「<span style="color: rgb(255, 76, 65);">Flash</span>」をクリックしてコードをmicro:bit基板にダウンロードします。
 
 ![Img](./media/A127.png)
 
-Dopo aver caricato il codice di test, premere il pulsante di reset sul retro della scheda micro:bit.
+テストコードをアップロードした後、micro:bit の背面にあるリセットボタンを押します。
 
 ![Img](./media/A455.png)
 
-Inclina o scuoti leggermente la scheda micro:bit. Quando il valore di accelerazione rilevato è inferiore a 900 o superiore a 1200, l'OLED visualizza la stringa e il valore, la matrice LED 5×5 mostra ![Img](./media/ab4.png) e l'altoparlante suona. Altrimenti, l'OLED e la matrice LED 5×5 non mostrano nulla e l'altoparlante non emette suono.
+micro:bit基板を傾けるか軽く揺らします。検出された加速度値が900未満または1200より大きいと、OLED に文字列と値が表示され、5×5 LED マトリクスは ![Img](./media/ab4.png) を表示し、スピーカーが警報を鳴らします。そうでない場合は、OLED および 5×5 LED マトリクスは何も表示せず、スピーカーも鳴りません。
 
 ![Img](./media/dongtu-5.gif)
 
-⚠️ **Nota: i building blocks nell'esperimento non sono inclusi in questo kit.**
+⚠️ **注意: 実験で使用するブロック類はこのキットに含まれていません。**
 
-<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osserva alcun risultato, premere il pulsante di reset della scheda micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
 
 ![Img](./media/4bottom.png)

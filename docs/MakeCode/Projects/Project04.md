@@ -1,50 +1,50 @@
-### 3.3.4 Tester di Rumore Intelligente
+### 3.3.4 スマート騒音テスター
 
-#### 3.3.4.1 Panoramica
+#### 3.3.4.1 概要
 
 ![Img](./media/top1.png)
 
-Il tester di rumore intelligente, noto anche come sound level meter o decibel meter, viene utilizzato per rilevare il rumore. Il rumore è classificato in diversi livelli e il microfono sul micro:bit rileverà la sua intensità nell'ambiente in tempo reale. In base ai livelli, il micro:bit lo suddivide in vari gradi.
+スマート騒音テスター（サウンドレベルメーター、デシベルメーターとも呼ばれる）は騒音を検出するための装置です。騒音は異なるレベルに分類され、micro:bit のマイクが周囲の音の強さをリアルタイムで検出します。その強さに応じて、micro:bit はいくつかの等級に分けます。
 
-In questo progetto, il display OLED mostrerà il livello di rumore corrente in tempo reale e la matrice 5×5LED accenderà/spegnerà alcuni LED in base al livello di rumore.
+このプロジェクトでは、OLEDディスプレイが現在の騒音レベルをリアルタイムで表示し、5×5 LED マトリクスは騒音レベルに応じていくつかのLEDを点灯／消灯します。
 
-Questo tipo di dispositivo ha notevolmente abbassato la soglia tecnica e il costo del monitoraggio del rumore, pertanto è ampiamente applicato al monitoraggio del rumore ambientale, alla salute e sicurezza sul lavoro, ai cantieri e ai locali di intrattenimento, ecc.
+この種の装置は騒音監視の技術的なハードルとコストを大幅に下げたため、環境騒音モニタリング、労働安全衛生、建設現場、娯楽施設などで広く応用されています。
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.4.2 Conoscenze sui componenti
+#### 3.3.4.2 部品の知識
 
 ![Img](./media/2top.png)
 
-**Micro:bit Microfono**
+**Micro:bit マイク**
 
 ![Img](./media/j1101.png)
 
-La scheda micro:bit V2 è dotata di un microfono che rileva suoni e segnali audio. Il microfono è posizionato nella parte superiore della scheda (il piccolo foro, usato per captare i segnali sonori ambientali, e un indicatore LED è accanto al foro). Il chip che controlla e gestisce il microfono si trova sul retro della scheda.
+micro:bit V2 ボードには音や音声信号を検出するマイクが内蔵されています。マイクはボードの上部に配置されており（小さな穴が周囲の音を拾うための穴で、その隣にLEDインジケーターがあります）。マイクを制御・処理するチップはボードの裏面にあります。
 
-Durante l'uso, posizionare semplicemente la scheda micro:bit con il lato frontale rivolto verso l'alto.
+使用時は、micro:bit ボードを表向きに置いてください。
 
 ![Img](./media/j1113.png)
 
-Quando la scheda rileva suono, l'indicatore LED del microfono si accende.
+ボードが音を検出すると、マイクのLEDインジケーターが点灯します。
 
 ![Img](./media/j1112.png)
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.4.3 Componenti richiesti
+#### 3.3.4.3 必要な部品
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    scheda principale micro:bit V2 ×1    |        shield per micro:bit ×1         |display OLED ×1 |
+|    micro:bit V2 メインボード ×1    |        micro:bit シールド ×1         |OLEDディスプレイ ×1 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-| cavo micro USB ×1 | cavo 4 pin ×1 | portabatterie ×1|
+| micro USBケーブル ×1 |4ピンワイヤー ×1 |電池ボックス ×1|
 |![Img](./media/AAbattery.png)| | |
-| Batterie AA(**da procurare autonomamente**) ×6| | |
+|単三電池(**自己準備**) ×6| | |
 
-#### 3.3.4.4 Schema di collegamento
+#### 3.3.4.4 配線図
 
-⚠️ **Durante il cablaggio, prestare attenzione al colore dei fili.**
+⚠️ **配線する際、ワイヤーの色に注意してください。**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
@@ -55,48 +55,48 @@ Quando la scheda rileva suono, l'indicatore LED del microfono si accende.
 
 ![Img](./media/couj4.png)
 
-#### 3.3.4.5 Flusso del codice
+#### 3.3.4.5 コードのフロー図
 
 ![Img](./media/flow-chart-4.png)
 
-#### 3.3.4.6 Codice di prova
+#### 3.3.4.6 テストコード
 
-**Codice completo:**
+**完成コード：**
 
 ![Img](./media/couj04.png)
 
 ![Img](./media/line1.png)
 
-**Breve spiegazione:**
+**簡単な説明：**
 
-① Inizializza i pixel dell'OLED e cancella lo schermo OLED.
+① OLEDのピクセルを初期化し、OLEDをクリアする。
 
 ![Img](./media/cou06.png)
 
-② L'OLED mostra “Livello sonoro acustico: ” e visualizza l'intensità sonora nella riga successiva.
+② OLEDは「音圧レベル：」を表示し、次の行に音の強度を表示する。
 
 ![Img](./media/cou13.png)
 
-③ Traccia un grafico a barre basato su “value” e “maximum value”. Se il “maximum value” è 0, il grafico si adatterà automaticamente. Il numero di LED accesi sulla matrice LED 5×5 aumenterà quando il suono diventa più forte, come in un grafico a barre. Al contrario, diminuiranno.
+③ “値”と“最大値”に基づいて棒グラフを描画する。もし“最大値”が0の場合、グラフは自動的に調整される。音が大きくなると5×5 LED マトリクスの点灯しているLED数がバーグラフのように増え、逆に減る。
 
 ![Img](./media/cou14.png)
 
-#### 3.3.4.7 Risultato del test
+#### 3.3.4.7 テスト結果
 
 ![Img](./media/4top.png)
 
-Dopo aver effettuato i collegamenti e acceso tramite cavo micro USB, collegare anche un'alimentazione esterna (6 batterie AA) per garantire una fornitura di energia sufficiente.
+配線を行い、micro USBケーブルで電源を入れた後、外部電源（単三電池6本）を接続して十分な電力供給を確保してください。
 
-Per l'app Windows 10, basta cliccare su Download. Per il browser, inviare il file “.hex” alla scheda micro:bit.
+Windows 10 App を使用する場合は、単に Download をクリックします。ブラウザの場合は、.hex ファイルを micro:bit ボードに送信します。
 
-Dopo aver caricato il codice di prova sulla scheda micro:bit, l'OLED mostra i valori sonori in tempo reale.
+テストコードを micro:bit ボードにアップロードすると、OLED がリアルタイムで音の値を表示します。
 
-Generare rumore verso il microfono sulla scheda micro:bit: il numero di LED accesi sulla matrice LED 5×5 aumenterà o diminuirà in base al volume sonoro.
+micro:bit ボードのマイクに向かって音を出すと、5×5 LED マトリクスの点灯数が音量に応じて増減します。
 
 ![Img](./media/dongtu-4.gif)
 
-⚠️ **Nota: I mattoncini utilizzati nell'esperimento non sono inclusi in questo kit.**
+⚠️ **注意: 実験で使用しているブロックはこのキットに含まれていません。**
 
-<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osserva alcun risultato, premere il pulsante di reset della scheda micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bitボードのリセットボタンを押してください。)</span>
 
 ![Img](./media/4bottom.png)

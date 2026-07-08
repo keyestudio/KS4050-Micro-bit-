@@ -1,106 +1,106 @@
-### 3.3.5 Allarme di Rilevamento Terremoto
+### 3.3.5 地震検知アラーム
 
-#### 3.3.5.1 Panoramica
+#### 3.3.5.1 概要
 
 ![Img](./media/top1.png)
 
-Un allarme di rilevamento terremoto è un dispositivo che attiva un allarme acustico e visivo rilevando onde sismiche o vibrazioni meccaniche. Viene utilizzato principalmente per l'allerta precoce dei rischi sismici.
+地震検知アラームは、地震波や機械的振動を検出して音と光のアラームを鳴らす装置で、地震リスクの早期警報に主に使用されます。
 
-In questo progetto, il display OLED mostrerà in tempo reale i valori rilevati dall'accelerometro della micro:bit. Quando viene rilevato un inclinamento o una lieve scossa, l'altoparlante emetterà un suono e la matrice LED 5×5 mostrerà un motivo di allarme per avvisare e ricordare.
+本プロジェクトでは、OLEDディスプレイにmicro:bitの加速度センサが検出した値をリアルタイムで表示します。傾きやわずかな揺れを検出するとスピーカーが鳴動し、5×5 LEDマトリクスに警告用の表示パターンが表示されます。
 
-Questi dispositivi (riferendosi specificamente ai terminali di ricezione dell'allerta precoce sismica) sono ampiamente utilizzati nelle scuole, nelle famiglie, nei luoghi pubblici e nelle aree di monitoraggio dei disastri geologici. Il loro valore principale risiede nel "correre contro il tempo".
+これらの機器（ここでは地震早期警報受信端末を指します）は、学校、家庭、公共の場、地質災害監視地域などで広く利用されています。その核心的な価値は「時間との勝負」にあります。
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.5.2 Conoscenze sui componenti
+#### 3.3.5.2 コンポーネントの知識
 
 ![Img](./media/2top.png)
 
-**Accelerometro della Microbit**
+**Microbit 加速度計**
 
 ![Img](./media/j701.png)
 
-L'LSM303AGR è un accelerometro ad alte prestazioni e a bassissimo consumo integrato nella scheda micro:bit, ed è utilizzato principalmente per il rilevamento del movimento tridimensionale (asse X, Y, Z). Integra un accelerometro lineare digitale e un magnetometro per ottenere una misurazione precisa dell'assetto. Le caratteristiche principali di questo sensore includono:
+LSM303AGRはmicro:bit基板に統合された超低消費電力の高性能加速度計で、主に3次元（X軸、Y軸、Z軸）の動き検出に使用されます。デジタル線形加速度計と磁力計を統合して精密な姿勢測定を実現します。このセンサの主な特徴は以下のとおりです。
 
-Interfaccia di comunicazione: Supporta l'interfaccia bus seriale I2C (compatibile con standard, fast mode, fast mode plus e high-speed mode, con velocità massime fino a 100kHz, 400kHz, 1MHz e 3.4MHz) e l'interfaccia seriale standard SPI, facilitando la connessione con microcontrollori o altre periferiche.
+通信インターフェース: I2Cシリアルバスインターフェース（標準、ファーストモード、ファーストモードプラス、高速モードに対応し、最大100kHz、400kHz、1MHz、3.4MHzまで）およびSPIシリアル標準インターフェースをサポートし、マイコンや他の周辺機器との接続が容易です。
 
-Risoluzione: Può essere configurato con output a 8 bit, 10 bit o 12 bit, a seconda della modalità di funzionamento (per esempio: 8 bit in modalità a basso consumo e 12 bit in modalità ad alta risoluzione).
+分解能: 動作モードに応じて出力を8ビット、10ビット、12ビットに設定できます（例: 低消費電力モードで8ビット、高解像度モードで12ビット）。
 
-Impostazione dell'intervallo: L'intervallo di accelerazione può essere programmato in ±2g, ±4g, ±8g o ±16g, soddisfacendo i requisiti di sensibilità di diversi scenari applicativi.
+レンジ設定: 加速度レンジは±2g、±4g、±8g、±16gにプログラム可能で、さまざまなアプリケーションシナリオの感度要件を満たします。
 
-Le direzioni corrispondenti agli assi X, Y e Z dell'accelerometro sono mostrate di seguito:
+加速度計に対応するX、Y、Z方向は以下に示されています:
 
 ![Img](./media/j701-1.png)
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.5.3 Componenti richiesti
+#### 3.3.5.3 必要なコンポーネント
 
 | ![Img](./media/microbitV2.png)|![Img](./media/ExpansionBoard.png)|![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    micro:bit V2 scheda principale ×1    |        shield micro:bit ×1         |Display OLED ×1 |
+|    micro:bit V2 メインボード ×1    |        micro:bit シールド ×1         |OLEDディスプレイ ×1 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-| cavo micro USB ×1 |cavo 4 pin ×1 |portabatterie ×1|
+| micro USB ケーブル ×1 |4ピンワイヤー ×1 |電池ケース ×1|
 |![Img](./media/AAbattery.png)| | |
-|Batterie AA (**fornite dall'utente**) ×6| | |
+| 単3電池（**自分で用意**）×6| | |
 
-#### 3.3.5.4 Diagramma di collegamento
+#### 3.3.5.4 配線図
 
-⚠️ **Durante il cablaggio, prestare attenzione al colore dei fili.**
+⚠️ **配線する際は、ワイヤーの色にご注意ください。**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| GND | black | G | G |
-| VCC | red | V2 | V |
-| SDA | blue | 20 | P20 |
-| SCL | green | 19 | P19 |
+| GND | 黒 | G | G |
+| VCC | 赤 | V2 | V |
+| SDA | 青 | 20 | P20 |
+| SCL | 緑 | 19 | P19 |
 
 ![Img](./media/couj5.png)
 
-#### 3.3.5.5 Flusso del codice
+#### 3.3.5.5 コードの流れ
 
 ![Img](./media/flow-chart-5.png)
 
-#### 3.3.5.6 Codice di test
+#### 3.3.5.6 テストコード
 
-⚠️ **Nota che le soglie 900 e 1200 nella condizione if() possono essere modificate in base alla situazione reale.**
+⚠️ **if() 条件内のしきい値 900 と 1200 は実際の状況に応じて変更可能であることに注意してください。**
 
-**Codice completo:**
+**Complete code:**
 
 ![Img](./media/couj05.png)
 
 ![Img](./media/line1.png)
 
-**Breve spiegazione:**
+**簡単な説明:**
 
-① Inizializzare i pixel dell'OLED, cancellare l'OLED. Impostare il valore iniziale della variabile strength a 0.
+① OLEDのピクセルを初期化し、OLEDをクリアします。変数 strength の初期値を0に設定します。
 
 ![Img](./media/cou15.png)
 
-② Assegnare l'accelerazione letta dalla micro:bit alla variabile strength.
+② micro:bitが読み取った加速度を strength に代入します。
 
 ![Img](./media/cou16.png)
 
-③ Istruzione di giudizio: if()...else...
+③ 判定文: if()...else...
 
-Quando il valore di accelerazione rilevato è inferiore a 900 o superiore a 1200, l'OLED visualizza la stringa e il valore, e la matrice LED 5×5 mostra ![Img](./media/ab4.png), e l'altoparlante suona. Altrimenti, l'OLED e la matrice LED 5×5 non mostrano nulla e l'altoparlante non suona.
+検出した加速度が900未満または1200より大きい場合、OLEDに文字列と値を表示し、5×5 LEDマトリクスに ![Img](./media/ab4.png) を表示してスピーカーがアラームを鳴らします。そうでなければ、OLEDや5×5 LEDマトリクスには何も表示されず、スピーカーは鳴りません。
 
 ![Img](./media/cou17.png)
 
-#### 3.3.5.7 Risultato del test
+#### 3.3.5.7 テスト結果
 
 ![Img](./media/4top.png)
 
-Dopo aver collegato i cavi e alimentato tramite cavo micro USB, collegare l'alimentazione esterna (6 batterie AA) per garantire un'alimentazione sufficiente.
+配線を行い、micro USB ケーブルで電源を入れた後、外部電源（単3電池6本）を接続して十分な電源供給を確保してください。
 
-Per l'App per Windows 10, basta cliccare su Download. Per il browser, inviare il file “.hex” alla scheda micro:bit.
+Windows 10 Appでは、単にクリックして Download してください。ブラウザの場合は、“.hex”ファイルをmicro:bitボードに送信します。
 
-Dopo aver caricato il codice di test sulla scheda micro:bit, inclinare o scuotere leggermente la micro:bit. Quando il valore di accelerazione rilevato è inferiore a 900 o superiore a 1200, l'OLED visualizza la stringa e il valore, la matrice LED 5×5 mostra ![Img](./media/ab4.png), e l'altoparlante emette un allarme. Altrimenti, l'OLED e la matrice LED 5×5 non mostrano nulla e l'altoparlante non suona.
+テストコードをmicro:bitボードにアップロードした後、micro:bitボードを傾けたり軽く振ったりしてください。検出した加速度が900未満または1200より大きいと、OLEDに文字列と値が表示され、5×5 LEDマトリクスに ![Img](./media/ab4.png) が表示され、スピーカーがアラームを鳴らします。そうでなければ、OLEDや5×5 LEDマトリクスには何も表示されず、スピーカーは鳴りません。
 
 ![Img](./media/dongtu-5.gif)
 
-⚠️ **Nota: i mattoncini dell'esperimento non sono inclusi in questo kit.**
+⚠️ **注意: 実験で使用するブロックはこのキットに含まれていません。**
 
-<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osserva alcun risultato, premere il pulsante di reset della scheda micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
 
 ![Img](./media/4bottom.png)

@@ -1,160 +1,160 @@
-### 3.3.1 Ventilatore intelligente per il controllo della temperatura
+### 3.3.1 スマート温度制御ファン
 
-#### 3.3.1.1 Panoramica
+#### 3.3.1.1 概要
 
 ![Img](./media/top1.png)
 
-Quando la temperatura interna supera il valore standard preimpostato, il ventilatore intelligente si accende per raffreddare la stanza fino a una temperatura confortevole. Inoltre, l'OLED mostrerà in tempo reale la temperatura interna corrente e lo stato di funzionamento del ventilatore, fornendo agli utenti un feedback intuitivo sul controllo della temperatura.
+室内温度が設定した基準値を超えると、スマートファンが作動して部屋を快適な温度まで冷却します。さらに、OLEDディスプレイは現在の室内温度とファンの動作状態をリアルタイムで表示し、直感的な温度制御のフィードバックを提供します。
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.1.2 Conoscenze sui componenti
+#### 3.3.1.2 コンポーネントの知識
 
 ![Img](./media/2top.png)
 
-**Sensore di temperatura del Microbit**
+**micro:bit 温度センサー**
 
 ![Img](./media/j501.png)
 
-La scheda principale micro:bit in realtà non è dotata di un sensore di temperatura dedicato, ma utilizza il chip nRF52833 per il rilevamento della temperatura. Pertanto, il valore rilevato è molto più vicino alla temperatura del processore, quindi potrebbe esserci una certa deviazione rispetto al valore ambientale.
+micro:bit のメインボードには専用の温度センサーは搭載されておらず、nRF52833 チップを用いて温度検出を行います。したがって、検出値はプロセッサの温度に近く、周囲温度と若干のずれが生じることがあります。
 
-Il suo intervallo di rilevamento è -40 ~ 105℃.
+検出範囲は -40 ～ 105℃ です。
 
-**Display OLED**
+**OLED ディスプレイ**
 
 ![Img](./media/A636.png)
 
-La tecnologia OLED presenta notevoli vantaggi come ricca resa dei colori, alto contrasto e ampio angolo di visione, fornendo immagini nitide e vivide, particolarmente eccellente nel nero.
+OLED 技術は豊かな色表現、高コントラスト、広い視野角という顕著な利点があり、特に黒の描写に優れており、鮮明で生き生きとした画像を提供します。
 
-Ogni pixel del display OLED emette luce propria senza retroilluminazione, quindi consuma relativamente poca energia. Con le sue dimensioni ridotte (0,96 pollici), l'alta risoluzione (128×64 pixel) e il basso consumo, è molto adatto per dispositivi indossabili.
+OLED ディスプレイの各ピクセルはバックライトを必要とせず自ら発光するため、比較的低消費電力です。小型（0.96インチ）、高解像度（128×64ピクセル）、低消費電力であるため、ウェアラブル機器に非常に適しています。
 
-⚠️ **Nota:** In questo progetto, il modulo display OLED collega l'interfaccia SDA al pin P20 e SCL al pin P19.
+⚠️ **注:** 本プロジェクトでは、OLED モジュールの SDA 接続はピン P20、SCL はピン P19 に接続します。
 
-**Parametri:**
+**パラメータ:**
 
-- Tensione di esercizio: DC 3.3V-5V
-- Corrente di lavoro: 30mA
-- Interfaccia: pin header passo 2.54mm
-- Modalità di comunicazione: comunicazione I2C
-- Driver interno: SSD1306
-- Risoluzione: 128×64
-- Angolo di visione: maggiore di 150°
+- 動作電圧: DC 3.3V-5V
+- 動作電流: 30mA
+- インターフェース: ピンヘッダ ピッチ 2.54mm
+- 通信方式: I2C 通信
+- 内蔵ドライブチップ: SSD1306
+- 解像度: 128×64
+- 視野角: 150° 以上
 
-**Motore 130**
+**130 モーター**
 
 ![Img](./media/cou710.png)
 
-Sul modulo motore 130 è presente un motore DC che funziona basandosi sull'induzione elettromagnetica e sulla forza di Lorentz. È composto principalmente da uno statore, un rotore (indotto) e un commutatore. Lo statore genera un campo magnetico fisso, mentre il rotore, composto da avvolgimenti di bobina, genera un campo magnetico quando è eccitato. Quando la corrente passa attraverso le spazzole e il commutatore e poi entra nella bobina del rotore, il campo magnetico del rotore interagisce con quello dello statore, generando una forza di Lorentz che fa ruotare il rotore. Durante questa rotazione, il commutatore inverte la direzione della corrente, garantendo che il rotore sia continuamente soggetto a una forza nella stessa direzione, mantenendo così la rotazione. Attraverso l'induzione elettromagnetica e la forza di Lorentz, il motore DC converte l'energia elettrica in energia meccanica.
+130 モーターモジュールには、電磁誘導とローレンツ力に基づいて動作する DC モーターが搭載されています。主にステーター、ローター（アンチュア）および整流子で構成されます。ステーターは固定磁界を生成し、コイル巻線からなるローターは通電時に磁界を発生します。ブラシと整流子を経てローターコイルに電流が流れると、ローターの磁界とステーターの磁界が相互作用し、ローターを回転させるローレンツ力が発生します。回転中、整流子は電流の向きを切り替え、ローターが常に同じ方向の力を受け続けるようにして回転を維持します。電磁誘導とローレンツ力により、DC モーターは電気エネルギーを機械エネルギーに変換します。
 
-Grazie alle sue eccellenti prestazioni di regolazione della velocità e all'elevata coppia di avviamento, i motori DC sono ampiamente utilizzati in utensili elettrici, veicoli e elettrodomestici.
+優れた速度制御性能と大きな始動トルクを持つため、DC モーターは電動工具、車両、家庭用電化製品で広く使用されています。
 
 ![j124](./media/j124.png)
 
-Il motore 130 può essere regolato in velocità tramite PWM. Durante l'uso, è necessario collegare due pin per il controllo. È adatto a scenari applicativi in cui è richiesta la regolazione della velocità del ventilatore, come il raffreddamento di computer e la produzione industriale. È piccolo, leggero e facile da installare, risultando molto pratico.
+130 モーターは PWM による速度制御が可能です。使用時には2本のピンを接続して制御します。ファンの回転速度を調整する必要がある応用（PC 冷却や工業生産など）に適しており、小型・軽量で取り付けが容易なため実用的です。
 
-**Schema elettrico:**
+**回路図:**
 
 ![Img](./media/cou712.png)
 
-Il chip HR1124S assiste nella guida del motore. Tuttavia, il motore richiede una corrente elevata e non può essere pilotato da un transistor, tantomeno direttamente da una porta IO. Basta applicare tensione ai due poli del motore per farlo ruotare. La direzione di rotazione del motore varia con la direzione della tensione. All'interno dell'intervallo di tensione nominale, maggiore è la tensione, più velocemente ruoterà il motore. Al contrario, minore è la tensione, più lentamente ruoterà il motore, o in alcuni casi potrebbe non ruotare affatto.
+HR1124S チップがモーター駆動を補助します。ただしモーターは大電流を必要とするためトランジスタでも直接 IO ポートでも駆動できません。モーターの両端に電圧を加えることで回転させることができます。回転方向は電圧の向きによって変わります。定格電圧範囲内では、電圧が高いほどモーターは高速に回転し、逆に電圧が低いほど回転は遅くなり、場合によってはまったく回転しないこともあります。
 
-Ci sono due modalità di controllo: tramite livello alto/basso (controllo accensione/arresto) e tramite PWM (controllo della velocità di rotazione).
+制御方法は、高低レベルによる制御（回転／停止）と PWM による制御（回転速度）があります。
 
-**Parametri:**
+**パラメータ:**
 
-- Tensione di lavoro: DC 5V
-- Corrente di esercizio: (Max)400mA@5V
-- Potenza massima: 2W
-- Velocità di rotazione: (16000+10%) turn/min@5V
+- 動作電圧: DC 5V
+- 動作電流: (Max)400mA@5V
+- 最大出力: 2W
+- 回転数: (16000+10%) r/min@5V
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.1.3 Componenti richiesti
+#### 3.3.1.3 必要な部品
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-| micro:bit V2 main board ×1 | micro:bit shield ×1 |OLED display ×1 |
+| micro:bit V2 メインボード ×1 | micro:bit シールド ×1 |OLED ディスプレイ ×1 |
 |![Img](./media/motor.png) |![Img](./media/usb.png) |![Img](./media/4pin.png)|
-|130 motor ×1| micro USB cable ×1 |4 pin wire ×2 |
+|130 モーター ×1| micro USB ケーブル ×1 |4ピン配線 ×2 |
 |![Img](./media/fan.png) |![Img](./media/batterycase.png)| ![Img](./media/AAbattery.png)|
-|fan ×1|battery holder ×1|AA battery(**fornite dall'utente**) ×6|
+|ファン ×1|電池ホルダー ×1|単3電池（**自分で用意**） ×6|
 
-#### 3.3.1.4 Diagramma di collegamento
+#### 3.3.1.4 配線図
 
-⚠️ **Quando effettuate i collegamenti, fate attenzione al colore dei fili.**
+⚠️ **配線時は、配線の色にご注意ください。**
 
-| 130 motor | wire color | micro:bit shield pin |micro:bit board pin |
+| 130 モーター | 配線色 | micro:bit シールド ピン |micro:bit ボード ピン |
 | :--: | :--: | :--: | :--: |
-| G | black | G | G |
-| V | red | V2 | V |
-| IN+ | blue | 2 | P2 |
-| IN- | green | 16 | P16 |
+| G | 黒 | G | G |
+| V | 赤 | V2 | V |
+| IN+ | 青 | 2 | P2 |
+| IN- | 緑 | 16 | P16 |
 
-| OLED display | wire color | micro:bit shield pin |micro:bit board pin |
+| OLED ディスプレイ | 配線色 | micro:bit シールド ピン |micro:bit ボード ピン |
 | :--: | :--: | :--: | :--: |
-| GND | black | G | G |
-| VCC | red | V2 | V |
-| SDA | blue | 20 | P20 |
-| SCL | green | 19 | P19 |
+| GND | 黒 | G | G |
+| VCC | 赤 | V2 | V |
+| SDA | 青 | 20 | P20 |
+| SCL | 緑 | 19 | P19 |
 
 ![Img](./media/couj1.png)
 
-#### 3.3.1.5 Flusso del codice
+#### 3.3.1.5 コードのフロー
 
 ![Img](./media/flow-chart-1.png)
 
-#### 3.3.1.6 Codice di prova
+#### 3.3.1.6 テストコード
 
-⚠️ **Si noti che la soglia 28 nella condizione if() può essere modificata in base alla situazione reale.**
+⚠️ **if() 条件内のしきい値 28 は実際の状況に応じて変更できます。**
 
-**Codice completo:**
+**完全なコード:**
 
 ![Img](./media/couj01.png)
 
-⚠️ **Nota che il codice utilizza C invece di ℃, perché ℃ verrà danneggiato nella visualizzazione sull'OLED.**
+⚠️ **注: コードでは ℃ の代わりに C を使用しています。OLED に表示すると ℃ が文字化けするためです。**
 
 ![Img](./media/line1.png)
 
-**Breve spiegazione:**
+**簡単な説明:**
 
-① Inizializza i pixel dell'OLED, svuota l'OLED, e la matrice LED 5×5 del Micro:bit mostra ![Img](./media/ab3.png).
+① OLED のピクセルを初期化し、OLED をクリアし、micro:bit の 5×5 LED ドットマトリクスが ![Img](./media/ab3.png) を表示します。
 
 ![Img](./media/cou00.png)
 
-② L'OLED mostra il valore della temperatura su una riga.
+② OLED に温度値を1行で表示します。
 
 ![Img](./media/cou01.png)
 
-③ Inserisce una nuova riga.
+③ 改行を挿入します。
 
 ![Img](./media/cou02.png)
 
-④ Istruzione di giudizio: if()...else...
+④ 判断文: if()...else...
 
-Quando la temperatura rilevata dal sensore è maggiore o uguale a 28℃, l'OLED visualizza “Fan on” e il ventilatore ruota. Altrimenti, l'OLED mostra “Fan off” e il ventilatore non funziona.
+センサーで検出した温度が 28℃ 以上の場合、OLED に “Fan on” と表示され、ファンが回転します。それ以外では、OLED に “Fan off” と表示され、ファンは動作しません。
 
 ![Img](./media/cou04.png)
 
-⑤ Ritardo 1000ms (1s).
+⑤ 1000ms（1秒）待機します。
 
 ![Img](./media/cou05.png)
 
-#### 3.3.1.7 Risultato del test
+#### 3.3.1.7 テスト結果
 
 ![Img](./media/4top.png)
 
-Dopo aver effettuato i collegamenti e aver alimentato tramite micro USB cable, collegare l'alimentazione esterna (6 batterie AA) per garantire un'alimentazione sufficiente.
+配線および micro USB ケーブルによる電源供給後、外部電源（単3電池6本）を接続して十分な電力供給を確保してください。
 
-Per l'app Windows 10, basta cliccare su Download. Per il browser, inviare il file “.hex” alla scheda micro:bit.
+Windows 10 用 App ではダウンロードをクリックするだけです。ブラウザの場合は、生成された “.hex” ファイルを micro:bit ボードに送信してください。
 
-Dopo aver caricato il codice di prova sulla scheda micro:bit, la matrice LED 5×5 integrata mostra ![Img](./media/ab3.png), e il display OLED rivela la temperatura e lo stato del ventilatore in tempo reale.
+テストコードを micro:bit ボードにアップロードすると、オンボードの 5×5 LED マトリクスが ![Img](./media/ab3.png) を表示し、OLED は温度とファンの状態をリアルタイムで表示します。
 
-Quando la temperatura supera i 28℃, il ventilatore ruota. Altrimenti, il ventilatore non funzionerà.
+温度が 28℃ を超えるとファンが回転します。そうでない場合、ファンは動作しません。
 
 ![Img](./media/dongtu-1.gif)
 
-⚠️ **Nota: i blocchi da costruzione nell'esperimento non sono inclusi in questo kit.**
+⚠️ **注: 実験で使用したブロックはこのキットに含まれていません。**
 
-<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non viene osservato alcun risultato, premere il pulsante di reset della scheda micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
 
 ![Img](./media/4bottom.png)

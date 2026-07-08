@@ -1,36 +1,36 @@
-### 4.3.2 Rilevatore di intensità luminosa
+### 4.3.2 照度検出器
 
-#### 4.3.2.1 Panoramica
+#### 4.3.2.1 概要
 
 ![Img](./media/top1.png)
 
-Il rivelatore di intensità luminosa, noto anche come illuminance meter o Lux meter, è uno strumento specializzato utilizzato per misurare la quantità totale di luce (ossia l'illuminamento) che incide su una superficie. Funziona principalmente basandosi sull'effetto fotoelettrico.
+照度検出器（イリュミナンスメーター、Luxメーターとも呼ばれる）は、ある面に当たる光の総量（つまり照度）を測定するための専用機器です。主に光電効果に基づいて動作します。
 
-In questo progetto, la luminosità rilevata dal sensore di luce verrà visualizzata in tempo reale sull'OLED. Quando supera un certo valore, l'altoparlante sulla scheda emetterà un allarme come avviso e promemoria.
+このプロジェクトでは、光センサーで検出した明るさをOLEDにリアルタイム表示します。ある値を超えると、基板上のスピーカーがアラームを鳴らして注意・通知します。
 
-I rivelatori di intensità luminosa sono ampiamente utilizzati in quasi tutte le situazioni che richiedono la quantificazione della “luce”, come illuminazione esterna e stradale, progettazione e collaudo dell'illuminazione interna, fotografia e produzione video, architettura e salute, ecc.
+照度検出器は、屋外・道路照明、屋内照明の設計・受入れ、写真・映像制作、建築や健康管理など、「光」を定量化する必要があるほとんどすべての場面で広く利用されています。
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.2.2 Conoscenze dei componenti
+#### 4.3.2.2 部品の説明
 
 ![Img](./media/2top.png)
 
-**Microbit Light Sensor**
+**Microbit 光センサー**
 
 ![Img](./media/j101.png)
 
-Poiché la scheda micro:bit non contiene un proprio fotoresistore, la matrice LED svolge questo compito. Il segnale luminoso viene convertito in input, e viene campionato il tempo di decadimento della tensione in modo che l'intensità luminosa rilevata sia un valore relativo. (**Nota**: la luminosità viene inviata alla porta seriale ed è un valore relativo.)
+micro:bit基板には独自のフォトレジスタが含まれていないため、LEDマトリクスがこの役割を担います。光信号は入力に変換され、電圧の減衰時間がサンプリングされることで、検出された照度は相対値として得られます。（**注**：明るさはシリアルポートに出力され、相対値です。）
 
-**Microbit Speaker**
+**Microbit スピーカー**
 
 ![Img](./media/j901.png)
 
-La scheda Micro: Bit dispone di un altoparlante integrato, che facilita la produzione di suoni per i programmi. È in grado di emettere suoni come risatine, saluti e sbadigli, oltre a tutti i tipi di toni, note e battiti. Per esempio, può riprodurre la canzone Ode to Joy.
+Micro: Bit基板には組み込みスピーカーがあり、プログラムで音を出すのが容易です。笑い声や挨拶、あくびのような音のほか、さまざまな音階やビートを鳴らすことができます。たとえば、曲「Ode to Joy」を演奏できます。
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.2.3 Componenti necessari
+#### 4.3.2.3 必要な部品
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
@@ -38,34 +38,34 @@ La scheda Micro: Bit dispone di un altoparlante integrato, che facilita la produ
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
 |        micro USB cable ×1        | 4 pin wire ×1 |        battery holder ×1        |
 |![Img](./media/AAbattery.png)| | |
-|AA battery(**self-prepared**) ×6| | |
+|AA電池(**別途用意**) ×6| | |
 
-#### 4.3.2.4 Schema di collegamento
+#### 4.3.2.4 配線図
 
-⚠️ **Quando esegui i collegamenti, presta attenzione al colore dei fili.**
+⚠️ **配線の際は、ワイヤーの色に注意してください。**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
-|     GND      |   nero     |          G           |          G          |
-|     VCC      |    rosso   |          V2          |          V          |
-|     SDA      |    blu     |          20          |         P20         |
-|     SCL      |   verde    |          19          |         P19         |
+|     GND      |   black    |          G           |          G          |
+|     VCC      |    red     |          V2          |          V          |
+|     SDA      |    blue    |          20          |         P20         |
+|     SCL      |   green    |          19          |         P19         |
 
 ![Img](./media/couj2.png)
 
-#### 4.3.2.5 Flusso del codice
+#### 4.3.2.5 コードの流れ
 
 ![Img](./media/flow-chart-02.png)
 
-#### 4.3.2.6 Codice di prova
+#### 4.3.2.6 テストコード
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Suggerimento 1: Prima di scaricare il codice sulla scheda Microbit, importa il file di libreria “oled_ssd1306\.py” facendo riferimento a </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">ヒント1: Microbitボードにコードをダウンロードする前に、ライブラリファイル “oled_ssd1306\.py” をインポートしてください。参照</span>** “[MUでのライブラリのインポート](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Suggerimento 2: la soglia nella condizione “if()...elif()...” può essere modificata in base alla situazione reale.**
+⚠️ **ヒント2: “if()...elif()...” 条件内のしきい値は実際の状況に応じて変更できます。**
 
-**Codice completo:**
+**Complete code:**
 
 ```Python
 '''
@@ -74,130 +74,130 @@ Function: OLED displays the light intensity and the microbit light sensor contro
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''
-# importa le librerie correlate
+# 関連ライブラリをインポート
 from microbit import *
 from oled_ssd1306 import *
 import music
 
-val1 = Image("90909:""09990:""99999:""09990:""90909")  # Imposta il pattern
-val2 = Image("00000:""00900:""09990:""00900:""00000")  # Imposta il pattern
+val1 = Image("90909:""09990:""99999:""09990:""90909")  # パターンを設定
+val2 = Image("00000:""00900:""09990:""00900:""00000")  # パターンを設定
 
-# inizializza e cancella oled
-initialize()  # inizializza oled
-clear_oled()  # cancella oled
+# OLEDを初期化してクリア
+initialize()  # OLEDを初期化
+clear_oled()  # OLEDをクリア
 
 while True:
-    clear_oled()  # cancella OLED
-    Lightintensity = display.read_light_level() # Legge l'intensità luminosa rilevata dal sensore di luce del microbit e la assegna alla variabile Lightintensity
-    add_text(0, 0, 'Lightintensity:')  # Visualizza la stringa di caratteri nella posizione corrispondente dell'OLED
-    add_text(16, 0, str(Lightintensity))  # Visualizza Lightintensity nella posizione corrispondente dell'OLED
-    if Lightintensity >= 100: # quando l'intensità luminosa > 100
-       display.show(val1)   # la matrice LED mostra il pattern impostato1
-       music.play("C5:1")   # l'altoparlante riproduce il tono C5
+    clear_oled()  # OLEDをクリア
+    Lightintensity = display.read_light_level() # microbitの光センサーで検出した照度を読み取り、変数Lightintensityに代入
+    add_text(0, 0, 'Lightintensity:')  # OLEDの該当位置に文字列を表示
+    add_text(16, 0, str(Lightintensity))  # OLEDの該当位置にLightintensityを表示
+    if Lightintensity >= 100: # 照度が100以上のとき
+       display.show(val1)   # 5×5LEDマトリクスにパターン1を表示
+       music.play("C5:1")   # スピーカーがC5音を鳴らす
        sleep(50)
-       music.play("D5:2")   # l'altoparlante riproduce il tono D5
+       music.play("D5:2")   # スピーカーがD5音を鳴らす
        sleep(50)
-       music.play("B5:4")   # l'altoparlante riproduce il tono B5
+       music.play("B5:4")   # スピーカーがB5音を鳴らす
        sleep(50)
-    elif Lightintensity > 0 and Lightintensity < 100:  # quando 0 < intensità luminosa < 100
-       display.show(val2)   # la matrice LED mostra il pattern impostato2
-       music.play("C3:1")   # l'altoparlante riproduce il tono C3
-    else: # altrimenti
-       display.clear()   # Imposta la luminosità di tutti i LED a 0 (spento)
-       music.reset()     # nessun tono
+    elif Lightintensity > 0 and Lightintensity < 100:  # 照度が0より大きく100未満のとき
+       display.show(val2)   # 5×5LEDマトリクスにパターン2を表示
+       music.play("C3:1")   # スピーカーがC3音を鳴らす
+    else: # それ以外
+       display.clear()   # 全てのLEDの輝度を0（オフ）に設定
+       music.reset()     # 音を止める
     sleep(1000)
 ```
 
 ![Img](./media/line1.png)
 
-**Breve spiegazione:**
+**簡単な説明:**
 
-① Importare le librerie microbit, oled_ssd1306 e music.
+① microbit、oled_ssd1306、musicのライブラリをインポートします。
 
 ```Python
-# importa le librerie correlate
+# 関連ライブラリをインポート
 from microbit import *
 from oled_ssd1306 import *
 import music
 ```
 
-② Definire due pattern.
+② 2つのパターンを定義します。
 
 ```Python
-val1 = Image("90909:""09990:""99999:""09990:""90909")  # Imposta il pattern
-val2 = Image("00000:""00900:""09990:""00900:""00000")  # Imposta il pattern
+val1 = Image("90909:""09990:""99999:""09990:""90909")  # パターンを設定
+val2 = Image("00000:""00900:""09990:""00900:""00000")  # パターンを設定
 ```
 
-③ Inizializzare i pixel dell'OLED, cancellare l'OLED. 
+③ OLEDのピクセルを初期化し、OLEDをクリアします。
 
 ```Python
-initialize()  # inizializza oled
-clear_oled()  # cancella oled
+initialize()  # OLEDを初期化
+clear_oled()  # OLEDをクリア
 ```
 
-④ Leggere il valore di luminosità dal microbit e visualizzarlo sull'OLED.
+④ microbitで明るさの値を読み取り、OLEDに表示します。
 
 ```Python
-Lightintensity = display.read_light_level() # Legge l'intensità luminosa rilevata dal sensore di luce del microbit e la assegna alla variabile Lightintensity
-add_text(0, 0, 'Lightintensity:')  # Visualizza la stringa di caratteri nella posizione corrispondente dell'OLED
-add_text(16, 0, str(Lightintensity))  # Visualizza Lightintensity nella posizione corrispondente dell'OLED
+Lightintensity = display.read_light_level() # microbitの光センサーで検出した照度を読み取り、変数Lightintensityに代入
+add_text(0, 0, 'Lightintensity:')  # OLEDの該当位置に文字列を表示
+add_text(16, 0, str(Lightintensity))  # OLEDの該当位置にLightintensityを表示
 ```
 
-⑤ Istruzione di selezione: if()...elif()...else...
+⑤ 判定文：if()...elif()...else...
 
-Quando la luminosità rilevata è maggiore o uguale a 100, la matrice 5×5 di LED mostra ![Img](./media/AAB2.png), e l'altoparlante emette il suono di allarme 1.
+検出した明るさが100以上の場合、5×5 LEDマトリクスは ![Img](./media/AAB2.png) を表示し、スピーカーはアラーム音1を鳴らします（高レベルの警告）。
 
 ```Python
-if Lightintensity >= 100: # quando l'intensità luminosa > 100
-   display.show(val1)   # la matrice LED mostra il pattern impostato1
-   music.play("C5:1")   # l'altoparlante riproduce il tono C5
+if Lightintensity >= 100: # 照度が100以上のとき
+   display.show(val1)   # 5×5LEDマトリクスにパターン1を表示
+   music.play("C5:1")   # スピーカーがC5音を鳴らす
    sleep(50)
-   music.play("D5:2")   # l'altoparlante riproduce il tono D5
+   music.play("D5:2")   # スピーカーがD5音を鳴らす
    sleep(50)
-   music.play("B5:4")   # l'altoparlante riproduce il tono B5
+   music.play("B5:4")   # スピーカーがB5音を鳴らす
    sleep(50)
 ```
 
-Se la luminosità rilevata è compresa tra 0 e 100, la matrice 5×5 di LED mostra ![Img](./media/AAB1.png), e l'altoparlante emette il suono di allarme 2.
+検出した明るさが0から100の間の場合、5×5 LEDマトリクスは ![Img](./media/AAB1.png) を表示し、スピーカーはアラーム音2を鳴らします（低レベルの警告）。
 
 ```Python
-elif Lightintensity > 0 and Lightintensity < 100:  # quando 0 < intensità luminosa < 100
-   display.show(val2)   # la matrice LED mostra il pattern impostato2
-   music.play("C3:1")   # l'altoparlante riproduce il tono C3
+elif Lightintensity > 0 and Lightintensity < 100:  # 照度が0より大きく100未満のとき
+   display.show(val2)   # 5×5LEDマトリクスにパターン2を表示
+   music.play("C3:1")   # スピーカーがC3音を鳴らす
 ```
 
-Altrimenti, la matrice 5×5 di LED non mostra nulla e l'altoparlante non emette suoni.
+それ以外の場合、5×5 LEDマトリクスは何も表示せず、スピーカーは鳴りません。
 
 ```Python
-else: # altrimenti
-   display.clear()  # Imposta la luminosità di tutti i LED a 0 (spento)
-   music.reset()    # nessun tono
+else: # それ以外
+   display.clear()  # 全てのLEDの輝度を0（オフ）に設定
+   music.reset()    # 音を止める
 ```
 
-⑥ Pausa di 1000 ms (1 s).
+⑥ 1000ms（1秒）待機します。
 
 ```Python
 sleep(1000)
 ```
 
-#### 4.3.2.7 Risultato del test
+#### 4.3.2.7 テスト結果
 
 ![Img](./media/4top.png)
 
-Dopo aver effettuato i collegamenti e aver alimentato tramite cavo micro USB, collegare l'alimentazione esterna (6 batterie AA) per garantire un'alimentazione sufficiente, e cliccare “<span style="color: rgb(255, 76, 65);">Flash</span>” per scaricare il codice sulla scheda micro:bit.
+配線してmicro USBケーブルで電源を入れた後、外部電源（AA電池6本）に接続して十分な電源供給を確保し、“<span style="color: rgb(255, 76, 65);">Flash</span>” をクリックしてコードをmicro:bitボードにダウンロードします。
 
 ![Img](./media/A124.png)
 
-Dopo aver caricato il codice di prova, premere il pulsante di reset sul retro del micro:bit.
+テストコードをアップロードしたら、micro:bitの背面にあるリセットボタンを押してください。
 
 ![Img](./media/A455.png)
 
-L'OLED mostra in tempo reale il valore di luminosità rilevato dal sensore di luce. Quando la luminosità rilevata è maggiore di 100, la matrice 5×5 di LED mostra ![Img](./media/AAB2.png), e l'altoparlante emette il suono di allarme 1 come avviso di livello elevato. Se la luminosità rilevata è compresa tra 0 e 100, la matrice 5×5 di LED mostra ![Img](./media/AAB1.png), e l'altoparlante emette il suono di allarme 2 come avviso di livello basso. Altrimenti, la matrice 5×5 di LED non mostra nulla e l'altoparlante non emette suoni.
+OLEDには光センサーで検出した明るさの値がリアルタイムに表示されます。検出した明るさが100より大きい場合、5×5 LEDマトリクスは ![Img](./media/AAB2.png) を表示し、スピーカーは高レベルの警告としてアラーム音1を鳴らします。検出した明るさが0から100の間の場合、5×5 LEDマトリクスは ![Img](./media/AAB1.png) を表示し、スピーカーは低レベルの警告としてアラーム音2を鳴らします。それ以外の場合、5×5 LEDマトリクスは何も表示せず、スピーカーは鳴りません。
 
 ![Img](./media/dongtu-2.gif)
 
-⚠️ **Nota: I mattoncini da costruzione nell'esperimento non sono inclusi in questo kit.**
+⚠️ **注意: 実験で使用しているブロックはこのキットに含まれていません。**
 
-<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osservano risultati, premere il pulsante di reset della scheda micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bitボードのリセットボタンを押してください。)</span>
 
 ![Img](./media/4bottom.png)

@@ -1,64 +1,64 @@
-### 4.3.3 Rilevatore di raggi ultravioletti solari
+### 4.3.3 太陽紫外線検出器
 
-#### 4.3.3.1 Panoramica
+#### 4.3.3.1 概要
 
 ![Img](./media/top1.png)
 
-Il rilevatore di raggi ultravioletti solari è uno strumento di precisione usato per misurare l'intensità della radiazione ultravioletta proveniente dal sole. Rileva la radiazione ultravioletta (UV) invisibile all'occhio umano e ne quantifica l'intensità. Simili ai rilevatori di intensità luminosa, si basano anch'essi sull'effetto fotoelettrico, ma il loro nucleo risiede nella rilevazione selettiva dei raggi ultravioletti.
+太陽紫外線検出器は、太陽からの紫外線の強度を測定するための精密機器です。人間の目には見えない紫外線（UV）を検出し、その強度を定量化します。照度検出器と同様に光電効果をベースとしていますが、その核心は紫外線を選択的に検出する点にあります。
 
-In questo progetto, l'OLED mostrerà in tempo reale l'intensità ultravioletta rilevata. Quando supera un certo valore, l'altoparlante sulla scheda emetterà un allarme e la matrice LED 5×5 mostrerà un pattern come avviso.
+本プロジェクトでは、OLEDが検出した紫外線強度をリアルタイムに表示します。ある値を超えると、ボード上のスピーカーがアラームを鳴らし、5×5 LEDマトリクスが警告用のパターンを表示します。
 
-Il rilevatore di raggi ultravioletti solari è ampiamente usato in quasi tutte le occasioni che richiedono la quantificazione della “luce ultravioletta”, inclusi test di lampade per polimerizzazione UV e prodotti solari, apparecchi per fototerapia UV, monitoraggio di lampade di sterilizzazione UV in sistemi di purificazione dell'acqua e dell'aria, ecc.
+紫外線検出器は「紫外線」を定量化する必要のあるほぼすべての場面で広く使用されています。UV硬化ランプや日焼け止め製品のテスト、紫外線光線療法機器、浄水システムや空気清浄システム内の紫外線殺菌ランプの監視などが含まれます。
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.3.2 Conoscenze sui componenti
+#### 4.3.3.2 コンポーネント知識
 
 ![Img](./media/2top.png)
 
-**Sensore di raggi ultravioletti**
+**Solar Ultraviolet Sensor**
 
 ![Img](./media/UV-sensor.png)
 
-Il sensore ultravioletti è utilizzato per rilevare i raggi UV, ed è principalmente composto da G365S01M basato su fotodiodi a semiconduttore. Può convertire l'intensità della radiazione UV nell'ambiente in un segnale di tensione analogico leggibile da un microcontrollore (come una scheda micro:bit). Il suo schema è il seguente:
+紫外線センサは紫外線を検出するためのもので、主に半導体フォトダイオードに基づく G365S01M で構成されています。環境中の紫外線照度を、マイコン（例：micro:bit ボード）で読み取れるアナログ電圧信号に変換できます。回路図は以下の通りです。
 
 ![Img](./media/UV.png)
 
-Conversione fotoelettrica: Quando il fotodiodo ultraviolettà interno al sensore è esposto alla luce UV, genera una corrente estremamente debole (proporzionale all'intensità UV).
+フォト電気変換：センサ内部の紫外線フォトダイオードが紫外線にさらされると、非常に微弱な電流が発生します（紫外線強度に比例）。
 
-Amplificazione della corrente: Questa debole corrente viene amplificata dall'amplificatore operazionale integrato internamente.
+電流増幅：この微弱な電流は内部に統合されたオペアンプで増幅されます。
 
-Uscita del segnale: Il segnale amplificato esce direttamente come tensione analogica da un pin. Il valore di tensione è solitamente compreso tra 0V e 1V (con alimentazione 3.3V). Più intensa è l'UV, più alta sarà la tensione.
+信号出力：増幅された信号がピンから直接アナログ電圧として出力されます。電圧値は通常0V〜1Vの範囲です（3.3V電源時）。紫外線強度が強いほど電圧は高くなります。
 
-**Parametri:**
+**仕様:**
 
-- Tensione di funzionamento: DC 5V
-- Lunghezza d'onda di risposta di picco: 355nm (λmax)
-- Responsività di picco (355nm) : 0.18A/W (Rmax)
-- Intervallo di risposta spettrale: 220~370nm
-- Rapporto di responsività UV/luce visibile (Rmax/R400nm): > ![Img](media/103.png)(VB)
+- 動作電圧: DC 5V
+- 応答波長ピーク: 355nm (λmax)
+- ピーク感度 (355nm) : 0.18A/W (Rmax)
+- スペクトル応答範囲: 220~370nm
+- 紫外/可視光応答比 (Rmax/R400nm): > ![Img](media/103.png)(VB)
 
-**Microbit 5×5LED Matrix**
+**Microbit 5×5LED マトリクス**
 
 ![Img](./media/j101.png)
 
-La matrice LED della scheda micro:bit contiene 25 LED disposti a griglia. Possiamo controllare un determinato LED integrando il suo valore di posizione nel codice di prova. Teoricamente possiamo accendere più LED contemporaneamente per mostrare pattern, cifre e scorrimento di caratteri.
+micro:bit ボードのLEDマトリクスは格子状に25個のLEDを含みます。テストコード内で位置値を指定することで特定のLEDを制御できます。理論上は複数のLEDを同時に点灯させてパターン、数字、スクロール文字などを表示できます。
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.3.3 Componenti richiesti
+#### 4.3.3.3 必要な部品
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|   micro:bit V2 main board ×1   |        micro:bit shield ×1         |           OLED display ×1           |
+|   micro:bit V2 メインボード ×1   |        micro:bit シールド ×1         |           OLED ディスプレイ ×1           |
 |![Img](./media/UV-sensor1.png)|![Img](./media/usb.png) |![Img](./media/4pin.png)|
-|     ultraviolet sensor ×1      |         micro USB cable×1          | 4 pin wire ×1 |
+|     紫外線センサ ×1      |         micro USB ケーブル ×1          | 4 ピン ワイヤ ×1 |
 |![Img](./media/3pin.png)|![Img](./media/batterycase.png)|![Img](./media/AAbattery.png)|
-|         3 pin wire ×1          |         battery holder ×1          |  AA battery(**self-prepared**) ×6   |
+|         3 ピン ワイヤ ×1          |         電池ホルダー ×1          |  AA 電池（**自分で用意**） ×6   |
 
-#### 4.3.3.4 Schema di collegamento
+#### 4.3.3.4 配線図
 
-⚠️ **Quando effettuate i collegamenti, prestate attenzione al colore dei fili.**
+⚠️ **配線の際はワイヤの色にご注意ください。**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
@@ -75,19 +75,19 @@ La matrice LED della scheda micro:bit contiene 25 LED disposti a griglia. Possia
 
 ![Img](./media/couj3.png)
 
-#### 4.3.3.5 Flusso del codice
+#### 4.3.3.5 コードフロー
 
 ![Img](./media/flow-chart-03.png)
 
-#### 4.3.3.6 Codice di prova
+#### 4.3.3.6 テストコード
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Suggerimento 1: Prima di scaricare il codice sulla scheda Microbit, importare il file di libreria “oled_ssd1306\.py” facendo riferimento a </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: Microbit ボードにコードをダウンロードする前に、ライブラリファイル “oled_ssd1306\.py” をインポートしてください。参照：</span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Suggerimento 2: La soglia 5 nella condizione if() può essere modificata in base alla situazione reale.**
+⚠️ **Tip 2: if() 文内のしきい値 5 は実際の状況に応じて変更できます。**
 
-**Codice completo:**
+**Complete code:**
 
 ```Python
 '''
@@ -143,9 +143,9 @@ while True:
 
 ![Img](./media/line1.png)
 
-**Spiegazione breve:**
+**簡単な説明:**
 
-① Importare le librerie microbit, oled_ssd1306, music e math.
+① microbit、oled_ssd1306、music、math のライブラリをインポートします。
 
 ```Python
 from microbit import *
@@ -154,20 +154,20 @@ import music
 import math
 ```
 
-② Inizializzare i pixel dell'OLED, cancellare l'OLED.
+② OLED を初期化し、クリアします。
 
 ```Python
 initialize()  # initialize oled
 clear_oled()  # clear oled
 ```
 
-③ Inizializzare il pin del sensore di raggi ultravioletti solari.
+③ 太陽紫外線センサのピンを初期化します。
 
 ```Python
 uv_sensor = pin1
 ```
 
-④ Definire la sotto-funzione per il valore ultravioletti rilevato dal sensore.
+④ センサが検出した紫外線値を返すサブ関数を定義します。
 
 ```Python
 def read_uv_index():
@@ -185,7 +185,7 @@ def read_uv_index():
     return round(uvi, 1)
 ```
 
-⑤ Leggere il valore ultravioletti del sensore e visualizzarlo sull'OLED.
+⑤ センサの紫外線値を読み取りOLEDに表示します。
 
 ```Python
 uv = read_uv_index() # Read the ultraviolet intensity level detected by the ultraviolet sensor
@@ -193,9 +193,9 @@ add_text(0, 0, "UV Intensity:")  # Display the character string in the correspon
 add_text(14, 0, str(int(uv)))  # Display Ultraviolet intensity level in the corresponding position of OLED
 ```
 
-⑥ Istruzione di giudizio: if()...else...
+⑥ 判定文: if()...else...
 
-Quando l'intensità ultravioletta rilevata dalla luce solare è maggiore o uguale a 5, la matrice LED 5×5 mostra ![Img](./media/ab1.png) e ![Img](./media/ab2.png), e l'altoparlante emette l'allarme. Altrimenti, la matrice mostra ![Img](./media/ab3.png) e l'altoparlante non suona.
+太陽光の検出された紫外線強度が5以上の場合、5×5 LEDマトリクスは ![Img](./media/ab1.png) と ![Img](./media/ab2.png) を表示し、スピーカーがアラームを鳴らします。そうでない場合、マトリクスは ![Img](./media/ab3.png) を表示し、スピーカーはアラームを鳴らしません。
 
 ```Python
 if uv >= 5:    # when uv level >=5
@@ -210,32 +210,32 @@ else: # or
    music.reset()              # no tone
 ```
 
-⑦ Ritardo 1000ms (1s).
+⑦ 1000ms（1秒）待機します。
 
 ```Python
 sleep(1000)
 ```
 
-#### 4.3.3.7 Risultato del test
+#### 4.3.3.7 テスト結果
 
 ![Img](./media/4top.png)
 
-Dopo aver collegato e acceso tramite cavo micro USB, collegare l'alimentazione esterna (6 batterie AA) per garantire un'alimentazione sufficiente, e cliccare “<span style="color: rgb(255, 76, 65);">Flash</span>” per scaricare il codice sulla scheda micro:bit.
+配線後、micro USB ケーブルで電源を入れ、外部電源（6本のAA電池）を接続して十分な電源供給を確保し、「<span style="color: rgb(255, 76, 65);">Flash</span>」をクリックしてコードをmicro:bitボードにダウンロードします。
 
 ![Img](./media/A125.png)
 
-Dopo aver caricato il codice di test, premere il pulsante di reset sul retro della micro:bit.
+テストコードをアップロードしたら、micro:bit の裏面にあるリセットボタンを押してください。
 
 ![Img](./media/A455.png)
 
-⚠️ **Nota:** Ambiente di test per il sensore ultravioletti: luce solare di metà giornata (10:00-14:00); evitare ombreggiature; puntare direttamente il sensore verso il sole.
+⚠️ **注意:** 紫外線センサのテスト環境: 正午前後の日光（10:00〜14:00）；影を避ける；センサを直接太陽に向けること。
 
-L'OLED mostra in tempo reale l'intensità ultravioletta rilevata. Quando l'intensità ultravioletta rilevata dalla luce solare è maggiore o uguale a 5, la matrice LED 5×5 mostra ![Img](./media/ab1.png) e ![Img](./media/ab2.png), e l'altoparlante emette l'allarme. Altrimenti, la matrice mostra ![Img](./media/ab3.png) e l'altoparlante non suona.
+OLEDは検出された紫外線強度をリアルタイムで表示します。太陽光の検出された紫外線強度が5以上の場合、5×5 LEDマトリクスは ![Img](./media/ab1.png) と ![Img](./media/ab2.png) を表示し、スピーカーがアラームを鳴らします。そうでない場合、マトリクスは ![Img](./media/ab3.png) を表示し、スピーカーはアラームを鳴らしません。
 
 ![Img](./media/dongtu-3.gif)
 
-⚠️ **Nota: I blocchi di costruzione nell'esperimento non sono inclusi in questo kit.**
+⚠️ **注意: 実験で使用するブロック（building blocks）はこのキットに含まれていません。**
 
-<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osserva alcun risultato, premere il pulsante di reset della scheda micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">（**Tip:** 結果が観測されない場合は、micro:bit ボードのリセットボタンを押してください。）</span>
 
 ![Img](./media/4bottom.png)

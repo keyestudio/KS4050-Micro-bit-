@@ -1,116 +1,116 @@
-### 3.3.2 Rilevatore di Intensità Luminosa
+### 3.3.2 Light Intensity Detector
 
-#### 3.3.2.1 Panoramica
+#### 3.3.2.1 Overview
 
 ![Img](./media/top1.png)
 
-Il rilevatore di intensità luminosa, noto anche come illuminometro o Lux metro, è uno strumento specializzato utilizzato per misurare la quantità totale di luce (cioè l'illuminamento) che cade su una superficie. Funziona principalmente basandosi sull'effetto fotoelettrico.
+光度検出器（照度計、Luxメーターとも呼ばれる）は、表面に当たる光の総量（すなわち照度）を測定するための専用機器です。主に光電効果に基づいて動作します。
 
-In questo progetto, la luminosità rilevata dal sensore di luce verrà mostrata in tempo reale sull'OLED. Quando supera un certo valore, l'altoparlante sulla scheda emetterà un allarme come avvertimento e promemoria.
+このプロジェクトでは、光センサーが検出した明るさをOLEDにリアルタイムで表示し、ある値を超えるとボード上のスピーカーが警報を鳴らして注意を促します。
 
-I rilevatori di intensità luminosa sono ampiamente utilizzati in quasi tutte le situazioni che richiedono la quantificazione della "luce", come l'illuminazione esterna e stradale, la progettazione e la verifica dell'illuminazione interna, la fotografia e la produzione video, l'architettura e la salute, ecc.
+光度検出器は、屋外や道路照明、屋内照明の設計・受け入れ、写真・映像制作、建築や健康管理など、「光」を定量化する必要があるほとんどすべての場面で広く使用されています。
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.2.2 Conoscenze sui Componenti
+#### 3.3.2.2 Component Knowledge
 
 ![Img](./media/2top.png)
 
-**Microbit Sensore di luce**
+**Microbit Light Sensor**
 
 ![Img](./media/j101.png)
 
-Poiché la scheda micro:bit non contiene un proprio fotoresistore, la matrice di LED se ne farà carico. Il segnale luminoso viene convertito in ingresso e viene campionato il tempo di decadimento della tensione in modo che l'intensità luminosa rilevata sia un valore relativo. (**Nota**: la luminosità è inviata alla porta seriale ed è un valore relativo.)
+micro:bit ボード自体にはフォトレジスタが搭載されていないため、LEDマトリクスがこの役割を担います。光信号は入力に変換され、電圧の減衰時間がサンプリングされるため、検出される明るさは相対値となります。（**Note**: 明るさはシリアルポートへ出力され、相対値です。）
 
-**Microbit Altoparlante**
+**Microbit Speaker**
 
 ![Img](./media/j901.png)
 
-La scheda Micro:bit dispone di un altoparlante integrato, che facilita la generazione di suoni dai programmi. È in grado di produrre suoni come risatine, saluti e sbadigli, oltre a tutti i tipi di toni, note e ritmi. Per esempio, può riprodurre il brano Ode to Joy.
+Micro: Bit ボードには組み込みのスピーカーがあり、プログラムから音を出すことが容易です。くすくす笑いや挨拶、あくびの音から各種のトーン、音階、ビートまで鳴らすことができます。例えば「喜びの歌」を演奏することも可能です。
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.2.3 Componenti Richiesti
+#### 3.3.2.3 Required Components
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    scheda principale micro:bit V2 ×1    |        micro:bit shield ×1         |Display OLED ×1 |
+|    micro:bit V2 main board ×1    |        micro:bit shield ×1         |OLED display ×1 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-| cavo micro USB ×1 | cavo a 4 pin ×1 | portabatterie ×1|
+| micro USB cable ×1 |4 pin wire ×1 |battery holder ×1|
 |![Img](./media/AAbattery.png)| | |
-| Batterie AA (**fornite dall'utente**) ×6| | |
+|単三電池(**自己準備**) ×6| | |
 
-#### 3.3.2.4 Schema dei Collegamenti
+#### 3.3.2.4 Wiring Diagram
 
-⚠️ **Quando effettuate i collegamenti, fate attenzione al colore dei fili.**
+⚠️ **配線時はワイヤーの色にご注意ください。**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| GND | black | G | G |
-| VCC | red | V2 | V |
-| SDA | blue | 20 | P20 |
-| SCL | green | 19 | P19 |
+| GND | 黒 | G | G |
+| VCC | 赤 | V2 | V |
+| SDA | 青 | 20 | P20 |
+| SCL | 緑 | 19 | P19 |
 
 ![Img](./media/couj2.png)
 
-#### 3.3.2.5 Flusso del Codice
+#### 3.3.2.5 Code Flow
 
 ![Img](./media/flow-chart-2.png)
 
-#### 3.3.2.6 Codice di Test
+#### 3.3.2.6 Test Code
 
-⚠️ **Nota: la soglia nella condizione “if()...else if()...” può essere modificata in base alla situazione reale.**
+⚠️ **「if()...else if()...」の条件におけるしきい値は、実際の状況に応じて変更できます。**
 
-**Codice completo:**
+**Complete code:**
 
 ![Img](./media/couj02.png)
 
 ![Img](./media/line1.png)
 
-**Breve spiegazione:**
+**Brief explanation:**
 
-① Inizializza i pixel dell'OLED, pulisce l'OLED. 
+① OLEDのピクセルを初期化し、OLEDをクリアします。 
 
 ![Img](./media/cou06.png)
 
-② L'OLED mostra il valore di luminosità su una riga.
+② OLEDの1行に明るさの値を表示します。
 
 ![Img](./media/cou07.png)
 
-③ Istruzione di giudizio: if()...else if()...else...
+③ 判定文： if()...else if()...else...
 
-Quando la luminosità rilevata è maggiore o uguale a 100, la matrice LED 5×5 mostra ![Img](./media/AAB2.png), e l'altoparlante emette il suono di allarme 1.
+検出された明るさが100以上のとき、5×5 LEDマトリクスは ![Img](./media/AAB2.png) を表示し、スピーカーはアラーム音1を鳴らします。
 
 ![Img](./media/cou08.png)
 
-Se la luminosità rilevata è compresa tra 0 e 100, la matrice LED 5×5 mostra ![Img](./media/AAB1.png), e l'altoparlante emette il suono di allarme 2.
+検出された明るさが0〜100の間の場合、5×5 LEDマトリクスは ![Img](./media/AAB1.png) を表示し、スピーカーはアラーム音2を鳴らします。
 
 ![Img](./media/cou09.png)
 
-Altrimenti, la matrice LED 5×5 non mostra nulla e l'altoparlante non suona.
+それ以外の場合、5×5 LEDマトリクスは何も表示せず、スピーカーは鳴りません。
 
 ![Img](./media/cou10.png)
 
-④ Ritardo 1000 ms (1 s).
+④ Delay 1000ms(1s)。
 
 ![Img](./media/cou05.png)
 
-#### 3.3.2.7 Risultato del Test
+#### 3.3.2.7 Test Result
 
 ![Img](./media/4top.png)
 
-Dopo aver effettuato i collegamenti e alimentato tramite cavo micro USB, connettere l'alimentazione esterna (6 batterie AA) per garantire una sufficiente alimentazione.
+配線を行い、micro USBケーブルで電源を入れた後、十分な電源供給を確保するために外部電源（単三電池6本）を接続してください。
 
-Per l'app Windows 10, basta cliccare Download. Per il browser, inviare il file “.hex” alla scheda micro:bit.
+Windows 10 Appでは、ダウンロードをクリックするだけです。ブラウザ版では、“.hex”ファイルをmicro:bitボードに送ってください。
 
-Dopo aver caricato il codice di test sulla scheda micro:bit, l'OLED mostra in tempo reale il valore di luminosità rilevato dal sensore di luce.
+テストコードをmicro:bitボードにアップロードすると、OLEDに光センサーが検出した明るさの値がリアルタイムで表示されます。
 
-Quando la luminosità rilevata è maggiore di 100, la matrice LED 5×5 mostra ![Img](./media/AAB2.png), e l'altoparlante emette il suono di allarme 1 come avviso di alto livello. Se la luminosità rilevata è compresa tra 0 e 100, la matrice LED 5×5 mostra ![Img](./media/AAB1.png), e l'altoparlante emette il suono di allarme 2 come avviso di basso livello. Altrimenti, la matrice LED 5×5 non mostra nulla e l'altoparlante non suona.
+検出された明るさが100より大きいとき、5×5 LEDマトリクスは ![Img](./media/AAB2.png) を表示し、スピーカーは高レベルの警告としてアラーム音1を鳴らします。検出された明るさが0〜100の間の場合、5×5 LEDマトリクスは ![Img](./media/AAB1.png) を表示し、スピーカーは低レベルの警告としてアラーム音2を鳴らします。それ以外の場合、5×5 LEDマトリクスは何も表示せず、スピーカーは鳴りません。
 
 ![Img](./media/dongtu-2.gif)
 
-⚠️ **Nota: i mattoni di costruzione nell'esperimento non sono inclusi in questo kit.**
+⚠️ **注意: 実験で使用するブロックはこのキットに含まれていません。**
 
-<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osserva alcun risultato, premere il pulsante di reset della scheda micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
 
 ![Img](./media/4bottom.png)

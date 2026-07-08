@@ -1,11 +1,11 @@
-## Risoluzione dei problemi
+## トラブルシューティング
 
-1\. Dopo aver caricato il codice, la matrice di punti a bordo del micro:bit mostra una faccina che piange e poi scorre per visualizzare i messaggi di errore.
+1\. コードをアップロードした後、micro:bit のオンボードドットマトリクスに泣き顔が表示され、その後エラーメッセージがスクロール表示される。
 
-2\. Se carichi il codice dei progetti di base per Micro:bit, fai clic su ![Img](./media/5457.png) per verificare se sono stati aggiunti o cancellati accidentalmente caratteri o simboli. Tuttavia, dopo il controllo potrebbero apparire alcuni avvisi che non sono errori.
+2\. Micro:bit の基本プロジェクトのコードをアップロードする場合は、![Img](./media/5457.png) をクリックして、文字や記号が誤って追加されたり削除されたりしていないか確認してください。チェック後に警告が表示されることがありますが、それらは必ずしもエラーではありません。
 
-3\. Se carichi il codice dei progetti per auto intelligente, controlla se la libreria per micro:bit è importata. Per le istruzioni, fai riferimento a "**Importare la libreria su Micro:bit con MU**".
+3\. スマートカーのプロジェクトのコードをアップロードする場合は、micro:bit ライブラリがインポートされているか確認してください。方法については、**MU 上での Micro:bit へのライブラリのインポート方法** を参照してください。
 
-4\. Dopo aver caricato il codice, non compare alcun messaggio sul monitor seriale dopo aver cliccato ![Img](./media/5530.png). Ricorda di premere il pulsante di reset a bordo sul retro del Micro:bit, come mostrato di seguito:
+4\. コードをアップロードした後、![Img](./media/5530.png) をクリックしてもシリアルモニターに何も表示されない場合は、Micro:bit 裏面のオンボードリセットボタンを必ず押してください。下図のように示します:
 
 ![Img](./media/455.png)

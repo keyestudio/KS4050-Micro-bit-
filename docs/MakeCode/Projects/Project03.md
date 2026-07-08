@@ -1,132 +1,132 @@
-### 3.3.3 Rilevatore solare di raggi ultravioletti
+### 3.3.3 太陽紫外線検出器
 
-#### 3.3.3.1 Panoramica
+#### 3.3.3.1 概要
 
 ![Img](./media/top1.png)
 
-Il rilevatore solare di raggi ultravioletti è uno strumento di precisione usato per misurare l'intensità della radiazione ultravioletta proveniente dal sole. Rileva i raggi ultravioletti (UV) invisibili all'occhio umano e ne quantifica l'intensità. Simili ai rivelatori di intensità luminosa, si basano sull'effetto fotoelettrico, ma il loro nucleo risiede nella rilevazione selettiva dei raggi ultravioletti.
+太陽紫外線検出器は、太陽からの紫外線放射の強度を測定するための精密機器です。人間の目には見えない紫外線（UV）を検出し、その強度を定量化します。光強度検出器と同様に光電効果に基づいていますが、コアとなるのは紫外線を選択的に検出する点にあります。
 
-In questo progetto, l'OLED mostrerà in tempo reale l'intensità ultravioletta rilevata. Quando supera un certo valore, l'altoparlante sulla scheda emetterà un allarme e la matrice LED 5×5 visualizzerà un pattern come avviso.
+このプロジェクトでは、OLED に検出した紫外線強度をリアルタイムで表示します。ある値を超えると、基板上のスピーカーが警報を鳴らし、5×5 LED マトリクスがパターンを表示して警告を行います。
 
-Il rilevatore solare di raggi ultravioletti è ampiamente utilizzato in quasi tutte le occasioni che richiedono la quantificazione della “luce ultravioletta”, inclusi test di lampade per polimerizzazione UV e prodotti solari, apparecchiature per la fototerapia UV, monitoraggio di lampade di sterilizzazione UV in sistemi di purificazione dell'acqua e dell'aria, ecc.
+太陽紫外線検出器は、UV 硬化ランプや日焼け止め製品のテスト、紫外線光線療法機器、水処理・空気浄化システムの紫外線殺菌ランプの監視など、「紫外線」を定量化する必要があるほぼすべての場面で広く使用されています。
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.3.2 Conoscenze sui componenti
+#### 3.3.3.2 部品の説明
 
 ![Img](./media/2top.png)
 
-**Sensore solare di raggi ultravioletti**
+**太陽紫外線センサー**
 
 ![Img](./media/UV-sensor.png)
 
-Il sensore ultravioletti è usato per rilevare i raggi ultravioletti ed è composto principalmente da G365S01M basato su fotodiodi semiconduttori. Può convertire l'intensità della radiazione UV nell'ambiente in un segnale di tensione analogica leggibile da un microcontrollore (come la scheda micro:bit). Il suo schema è il seguente:
+この紫外線センサーは紫外線を検出するためのもので、主に半導体フォトダイオードに基づく G365S01M で構成されています。周囲の UV 放射強度をマイコン（例えば micro:bit ボード）が読み取れるアナログ電圧信号に変換できます。概略図は次の通りです。
 
 ![Img](./media/UV.png)
 
-Conversione fotoelettrica: Quando il fotodiodo ultravioletti all'interno del sensore è esposto alla luce UV, genera una corrente estremamente debole (proporzionale all'intensità UV).
+光電変換: センサー内部の紫外線フォトダイオードが紫外線にさらされると、非常に微弱な電流（UV 強度に比例）を発生します。
 
-Amplificazione della corrente: Questa corrente debole viene amplificata dall'amplificatore operazionale integrato internamente.
+電流増幅: この微弱な電流は内部に組み込まれたオペアンプによって増幅されます。
 
-Uscita del segnale: Il segnale amplificato esce direttamente come tensione analogica da un pin. Il valore di tensione è solitamente tra 0V e 1V (con alimentazione 3.3V). Più intensa è l'intensità UV, più alta sarà la tensione.
+信号出力: 増幅された信号はピンからアナログ電圧として直接出力されます。電圧値は通常 0V から 1V の範囲（3.3V 電源時）で、UV 強度が強いほど電圧が高くなります。
 
-**Parametri:**
+**パラメータ:**
 
-- Tensione di esercizio: DC 5V
-- Lunghezza d'onda di risposta di picco: 355nm (λmax)
-- Sensibilità di picco (355nm) : 0.18A/W (Rmax)
-- Gamma di risposta spettrale: 220~370nm
-- Rapporto di sensibilità UV/luce visibile (Rmax/R400nm): > ![Img](./media/103.png)(VB)
+- 動作電圧: DC 5V
+- 最大応答波長: 355nm (λmax)
+- 最大感度（355nm）: 0.18A/W (Rmax)
+- スペクトル応答範囲: 220~370nm
+- UV/可視光応答度比 (Rmax/R400nm): > ![Img](./media/103.png)(VB)
 
-**Matrice LED 5×5 del micro:bit**
+**micro:bit の 5×5 LED マトリクス**
 
 ![Img](./media/j101.png)
 
-La matrice LED della scheda micro:bit contiene 25 LED disposti in una griglia. Possiamo controllare un determinato LED integrando il suo valore di posizione nel codice di prova. In teoria, possiamo accendere molti LED contemporaneamente per mostrare pattern, cifre e caratteri scorrevoli.
+micro:bit ボードの LED マトリクスは格子状に 25 個の LED を含みます。テストコード内で位置番号を指定することで特定の LED を制御できます。理論上、複数の LED を同時に点灯させてパターン、数字、スクロール文字などを表示できます。
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.3.3 Componenti richiesti
+#### 3.3.3.3 必要部品
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|   micro:bit V2 main board ×1   |        micro:bit shield ×1         |OLED display ×1 |
+|   micro:bit V2 メインボード ×1   |        micro:bit シールド ×1         |OLED ディスプレイ ×1 |
 |![Img](./media/UV-sensor1.png)|![Img](./media/usb.png) |![Img](./media/4pin.png)|
-| sensore ultravioletti ×1 |micro USB cable×1|4 pin wire ×1 |
+| 紫外線センサー ×1 |micro USB ケーブル ×1|4ピンケーブル ×1 |
 |![Img](./media/3pin.png)|![Img](./media/batterycase.png)|![Img](./media/AAbattery.png)|
-|3 pin wire ×1 |battery holder ×1|Batterie AA (**fornite dall'utente**) ×6|
+|3ピンケーブル ×1 |電池ホルダー ×1|単三電池（**自分でご用意ください**） ×6|
 
-#### 3.3.3.4 Diagramma dei collegamenti
+#### 3.3.3.4 配線図
 
-⚠️ **Quando effettuate i collegamenti, fate attenzione al colore dei fili.**
+⚠️ **配線する際は、配線の色にご注意ください。**
 
-| OLED display | colore filo | pin shield micro:bit | pin scheda micro:bit |
+| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| GND | black | G | G |
-| VCC | red | V2 | V |
-| SDA | blue | 20 | P20 |
-| SCL | green | 19 | P19 |
+| GND | 黒 | G | G |
+| VCC | 赤 | V2 | V |
+| SDA | 青 | 20 | P20 |
+| SCL | 緑 | 19 | P19 |
 
-| sensore ultravioletti | colore filo | pin shield micro:bit | pin scheda micro:bit |
+| 紫外線センサー | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| G | black | G | G |
-| V | red | V2 | V |
-| S | yellow | 1 | P1 |
+| G | 黒 | G | G |
+| V | 赤 | V2 | V |
+| S | 黄 | 1 | P1 |
 
 ![Img](./media/couj3.png)
 
-#### 3.3.3.5 Flusso del codice
+#### 3.3.3.5 コードの流れ
 
 ![Img](./media/flow-chart-3.png)
 
-#### 3.3.3.6 Codice di test
+#### 3.3.3.6 テストコード
 
-⚠️ **Nota che la soglia 5 nella condizione if() può essere modificata in base alla situazione reale.**
+⚠️ **if() 条件のしきい値 5 は実際の状況に応じて変更できます。**
 
-**Codice completo:**
+**完全なコード:**
 
 ![Img](./media/couj03.png)
 
 ![Img](./media/line1.png)
 
-**Spiegazione breve:**
+**簡単な説明:**
 
-① Inizializza i pixel dell'OLED, cancella l'OLED.
+① OLED のピクセルを初期化し、OLED をクリアする。 
 
 ![Img](./media/cou06.png)
 
-② L'OLED mostra l'intensità ultravioletta solare su una riga.
+② OLED に太陽の紫外線強度を1行で表示する。
 
 ![Img](./media/cou11.png)
 
-③ Istruzione condizionale: if()...else...
+③ 判定文: if()...else...
 
-Quando l'intensità ultravioletta del sole rilevata è maggiore o uguale a 5, la matrice LED 5×5 mostra ![Img](./media/ab1.png) e ![Img](./media/ab2.png), e l'altoparlante avvisa. Altrimenti, la matrice mostra ![Img](./media/ab3.png) e l'altoparlante non emette suono.
+検出した太陽の紫外線強度が 5 以上の場合、5×5 LED マトリクスは ![Img](./media/ab1.png) と ![Img](./media/ab2.png) を表示し、スピーカーが警報を鳴らします。そうでなければ、マトリクスは ![Img](./media/ab3.png) を表示し、スピーカーは鳴りません。
 
 ![Img](./media/cou12.png)
 
-④ Ritardo 1000 ms (1 s).
+④ 1000ms（1秒）待機する。
 
 ![Img](./media/cou05.png)
 
-#### 3.3.3.7 Risultato del test
+#### 3.3.3.7 テスト結果
 
 ![Img](./media/4top.png)
 
-Dopo aver collegato e alimentato tramite cavo micro USB, collegare l'alimentazione esterna (6 batterie AA) per garantire un'alimentazione sufficiente.
+配線を行い micro USB ケーブルで電源を入れた後、外部電源（単三電池6本）に接続して十分な電源供給を確保してください。
 
-Per l'App Windows 10, fare clic su Download. Per il browser, inviare il file “.hex” alla scheda micro:bit.
+Windows 10 用アプリでは、ダウンロードをクリックするだけです。ブラウザの場合は「.hex」ファイルを micro:bit ボードに送ってください。
 
-⚠️ **Nota:** Ambiente di prova per il sensore ultravioletti: luce solare di mezzogiorno (10:00-14:00); evitare ombreggiature; rivolgere direttamente il sensore verso il sole.
+⚠️ **注意:** 紫外線センサーのテスト環境: 正午前後（10:00〜14:00）の日光；日陰を避ける；センサーを直接太陽に向けてください。
 
-Dopo aver caricato il codice di test sulla scheda micro:bit, l'OLED mostrerà in tempo reale l'intensità ultravioletta rilevata.
+テストコードを micro:bit ボードにアップロードすると、OLED に検出した紫外線強度がリアルタイムで表示されます。
 
-Quando l'intensità ultravioletta del sole rilevata è maggiore o uguale a 5, la matrice LED 5×5 mostra ![Img](./media/ab1.png) e ![Img](./media/ab2.png), e l'altoparlante avvisa. Altrimenti, la matrice mostra ![Img](./media/ab3.png) e l'altoparlante non emette suono.
+検出した太陽の紫外線強度が 5 以上の場合、5×5 LED マトリクスは ![Img](./media/ab1.png) と ![Img](./media/ab2.png) を表示し、スピーカーが警報を鳴らします。そうでなければ、マトリクスは ![Img](./media/ab3.png) を表示し、スピーカーは鳴りません。
 
 ![Img](./media/dongtu-3.gif)
 
-⚠️ **Nota: I mattoncini/building blocks nell'esperimento non sono inclusi in questo kit.**
+⚠️ **注意: 実験で使用しているブロックはこのキットには含まれていません。**
 
-<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osservano risultati, premere il pulsante di reset della scheda micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
 
 ![Img](./media/4bottom.png)

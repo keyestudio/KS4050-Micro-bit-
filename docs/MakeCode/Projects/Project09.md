@@ -1,66 +1,66 @@
-### 3.3.9 Micro:bit Multi-sensor OLED Monitoring Platform
+### 3.3.9 Micro:bit マルチセンサー OLED 監視プラットフォーム
 
-#### 3.3.9.1 Panoramica
+#### 3.3.9.1 概要
 
 ![Img](./media/top1.png)
 
-In questo progetto utilizziamo la scheda micro:bit come unità di elaborazione principale per leggere i valori dei suoi sensori integrati (inclusi sensore di luce, sensore di temperatura, microfono) nonché sensori esterni (come sensore di polveri PM2.5, sensore di pioggia e sensore solare ultravioletti), e poi questi valori vengono visualizzati in tempo reale sull'OLED tramite interfaccia I2C.
+このプロジェクトでは、micro:bit ボードをコア処理ユニットとして使用し、内蔵センサー（光センサー、温度センサー、マイク）および外部センサー（PM2.5 ダストセンサー、降雨（または蒸気）センサー、太陽紫外線センサーなど）の値を読み取り、I2C インターフェースを介してこれらの値を OLED にリアルタイムで表示します。
 
-Allo stesso tempo, la rotazione della ventola sul modulo motore 130 può essere controllata premendo il pulsante A sulla scheda micro:bit, e la nebulizzazione d'acqua dal modulo di atomizzazione può essere controllata premendo il pulsante B sulla scheda micro:bit.
+同時に、130モータモジュール上のファンの回転は micro:bit ボードのボタンAを押すことで制御でき、噴霧（アトマイザー）モジュールからの水霧の噴射は micro:bit ボードのボタンBを押すことで制御できます。
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.9.2 Componenti necessari
+#### 3.3.9.2 必要部品
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png) |![Img](./media/OLED.png)|
 | :--: | :--: | :--: |
-| scheda micro:bit V2 ×1 | shield per micro:bit ×1 | OLED display ×1 |
+| micro:bit V2 ボード ×1 | micro:bit シールド ×1 |OLED ディスプレイ ×1 |
 |![Img](./media/PM2.5-1.png) |![Img](./media/motor.png)|![Img](./media/steam1.png)|
-| sensore PM2.5 ×1 | motore ×1 | sensore di pioggia ×1 |
+| PM2.5 ダストセンサー ×1 |モーター ×1 |降雨（蒸気）センサー ×1 |
 |![Img](./media/UV-sensor1.png)|![Img](./media/batterycase.png)| ![Img](./media/AAbattery.png)|
-| sensore UV ×1 | portabatterie ×1 | batterie AA (**da procurarsi**) ×6 |
+|紫外線センサー ×1|電池ホルダー ×1|AA電池（**各自で準備**） ×6|
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/3pin.png)|
-| cavo micro USB ×1 | cavo a 4 pin ×3 | cavo a 3 pin ×3 |
+| micro USB ケーブル ×1|4ピン線 ×3 |3ピン線 ×3 |
 |![Img](./media/Atomization1.png) | ![Img](./media/fan.png) |  | 
-| modulo di atomizzazione ×1 | ventola ×1 |  |
+|噴霧モジュール ×1|ファン ×1|  |
 
-#### 3.3.9.3 Schema di collegamento
+#### 3.3.9.3 配線図
 
-⚠️ **Durante il cablaggio, prestare attenzione al colore dei fili.**
+⚠️ **配線時はワイヤーの色にご注意ください。**
 
-|Sensore UV| colore del filo | pin shield micro:bit | pin della scheda micro:bit |
+|紫外線センサー| 線の色 | micro:bit シールドのピン |micro:bit ボードのピン |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V2 | V |
 | S | yellow | 0 | P0 |
 
-|Sensore di pioggia| colore del filo | pin shield micro:bit | pin della scheda micro:bit |
+|降雨センサー| 線の色 | micro:bit シールドのピン |micro:bit ボードのピン |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V1 | V |
 | S | yellow | 1 | P1 |
 
-| Sensore PM2.5 | colore del filo | pin shield micro:bit | pin della scheda micro:bit |
+| PM2.5 ダストセンサー | 線の色 | micro:bit シールドのピン |micro:bit ボードのピン |
 | :--: | :--: | :--: | :--: |
 | GND | black | G | G |
 | VCC | red | V2 | V |
 | LED | blue | 9 | P9 |
 | OUT | green | 2 | P2 |
 
-| modulo di atomizzazione | colore del filo | pin shield micro:bit | pin della scheda micro:bit |
+| 噴霧モジュール | 線の色 | micro:bit シールドのピン |micro:bit ボードのピン |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V2 | V |
 | S | yellow | 16 | P16 |
 
-| motore | colore del filo | pin shield micro:bit | pin della scheda micro:bit |
+| モーター | 線の色 | micro:bit シールドのピン |micro:bit ボードのピン |
 | :--: | :--: | :--: | :--: |
 |  G  | black | G | G |
 |  V  | red | V2 | V |
 | IN+ | blue | 13 | P13 |
 | IN- | green | 15 | P15 |
 
-| OLED display | colore del filo | pin shield micro:bit | pin della scheda micro:bit |
+| OLED ディスプレイ | 線の色 | micro:bit シールドのピン |micro:bit ボードのピン |
 | :--: | :--: | :--: | :--: |
 | GND | black | G | G |
 | VCC | red | V2 | V |
@@ -69,70 +69,70 @@ Allo stesso tempo, la rotazione della ventola sul modulo motore 130 può essere 
 
 ![Img](./media/couj11.png)
 
-#### 3.3.9.4 Flusso del codice
+#### 3.3.9.4 コードの流れ
 
 ![Img](./media/flow-chart-11.png)
 
-#### 3.3.9.5 Codice di prova
+#### 3.3.9.5 テスト用コード
 
-**Codice completo:**
+**Complete code:**
 
 ![Img](./media/couj011.png)
 
 ![Img](./media/line1.png)
 
-**Spiegazione breve:**
+**簡単な説明：**
 
-① Inizializza i pixel dell'OLED, pulisce l'OLED. La matrice LED 5×5 mostra ![Img](./media/ab3.png). Definisce i valori iniziali delle variabili Total_Sound, Sample_Num, Threshold_Value, Final_Volume, UV, Rain, Temperature, Light, Sound e pm2.5_dust a 0.
+① OLED のピクセルを初期化し、OLED をクリアします。5×5LED マトリックスは ![Img](./media/ab3.png) を表示します。変数 Total_Sound, Sample_Num, Threshold_Value, Final_Volume, UV, Rain, Temperature, Light、Sound, pm2.5_dust の初期値を 0 に定義します。
 
 ![Img](./media/cou42.png)
 
-② L'intensità del suono dopo il filtraggio.
+② フィルタ後の音の強度。
 
 ![Img](./media/cou43-1.png)
 
-③ Legge i valori di intensità luminosa, volume del suono, temperatura, intensità ultravioletta, volume di pioggia e concentrazione di polveri PM2.5.
+③ 光強度、音量、温度、紫外線、降雨量および PM2.5 ダスト濃度の値を読み取ります。
 
 ![Img](./media/cou43.png)
 
-④ Istruzione condizionale: if()...else...
+④ 判定文: if()...else...
 
-Premere il pulsante A sulla scheda micro:bit e il motore azionerà la ventola. Altrimenti, la ventola non ruoterà.
+micro:bit ボードのボタンAを押すとモーターが駆動し、ファンが動作します。押さない場合、ファンは回転しません。
 
 ![Img](./media/cou44.png)
 
-⑤ Istruzione condizionale: if()...else...
+⑤ 判定文: if()...else...
 
-Premere il pulsante B sulla scheda micro:bit e il modulo di atomizzazione spruzzerà nebbia d'acqua. Altrimenti, non funzionerà.
+micro:bit ボードのボタンBを押すと噴霧モジュールが水霧を噴射します。押さない場合は動作しません。
 
 ![Img](./media/cou440.png)
 
-⑥ Visualizza i valori di intensità ultravioletta, temperatura, volume di pioggia, intensità luminosa, volume del suono e concentrazione di polveri PM2.5 sull'OLED.
+⑥ 紫外線、温度、降雨量、光強度、音量および PM2.5 濃度の値を OLED に表示します。
 
 ![Img](./media/cou45.png)
 
-#### 3.3.9.6 Risultato del test
+#### 3.3.9.6 テスト結果
 
 ![Img](./media/4top.png)
 
-Dopo aver effettuato i collegamenti e alimentato tramite cavo micro USB, collegare anche l'alimentazione esterna (6 batterie AA) per garantire una fornitura di energia sufficiente.
+配線を行い、micro USB ケーブルで電源を入れた後、外部電源（単三電池6本）を接続して十分な電源供給を確保してください。
 
-Per l'app Windows 10, basta cliccare su Download. Nel browser, inviare il file “.hex” alla scheda micro:bit.
+Windows 10 用アプリでは、Download をクリックするだけです。ブラウザの場合は、".hex" ファイルを micro:bit ボードに送信してください。
 
-Dopo aver caricato il codice di prova sulla scheda micro:bit, legge i valori dei suoi sensori integrati (inclusi sensore di luce, sensore di temperatura, microfono) nonché dei sensori esterni (come sensore PM2.5, sensore di pioggia e sensore solare UV), e può quindi visualizzare in tempo reale e in modo intuitivo l'intensità luminosa, la temperatura, l'intensità del rumore, l'intensità della pioggia, l'intensità della radiazione ultravioletta del sole e la concentrazione di PM2.5 sullo schermo OLED con interfaccia I2C.
+テスト用コードを micro:bit ボードにアップロードすると、内蔵センサー（光センサー、温度センサー、マイク）および外部センサー（PM2.5 ダストセンサー、降雨（蒸気）センサー、太陽紫外線センサーなど）の値を読み取り、I2C インターフェースの OLED ディスプレイ画面で光強度、温度、ノイズ強度、降雨強度、日光の紫外線強度、PM2.5 ダスト濃度をリアルタイムかつ直感的に表示できます。
 
-Soffiare aria (o produrre un rumore molto forte) nel microfono sulla scheda micro:bit (⚠️ **<span style="color: rgb(255, 76, 65);">Promemoria speciale: Soffiare aria ha un effetto più evidente</span>**), e l'OLED mostrerà l'intensità dell'aria soffiata (o del rumore).
+micro:bit ボードのマイクに向かって息を吹きかける（または非常に大きな音を出す）と（⚠️ **<span style="color: rgb(255, 76, 65);">特別な注意：息を吹きかける方がより明確な効果があります</span>**）、OLED 表示に息を吹きかけた強さ（またはノイズの強度）が表示されます。
 
-Quando si preme il pulsante A sulla scheda micro:bit, la ventola sul modulo motore ruota. Quando si preme il pulsante B sulla scheda, il modulo di atomizzazione spruzza nebbia d'acqua.
+micro:bit ボードのボタンAを押すとモーターモジュール上のファンが回転します。ボードのボタンBを押すと噴霧モジュールが水霧を噴射します。
 
-⚠️ <span style="color: rgb(255, 76, 65);">**Promemoria speciale:**</span> Talvolta la tensione dell'alimentazione esterna potrebbe essere insufficiente. In questi casi, potrebbe essere necessario premere il pulsante due volte sulla scheda micro:bit prima che la ventola inizi a ruotare o prima che il modulo di nebulizzazione inizi a spruzzare nebbia d'acqua.
+⚠️ <span style="color: rgb(255, 76, 65);">**特別な注意:** 時々外部電源の電圧が不足する場合があります。そのような場合、ファンが回転したり噴霧モジュールが噴霧を開始するまで micro:bit ボードのボタンを二度押す必要があることがあります。</span>
 
 ![Img](./media/dongtu-9.gif)
 
-⚠️ <span style="color: rgb(255, 76, 65);">**Nota speciale: Se i dati visualizzati sullo schermo OLED risultano occasionalmente bloccati, ciò è dovuto al fatto che più moduli sensore stanno funzionando contemporaneamente, causando insufficiente tensione e corrente. Si prega di premere il pulsante di reset sul retro della scheda madre micro:bit.**</span>
+⚠️ <span style="color: rgb(255, 76, 65);">**重要な注意:** OLED 画面に表示されるデータが断続的にフリーズする場合があります。これは複数のセンサモジュールが同時に動作することで電圧と電流が不足しているためです。Micro:bit 本体の裏側にあるリセットボタンを押してください。</span>
 
-⚠️ **Nota: I blocchi di montaggio nell'esperimento non sono inclusi in questo kit.**
+⚠️ **注: 実験で使用するブロックはこのキットに含まれていません。**
 
-<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si ottiene alcun risultato, premere il pulsante di reset della scheda micro:bit.)</span>
+(<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>)
 
 ![Img](./media/4bottom.png)

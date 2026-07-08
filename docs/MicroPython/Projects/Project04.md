@@ -1,89 +1,89 @@
-### 4.3.4 Tester di Rumore Intelligente
+### 4.3.4 Smart Noise Tester
 
-#### 4.3.4.1 Panoramica
+#### 4.3.4.1 概要
 
 ![Img](./media/top1.png)
 
-Il tester di rumore intelligente, noto anche come sound level meter o decibel meter, viene usato per rilevare il rumore. Il rumore è classificato in diversi livelli e il microfono sul micro:bit rileverà la sua intensità nell'ambiente in tempo reale. In base ai livelli, il micro:bit lo suddivide in più fasce.
+スマート騒音テスター（サウンドレベルメーター、デシベルメーターとも呼ばれる）は騒音を検出するための装置です。騒音は強度に応じていくつかのレベルに分類され、micro:bit のマイクは周囲の音の強度をリアルタイムで検出します。強度に基づいて、micro:bit はいくつかの等級に分けます。
 
-In questo progetto il display OLED mostrerà il livello di rumore corrente in tempo reale, e la matrice LED 5×5 accenderà/spegnerà alcuni LED in base al livello di rumore.
+このプロジェクトでは、OLED 表示が現在の騒音レベルをリアルタイムに表示し、5×5 LED マトリクスが騒音レベルに応じて一部の LED を点灯／消灯します。
 
-Questo tipo di dispositivo ha ridotto significativamente la soglia tecnica e il costo del monitoraggio del rumore, pertanto è ampiamente applicato al monitoraggio del rumore ambientale, alla salute e sicurezza sul lavoro, ai cantieri e ai locali di intrattenimento, ecc.
+この種の装置は騒音監視の技術的ハードルとコストを大幅に下げたため、環境騒音監視、労働安全衛生、建設現場、娯楽施設などで広く応用されています。
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.4.2 Informazioni sui componenti
+#### 4.3.4.2 部品の知識
 
 ![Img](./media/2top.png)
 
-**Microbit Microfono**
+**Microbit マイク**
 
 ![Img](./media/j1101.png)
 
-La scheda micro:bit V2 è dotata di un microfono che rileva suoni e segnali audio. Il microfono è posizionato nella parte superiore della scheda (il piccolo foro, usato per captare i segnali sonori ambientali, e un indicatore LED è accanto al foro). Il chip che controlla e gestisce il microfono si trova sul retro della scheda.
+micro:bit V2 ボードには音やオーディオ信号を検出するマイクが搭載されています。マイクは基板の上部に配置されており（小さな穴が周囲の音を拾う部分で、その横に LED インジケータがあります）。マイクを制御・処理するチップは基板の裏側にあります。
 
-Quando in uso, basta posizionare la scheda micro:bit con il lato frontale rivolto verso l'alto.
+使用時は、単に micro:bit 基板を表向きに置いてください。
 
 ![Img](./media/j1113.png)
 
-Quando la scheda rileva suono, si accende l'indicatore LED del microfono.
+基板が音を検出すると、マイクの LED インジケータが点灯します。
 
 ![Img](./media/j1112.png)
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.4.3 Componenti necessari
+#### 4.3.4.3 必要な部品
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    Scheda principale micro:bit V2 ×1    |         shield per micro:bit ×1         |         Display OLED ×1         |
+|    micro:bit V2 main board ×1    |         micro:bit shield ×1         |         OLED display ×1         |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-|        Cavo micro USB ×1        | cavo a 4 pin ×1 |        portabatterie ×1        |
+|        micro USB cable ×1        | 4 pin wire ×1 |        battery holder ×1        |
 |![Img](./media/AAbattery.png)| | |
-|Batterie AA(**auto-fornite**) ×6| | |
+|AA battery(**self-prepared**) ×6| | |
 
-#### 4.3.4.4 Diagramma di collegamento
+#### 4.3.4.4 配線図
 
-⚠️ **Quando esegui i collegamenti, presta attenzione al colore dei fili.**
+⚠️ **配線する際は、ワイヤーの色に注意してください。**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
-|     GND      |   nero     |          G           |          G          |
-|     VCC      |    rosso   |          V2          |          V          |
-|     SDA      |    blu     |          20          |         P20         |
-|     SCL      |   verde    |          19          |         P19         |
+|     GND      |   black    |          G           |          G          |
+|     VCC      |    red     |          V2          |          V          |
+|     SDA      |    blue    |          20          |         P20         |
+|     SCL      |   green    |          19          |         P19         |
 
 ![Img](./media/couj4.png)
 
-#### 4.3.4.5 Flusso del Codice
+#### 4.3.4.5 コードの流れ
 
 ![Img](./media/flow-chart-04.png)
 
-#### 4.3.4.6 Codice di test
+#### 4.3.4.6 テスト用コード
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Consiglio 1: Prima di scaricare il codice sulla scheda Microbit, importa il file di libreria “oled_ssd1306\.py” facendo riferimento a </span>** “[Importa libreria su MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">ヒント1: Microbit ボードにコードをダウンロードする前に、ライブラリファイル “oled_ssd1306\.py” をインポートしてください。参照： </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-**Codice completo:**
+**完全なコード:**
 
 ```Python
-# importa le librerie correlate
+# 関連ライブラリをインポート
 from microbit import *
 from oled_ssd1306 import *
 
-# inizializza e cancella OLED
+# OLED を初期化してクリア
 initialize()  # initialize oled
 clear_oled()  # clear oled
 
-# funzione per mappare un qualsiasi intervallo di numeri su un altro intervallo
+# 任意の範囲の数値を別の範囲にマッピングする関数
 def map(value, fromMin, fromMax, toMin, toMax):
     fromRange = fromMax - fromMin
     toRange = toMax - toMin
     valueScaled = float(value - fromMin) / float(fromRange)
     return toMin + (valueScaled * toRange)
 
-# insieme di immagini per un semplice grafico a barre
+# シンプルな棒グラフ用の画像セット
 graph5 = Image("99999:""99999:""99999:""99999:""99999")
 graph4 = Image("00000:""99999:""99999:""99999:""99999")
 graph3 = Image("00000:""00000:""99999:""99999:""99999")
@@ -93,39 +93,39 @@ graph0 = Image("00000:""00000:""00000:""00000:""00000")
 
 allGraphs = [graph0, graph1, graph2, graph3, graph4, graph5]
 
-# ignora la prima lettura del livello sonoro
+# 最初の音レベル読み取りを無視
 # soundLevel = microphone.sound_level()
 # sleep(100)
 
 while True:
-    # mappa i livelli sonori dall'intervallo 0-255 a 0-5 per scegliere l'immagine del grafico
+    # 画像選択のために音レベルを 0-255 から 0-5 にマップする
     soundLevel = int(map(microphone.sound_level(), 0, 255, 0, 5))
     display.show(allGraphs[soundLevel])
-    clear_oled() # cancella OLED
-    add_text(0, 0, "Acoustic Sound Level:")  # Display the character string in the corresponding position of OLED
-    add_text(0, 2, str(microphone.sound_level()))  # Display soundLevel in the corresponding position of OLED
+    clear_oled() # OLED をクリア
+    add_text(0, 0, "Acoustic Sound Level:")  # OLED の該当位置に文字列を表示
+    add_text(0, 2, str(microphone.sound_level()))  # OLED の該当位置に soundLevel を表示
     sleep(200)
 ```
 
 ![Img](./media/line1.png)
 
-**Breve spiegazione:**
+**簡単な説明:**
 
-① Importare le librerie di microbit e oled_ssd1306.
+① microbit と oled_ssd1306 のライブラリをインポートします。
 
 ```Python
 from microbit import *
 from oled_ssd1306 import *
 ```
 
-② Inizializzare i pixel dell'OLED, cancellare l'OLED.
+② OLED のピクセルを初期化し、OLED をクリアします。
 
 ```Python
 initialize()  # initialize oled
 clear_oled()  # clear oled
 ```
 
-③ Definire una sotto-funzione map (per mappare qualsiasi intervallo di numeri su un altro).
+③ 任意の数値範囲を別の範囲にマップする map サブ関数を定義します。
 
 ```Python
 def map(value, fromMin, fromMax, toMin, toMax):
@@ -135,7 +135,7 @@ def map(value, fromMin, fromMax, toMin, toMax):
     return toMin + (valueScaled * toRange)
 ```
 
-④ Definire un insieme di immagini per un semplice grafico a barre.
+④ シンプルな棒グラフ用の画像セットを定義します。
 
 ```Python
 graph5 = Image("99999:""99999:""99999:""99999:""99999")
@@ -148,40 +148,40 @@ graph0 = Image("00000:""00000:""00000:""00000:""00000")
 allGraphs = [graph0, graph1, graph2, graph3, graph4, graph5]
 ```
 
-⑤ Mappare il valore del suono dall'intervallo 0-255 a 0-5 per la selezione dell'immagine grafica.
+⑤ 音の値の範囲 0-255 を、表示するグラフ画像のインデックス 0-5 にマップします。
 
 ```Python
 soundLevel = int(map(microphone.sound_level(), 0, 255, 0, 5))
 display.show(allGraphs[soundLevel])
 ```
 
-⑥ Leggere il valore rilevato e visualizzarlo sull'OLED.
+⑥ 検出した値を読み取り、OLED に表示します。
 
 ```Python
-clear_oled() # cancella OLED
-add_text(0, 0, "Acoustic Sound Level:")  # Visualizza la stringa di caratteri nella posizione corrispondente dell'OLED
-add_text(0, 2, str(microphone.sound_level()))  # Visualizza soundLevel nella posizione corrispondente dell'OLED
+clear_oled() # clear OLED
+add_text(0, 0, "Acoustic Sound Level:")  # Display the character string in the corresponding position of OLED
+add_text(0, 2, str(microphone.sound_level()))  # Display soundLevel in the corresponding position of OLED
 sleep(200)
 ```
 
-#### 4.3.4.7 Risultato del test
+#### 4.3.4.7 テスト結果
 
 ![Img](./media/4top.png)
 
-Dopo aver effettuato i collegamenti e alimentato via cavo micro USB, collegare l'alimentazione esterna (6 batterie AA) per garantire una fornitura di energia sufficiente, e cliccare “<span style="color: rgb(255, 76, 65);">Flash</span>” per scaricare il codice sulla scheda micro:bit.
+配線を行い、micro USB ケーブルで電源を入れた後、外部電源（単6電池×6）を接続して十分な電源供給を確保し、 「<span style="color: rgb(255, 76, 65);">Flash</span>」 をクリックしてコードを micro:bit ボードにダウンロードしてください。
 
 ![Img](./media/A126.png)
 
-Dopo aver caricato il codice di test, premere il pulsante di reset sul retro del micro:bit.
+テストコードをアップロードしたら、micro:bit の裏面にあるリセットボタンを押してください。
 
 ![Img](./media/A455.png)
 
-Soffia aria (o produci un rumore molto forte) nel microfono sulla scheda Microbit (⚠️ **<span style="color: rgb(255, 76, 65);">promemoria speciale: Soffiare sul microfono produce un effetto più evidente</span>**), e il display OLED mostrerà informazioni in tempo reale relative all'intensità del soffio d'aria (o del rumore), permettendo agli utenti di comprendere in modo intuitivo l'intensità del soffio d'aria (o del rumore). Nel frattempo, lo schermo a matrice di punti 5×5 LED sulla scheda Microbit aumenterà o diminuirà gradualmente il numero di righe di LED sullo schermo in base all'intensità del soffio d'aria (o del rumore), ottenendo l'effetto di segnalare l'intensità del soffio d'aria (o del rumore).
+micro:bit 基板のマイクに向かって息を吹きかける（または非常に大きな音を出す）と（⚠️ **<span style="color: rgb(255, 76, 65);">特別な注意: 息を吹きかけるとより明確な効果が得られます</span>**）、OLED 表示は息を吹きかけた（または騒音）強度に関連するリアルタイム情報を表示し、ユーザーは息の強さ（または騒音の強さ）を直感的に理解できます。同時に、micro:bit 基板上の 5×5 LED ドットマトリクスは、息の強さ（または騒音）に応じて画面上の点灯する行数を増減し、息（または騒音）の強度を知らせる効果を実現します。
 
 ![Img](./media/dongtu-4.gif)
 
-⚠️ **Nota: I blocchi da costruzione utilizzati nell'esperimento non sono inclusi in questo kit.**
+⚠️ **注意: 実験に使用するブロック類はこのキットには含まれていません。**
 
-<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osserva alcun risultato, premi il pulsante di reset della scheda micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Tip:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
 
 ![Img](./media/4bottom.png)

@@ -1,5 +1,5 @@
-## Download del codice e del firmware
+## コードとファームウェアのダウンロード
 
-Per prima cosa scarica le risorse MakeCode di questo tutorial (inclusi i codici e il firmware).
+まず、このチュートリアルのMakeCodeリソース（コードとファームウェアを含む）をダウンロードしてください。
 
-Fai clic su [MakeCode_Resource](./MakeCode_Resource.7z) per scaricarlo e salvarlo in un percorso comodo per te.
+ダウンロードするには [MakeCode_Resource](./MakeCode_Resource.7z) をクリックし、使いやすい場所に保存してください。

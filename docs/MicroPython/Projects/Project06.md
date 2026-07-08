@@ -1,43 +1,43 @@
-### 4.3.6 Monitoraggio delle acque piovane
+### 4.3.6 雨水モニタリング
 
-#### 4.3.6.1 Panoramica
+#### 4.3.6.1 概要
 
 ![Img](./media/top1.png)
 
-Quando il steam sensor rileva la pioggia, invia un segnale alla scheda micro:bit per attivare varie azioni. Ad esempio, lo speaker del micro:bit può emettere un allarme per avvisare gli utenti che sta piovendo, e la quantità di pioggia corrente verrà visualizzata in tempo reale sull'OLED. Questo è particolarmente utile in ambienti esterni o meteorologici, permettendo agli utenti di adottare le misure preventive necessarie. Inoltre, un sistema di monitoraggio delle acque piovane, composto da steam sensor, display OLED e scheda micro:bit, può rilevare perdite in tetti o edifici per prevenire danni causati dall'infiltrazione d'acqua.
+スチームセンサーが雨を検知すると、micro:bit ボードに信号を送ってさまざまな動作をトリガーします。例えば、micro:bit のスピーカーがアラームを鳴らして雨を知らせたり、現在の降雨量を OLED にリアルタイム表示したりします。これは屋外の天候や環境で特に有用で、利用者が必要な予防措置を取るのに役立ちます。さらに、スチームセンサー、OLEDディスプレイ、micro:bit ボードを含む雨水監視システムは、屋根や建物の漏水を検知して水の侵入による被害を防ぐことができます。
 
-Nel complesso, è uno strumento multi-funzionale ed efficace che può rilevare la presenza di acqua piovana in varie applicazioni.
+全体として、さまざまな用途で雨水の存在を検知できる多機能で効果的なツールです。
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.6.2 Conoscenze sui componenti
+#### 4.3.6.2 コンポーネントの知識
 
 ![Img](./media/2top.png)
 
-**Sensore d'acqua**
+**水検出センサー**
 
 ![Img](./media/steam.png)
 
-Il steam sensor può rilevare la presenza di acqua ed è tipicamente impiegato nei sistemi di rilevamento delle acque piovane. Quando l'acqua piovana entra in contatto con il pad conduttivo (area di rilevamento) sul sensore, invierà un segnale alla scheda di sviluppo (micro:bit, ecc.) per attivare varie azioni. Più acqua è presente nell'area di rilevamento, maggiore sarà il valore analogico.
+このスチームセンサーは水の存在を検知できるため、通常は雨水検知システムに使用されます。雨水がセンサーの導電パッド（検出領域）に接触すると、開発ボード（micro:bit など）に信号を送り、さまざまな動作をトリガーします。検出領域に水が多いほど、アナログ値は大きくなります。
 
 ![Img](./media/cou41.png)
 
-**Schema elettronico:**
+**回路図：**
 
 ![Img](./media/couy41.png)
 
-Rileva la quantità di acqua tramite le linee parallele esposte sulla scheda di circuito. Più acqua c'è, più fili saranno collegati. Man mano che aumenta l'area di contatto per la conduzione, la tensione in uscita al pin 2 dell'area di rilevamento aumenterà gradualmente, e maggiore sarà il valore analogico rilevato al terminale del segnale S. Oltre all'acqua, può rilevare anche vapore acqueo nell'aria.
+基板上の露出した平行線によって水の量を検出します。水が多いほど接続される配線が増え、導通の接触面積が増えるため、検出領域のピン2での電圧出力が徐々に上昇し、信号端子 S で検出されるアナログ値が大きくなります。水以外に空気中の水蒸気も検出できます。
 
-**Parametri:**
+**パラメータ：**
 
-- Tensione di funzionamento: DC 3.3V~5V
-- Corrente di funzionamento: (Max)1.5mA@5V
-- Potenza massima: 0.075W
-- Tipo di segnale: Segnale analogico
+- 動作電圧: DC 3.3V~5V
+- 動作電流: (Max)1.5mA@5V
+- 最大消費電力: 0.075W
+- 信号タイプ: アナログ信号
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.6.3 Componenti richiesti
+#### 4.3.6.3 必要なコンポーネント
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
@@ -45,11 +45,11 @@ Rileva la quantità di acqua tramite le linee parallele esposte sulla scheda di 
 |![Img](./media/steam1.png)|![Img](./media/usb.png) |![Img](./media/4pin.png)|
 |        steam sensor ×1         |         micro USB cable ×1         | 4 pin wire ×1 |
 |![Img](./media/3pin.png)|![Img](./media/batterycase.png)|![Img](./media/AAbattery.png)|
-|         3 pin wire ×1          |         battery holder ×1          |  AA battery(**self-prepared**) ×6   |
+|         3 pin wire ×1          |         battery holder ×1          |  AA battery(**自分で用意**) ×6   |
 
-#### 4.3.6.4 Schema di collegamento
+#### 4.3.6.4 配線図
 
-⚠️ **Quando si effettuano i collegamenti, prestare attenzione al colore dei fili.**
+⚠️ **配線する際は、ワイヤーの色にご注意ください。**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
@@ -66,19 +66,19 @@ Rileva la quantità di acqua tramite le linee parallele esposte sulla scheda di 
 
 ![Img](./media/couj6.png)
 
-#### 4.3.6.5 Flusso del codice
+#### 4.3.6.5 コードフロー
 
 ![Img](./media/flow-chart-06.png)
 
-#### 4.3.6.6 Codice di prova
+#### 4.3.6.6 テスト用コード
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Suggerimento 1: Prima di scaricare il codice sulla scheda Microbit, importare il file di libreria “oled_ssd1306\.py” facendo riferimento a </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: コードを Microbit ボードにダウンロードする前に、ライブラリファイル “oled_ssd1306\.py” をインポートしてください。詳しくは </span>** “[MUでのライブラリのインポート](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Suggerimento 2: La soglia nella condizione “if()...elif()...” può essere modificata in base alla situazione effettiva.**
+⚠️ **Tip 2: “if()...elif()...” の閾値は実際の状況に応じて変更できます。**
 
-**Codice completo:**
+**完成コード:**
 
 ```Python
 '''
@@ -92,11 +92,11 @@ from oled_ssd1306 import *
 import math
 import music
 
-# Inizializza OLED
+# OLEDを初期化
 initialize()
 clear_oled()
 
-# Parametri di configurazione
+# 設定パラメータ
 RAIN_PIN = pin1
 WET_VALUE = 1023
 DRY_VALUE = 0
@@ -128,7 +128,7 @@ def display_rain_info():
     percentage, raw_value = get_rain_percentage()
     level_text, level = get_rain_level(percentage)
 
-    # Visualizza su OLED
+    # OLEDに表示
     clear_oled()
     add_text(0, 0, "Rainfall Monitor")
     add_text(0, 1, "Analog: {}".format(raw_value))
@@ -142,30 +142,30 @@ def display_rain_info():
 while True:
     percentage, status = display_rain_info()
 
-    # Visualizza sulla matrice LED e lo speaker riproduce toni diversi
+    # LEDマトリクスに表示し、スピーカーで異なる音を鳴らす
     if percentage >= 10 and percentage < 20:
-        display.show(Image("00000:00000:00900:00000:00000"))  # punto
-        music.play("C3:1")  # lo speaker riproduce tono C3
+        display.show(Image("00000:00000:00900:00000:00000"))  # 点
+        music.play("C3:1")  # スピーカーがC3音を再生
     elif percentage >= 20 and percentage < 40:
-        display.show(Image("00000:00900:09990:00900:00000"))  # cerchio piccolo
-        music.play("C4:1")  # lo speaker riproduce tono C4
+        display.show(Image("00000:00900:09990:00900:00000"))  # 小さな円
+        music.play("C4:1")  # スピーカーがC4音を再生
     elif percentage >= 40 and percentage < 60:
-        display.show(Image("00900:09990:99999:09990:00900"))  # cerchio medio
-        music.play("C5:1")  # lo speaker riproduce tono C5
+        display.show(Image("00900:09990:99999:09990:00900"))  # 中くらいの円
+        music.play("C5:1")  # スピーカーがC5音を再生
     elif percentage >= 60:
-        display.show(Image("09990:90009:90009:90009:09990"))  # cerchio grande
-        music.play("B5:1")  # lo speaker riproduce tono B5
+        display.show(Image("09990:90009:90009:90009:09990"))  # 大きな円
+        music.play("B5:1")  # スピーカーがB5音を再生
     else:
-        display.show(Image("00000:00000:00000:00000:00000"))  # non visualizzare alcun pattern
-        music.reset()  # nessun tono
-    sleep(1000)  # Aggiorna ogni secondo
+        display.show(Image("00000:00000:00000:00000:00000"))  # パターンを表示しない
+        music.reset()  # 音を停止
+    sleep(1000)  # 毎秒更新
 ```
 
 ![Img](./media/line1.png)
 
-**Breve spiegazione:**
+**簡単な説明:**
 
-① Importare le librerie microbit, oled_ssd1306, music e math.
+① microbit、oled_ssd1306、music、math のライブラリをインポートします。
 
 ```Python
 from microbit import *
@@ -174,14 +174,14 @@ import music
 import math
 ```
 
-② Inizializzare i pixel dell'OLED, cancellare l'OLED.
+② OLED の初期化とクリアを行います。
 
 ```Python
-initialize()  # Inizializza OLED
-clear_oled()  # Cancella OLED
+initialize()  # OLEDを初期化
+clear_oled()  # OLEDをクリア
 ```
 
-③ Inizializzare la variabile del pin, il valore massimo e minimo del steam sensor.
+③ スチームセンサーのピン、最大値・最小値の変数を初期化します。
 
 ```Python
 RAIN_PIN = pin1
@@ -189,7 +189,7 @@ WET_VALUE = 1023
 DRY_VALUE = 0
 ```
 
-④ Definire una sotto-funzione map (per mappare qualsiasi intervallo numerico in un altro).
+④ 任意の数値レンジを別のレンジにマッピングする map サブ関数を定義します。
 
 ```Python
 def map_value(value, in_min, in_max, out_min, out_max):
@@ -199,7 +199,7 @@ def map_value(value, in_min, in_max, out_min, out_max):
     return (value - in_min) * (out_max - out_min) // (in_max - in_min) + out_min
 ```
 
-⑤ Definire una sotto-funzione per ottenere l'intensità della quantità di pioggia.
+⑤ 雨量の割合（強度）を取得するサブ関数を定義します。
 
 ```Python
 def get_rain_percentage():
@@ -208,7 +208,7 @@ def get_rain_percentage():
     return max(0, min(100, percentage)), raw_value 
 ```
 
-⑥ Definire una sotto-funzione per ottenere il livello della quantità di pioggia.
+⑥ 雨量のレベルを取得するサブ関数を定義します。
 
 ```Python
 def get_rain_level(percentage):
@@ -224,14 +224,14 @@ def get_rain_level(percentage):
         return "hydrops", 4
 ```
 
-⑦ Definire una sotto-funzione per mostrare le informazioni sulla quantità di pioggia sull'OLED.
+⑦ OLED に雨量情報を表示するサブ関数を定義します。
 
 ```Python
 def display_rain_info():
     percentage, raw_value = get_rain_percentage()
     level_text, level = get_rain_level(percentage)
 
-    # Visualizza su OLED
+    # OLEDに表示
     clear_oled()
     add_text(0, 0, "Rainfall Monitor")
     add_text(0, 1, "Analog:: {}".format(raw_value))
@@ -243,87 +243,87 @@ def display_rain_info():
     return percentage, level_text
 ```
 
-⑧ Assegnare i valori mostrati sull'OLED alle variabili percentage e status.
+⑧ OLED の表示内容を percentage と status の変数に代入します。
 
 ```Python
 percentage, status = display_rain_info()
 ```
 
-⑨ Istruzione di valutazione: if()...elif()...elif()...elif()...else...
+⑨ 判定文: if()...elif()...elif()...elif()...else...
 
-Quando la quantità di pioggia rilevata è maggiore o uguale al 10% ma inferiore al 20%, la matrice LED 5×5 visualizza ![Img](./media/ab7.png) e lo speaker riproduce il tono C3 come avviso.
+検出された雨量が 10% 以上 20% 未満の場合、5×5 LED マトリクスは ![Img](./media/ab7.png) を表示し、スピーカーは警告として C3 音を再生します。
 
 ```Pytho
 if percentage >= 10 and percentage < 20:
-    display.show(Image("00000:00000:00900:00000:00000"))  # punto
-    music.play("C3:1")  # lo speaker riproduce tono C3
+    display.show(Image("00000:00000:00900:00000:00000"))  # 点
+    music.play("C3:1")  # スピーカーがC3音を再生
 ```
 
-Se la quantità di pioggia rilevata è maggiore o uguale al 20% ma inferiore al 40%, la matrice LED 5×5 visualizza ![Img](./media/ab8.png) e lo speaker riproduce il tono C4 come avviso.
+検出された雨量が 20% 以上 40% 未満の場合、5×5 LED マトリクスは ![Img](./media/ab8.png) を表示し、スピーカーは警告として C4 音を再生します。
 
 ```Python
 elif percentage >= 20 and percentage < 40:
-    display.show(Image("00000:00900:09990:00900:00000"))  # cerchio piccolo
-    music.play("C4:1")  # lo speaker riproduce tono C4
+    display.show(Image("00000:00900:09990:00900:00000"))  # 小さな円
+    music.play("C4:1")  # スピーカーがC4音を再生
 ```
 
-Se la quantità di pioggia rilevata è maggiore o uguale al 40% ma inferiore al 60%, la matrice LED 5×5 visualizza ![Img](./media/ab9.png), e lo speaker riproduce il tono C5 come avviso.
+検出された雨量が 40% 以上 60% 未満の場合、5×5 LED マトリクスは ![Img](./media/ab9.png) を表示し、スピーカーは警告として C5 音を再生します。
 
 ```Python
 elif percentage >= 40 and percentage < 60:
-    display.show(Image("00900:09990:99999:09990:00900"))  # cerchio medio
-    music.play("C5:1")  # lo speaker riproduce tono C5
+    display.show(Image("00900:09990:99999:09990:00900"))  # 中くらいの円
+    music.play("C5:1")  # スピーカーがC5音を再生
 ```
 
-Se la quantità di pioggia rilevata è maggiore o uguale al 60%, la matrice LED 5×5 visualizza ![Img](./media/ab10.png), e lo speaker riproduce il tono B5 come avviso.
+検出された雨量が 60% 以上の場合、5×5 LED マトリクスは ![Img](./media/ab10.png) を表示し、スピーカーは警告として B5 音を再生します。
 
 ```Python
 elif percentage >= 60:
-    display.show(Image("09990:90009:90009:90009:09990"))  # cerchio grande
-    music.play("B5:1")  # lo speaker riproduce tono B5
+    display.show(Image("09990:90009:90009:90009:09990"))  # 大きな円
+    music.play("B5:1")  # スピーカーがB5音を再生
 ```
 
-Altrimenti, la matrice 5×5 non mostra nulla e lo speaker resta in silenzio.
+それ以外の場合、5×5 LED は何も表示せず、スピーカーは無音になります。
 
 ```Python
-display.show(Image("00000:00000:00000:00000:00000"))  # non visualizzare alcun pattern
-music.reset()  # nessun tono
+display.show(Image("00000:00000:00000:00000:00000"))  # パターンを表示しない
+music.reset()  # 音を停止
 ```
 
-④ Ritardo 1000ms (1s).
+④ 1000ms（1秒）待機します。
 
 ```Python
-sleep(1000)  # Aggiorna ogni secondo
+sleep(1000)  # 毎秒更新
 ```
 
-#### 4.3.6.7 Risultato del test
+#### 4.3.6.7 テスト結果
 
 ![Img](./media/4top.png)
 
-Dopo aver effettuato i collegamenti e aver alimentato tramite cavo micro USB, collegare l'alimentazione esterna (6 batterie AA) per garantire un'alimentazione sufficiente, e cliccare “<span style="color: rgb(255, 76, 65);">Flash</span>” per scaricare il codice sulla scheda micro:bit.
+配線して micro USB ケーブルで電源を入れた後、外部電源（6本の AA 電池）を接続して十分な電力供給を確保し、 “<span style="color: rgb(255, 76, 65);">Flash</span>” をクリックしてコードを micro:bit ボードにダウンロードします。
 
 ![Img](./media/A128.png)
 
-Dopo aver caricato il codice di prova, premere il pulsante di reset sul retro del micro:bit.
+テストコードをアップロードした後、micro:bit の背面にあるリセットボタンを押します。
 
 ![Img](./media/A455.png)
 
-L'OLED mostra in tempo reale la quantità di pioggia rilevata. (**<span style="color: rgb(255, 76, 65);">Ad esempio: usare una mano umida per toccare l'area di rilevamento del steam sensor per simulare la caduta della pioggia</span>**).
+OLED には検出された雨量がリアルタイムで表示されます。（**<span style="color: rgb(255, 76, 65);">例：濡れた手でスチームセンサーの検出領域に触れて雨が降っている状態をシミュレートする</span>**）。
 
-Se la quantità di pioggia rilevata è maggiore o uguale al 10% ma inferiore al 20%, la matrice LED 5×5 visualizza ![Img](./media/ab7.png) e lo speaker riproduce il tono C3 come avviso.
+検出された雨量が 10% 以上 20% 未満の場合、5×5 LED マトリクスは ![Img](./media/ab7.png) を表示し、スピーカーは警告として C3 音を再生します。
 
-Se la quantità di pioggia rilevata è maggiore o uguale al 20% ma inferiore al 40%, la matrice LED 5×5 visualizza ![Img](./media/ab8.png) e lo speaker riproduce il tono C4 come avviso.
+検出された雨量が 20% 以上 40% 未満の場合、5×5 LED マトリクスは ![Img](./media/ab8.png) を表示し、スピーカーは警告として C4 音を再生します。
 
-Se la quantità di pioggia rilevata è maggiore o uguale al 40% ma inferiore al 60%, la matrice LED 5×5 visualizza ![Img](./media/ab9.png), e lo speaker riproduce il tono C5 come avviso.
+検出された雨量が 40% 以上 60% 未満の場合、5×5 LED マトリクスは ![Img](./media/ab9.png) を表示し、スピーカーは警告として C5 音を再生します。
 
-Se la quantità di pioggia rilevata è maggiore o uguale al 60%, la matrice LED 5×5 visualizza ![Img](./media/ab10.png), e lo speaker riproduce il tono B5 come avviso.
+検出された雨量が 60% 以上の場合、5×5 LED マトリクスは ![Img](./media/ab10.png) を表示し、スピーカーは警告として B5 音を再生します。
 
-Se la quantità di pioggia rilevata è inferiore al 10%, la matrice 5×5 non mostra nulla e lo speaker resta in silenzio.
+検出された雨量が 10% 未満の場合、5×5 LED は何も表示せず、スピーカーは無音になります。
 
 ![Img](./media/dongtu-06.gif)
 
-⚠️ **Nota: I mattoncini usati nell'esperimento non sono inclusi in questo kit.**
+⚠️ **注意: 実験で使用しているブロック類はこのキットに含まれていません。**
 
-<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osservano risultati, premere il pulsante di reset della scheda micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">（**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。）</span>
 
 ![Img](./media/4bottom.png)

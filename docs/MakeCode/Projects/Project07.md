@@ -1,141 +1,141 @@
-### 3.3.7 Regolazione della Temperatura e dell'Umidità
+### 3.3.7 温湿度調整
 
-#### 3.3.7.1 Panoramica
+#### 3.3.7.1 概要
 
 ![Img](./media/top1.png)
 
-In questo progetto introdurremo come costruire un sistema di regolazione della temperatura e dell'umidità con una scheda micro:bit, il sensore di temperatura e umidità XHT11, un motore 130, un modulo di atomizzazione e un display OLED.
+本プロジェクトでは、micro:bit ボード、XHT11 温湿度センサー、130 モーター、加湿モジュール（atomization module）および OLED 表示器を使って温湿度調整システムを構築する方法を紹介します。
 
-Il sistema misura la temperatura e l'umidità ambientale tramite il sensore XHT11 e le regola controllando la rotazione della ventola e la nebulizzazione dell'acqua tramite il modulo di atomizzazione quando necessario. Quando la temperatura o l'umidità superano la soglia impostata, si attiveranno la ventola e la nebulizzazione dal modulo di atomizzazione. Nel frattempo, l'OLED mostrerà in tempo reale la temperatura e l'umidità correnti.
+システムは XHT11 センサーで周囲の温度と湿度を測定し、必要に応じてファンの回転や加湿モジュールによるミスト噴霧を制御して調整します。温度または湿度が設定した閾値を超えると、ファンを作動させ、加湿モジュールからミストを噴霧します。 同時に OLED には現在の温度と湿度がリアルタイムで表示されます。
 
-Poiché è in grado di regolare temperatura e umidità, è ampiamente applicato a progetti che richiedono il controllo di questi parametri.
+温湿度を調整できるため、温湿度管理が必要なプロジェクトに広く応用できます。
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.7.2 Conoscenze sui Componenti
+#### 3.3.7.2 コンポーネントの知識
 
 ![Img](./media/2top.png)
 
-**Sensore di Temperatura e Umidità XHT11**
+**XHT11 Temperature and Humidity Sensor**
 
 ![Img](./media/XHT11.png)
 
-Il sensore di temperatura e umidità XHT11 fornisce segnali digitali. Acquisisce e converte segnali analogici, e rileva temperatura e umidità garantendo un'eccellente stabilità a lungo termine e alta affidabilità. Inoltre, contiene un sensore di umidità resistivo ad alta precisione e un sensore di temperatura termoresistivo, ed è collegato a un microcontrollore ad 8 bit ad alte prestazioni.
+XHT11 温湿度センサーはデジタル信号を出力します。アナログ信号を取得・変換し、温度と湿度を検出して長期安定性と高信頼性を確保します。さらに、高精度の抵抗式湿度センサーと抵抗式温度センサーを内蔵し、8ビットの高性能マイコンに接続されています。
 
-**Modalità di comunicazione XHT11:**
+**XHT11 の通信方式：**
 
-L'XHT11 adotta una comunicazione semplificata a bus singolo. Un bus singolo significa che c'è una sola linea dati, quindi lo scambio di dati e il controllo nel sistema avvengono tutti su questa linea.
+XHT11 は簡略化されたシングルバス通信を採用しています。シングルバスとはデータ線が1本しかないことを意味し、システム内のデータ交換と制御はすべてこの1本で行われます。
 
-- Definizione della trasmissione dei bit sul bus singolo:
+- シングルバスデータビット送信の定義：
 
-  - Formato dati del bus singolo: vengono trasmessi 40 bit di dati alla volta, con i bit più significativi in testa.
-  - 8 bit interi umidità + 8 bit decimali umidità + 8 bit interi temperatura + 8 bit decimali temperatura + 8 bit di parità. **Si noti che la parte decimale dell'umidità è 0**.
+  - シングルバスデータ形式：40ビットのデータを一度に送信し、上位ビットから出力されます。
+  - 8ビット湿度整数部 + 8ビット湿度小数部 + 8ビット温度整数部 + 8ビット温度小数部 + 8ビットパリティビット。**湿度の小数部は 0 に注意してください。**
   
-- Definizione del bit di parità:
+- パリティビットの定義：
   
-  - 8 bit interi umidità + 8 bit decimali umidità + 8 bit interi temperatura + 8 bit decimali temperatura. I 8 bit di parità sono gli ultimi 8 bit del risultato.
+  - 8ビット湿度整数部 + 8ビット湿度小数部 + 8ビット温度整数部 + 8ビット温度小数部。8ビットのパリティビットはこれらの合計の下位8ビットです。
 
 ![Img](./media/cou73-1.png)
 
-Diagramma temporale dei dati:
+データ時系列図：
 
-Dopo che l'host (MCU) invia un segnale di avvio una volta, l'XHT11 passa dalla modalità a basso consumo alla modalità ad alta velocità. Una volta terminato il segnale di avvio dell'host, l'XHT11 invia un segnale di risposta, emette 40 bit di dati e esegue un'acquisizione del segnale. La trasmissione del segnale è mostrata qui sotto.
+ホスト（MCU）が一度スタート信号を送ると、XHT11 は低消費電力モードから高速モードに切り替わります。ホストのスタート信号が終了すると、XHT11 は応答信号を返し、40ビットデータを出力して信号を取得します。信号伝送は下図のように行われます。
 
 ![Img](./media/A229.png)
 
-⚠️ **Nota:** I dati di temperatura e umidità letti dall'host dall'XHT11 sono sempre il valore della misurazione precedente. Se l'intervallo tra due misurazioni è lungo, si prega di leggere due volte consecutivamente e prendere il secondo valore ottenuto come valore in tempo reale.
+⚠️ **注意:** ホストが XHT11 から読み取る温度と湿度のデータは常に前回の測定値です。もし2回の測定間隔が長い場合は、連続で2回読み取り、2回目に得られた値をリアルタイム値として使用してください。
 
-**Diagramma schematico:**
+**回路図：**
 
 ![Img](./media/cou73-2.png)
 
-**Parametri:**
+**パラメータ：**
 
-- Tensione di esercizio: DC 3.3V~5V 
-- Corrente di esercizio: (Max)2.5mA@5V
-- Potenza massima: 0.0125W
-- Intervallo di temperatura: -25 ~ +60°C (±2℃)
-- Intervallo di umidità: 5 ~ 95%R (precisione di ±5%RH intorno a 25 °C)
-- Segnale di uscita: bus singolo digitale bidirezionale
+- 動作電圧: DC 3.3V~5V 
+- 動作電流: (Max)2.5mA@5V
+- 最大消費電力: 0.0125W
+- 温度範囲: -25 ~ +60℃ (±2℃)
+- 湿度範囲: 5 ~ 95%R（約25℃付近で±5%RHの精度）
+- 出力信号: デジタル双方向シングルバス
 
-**Modulo di Atomizzazione**
+**Atomization Module（加湿モジュール）**
 
 ![Img](./media/Atomization.jpg)
 
-Il modulo di atomizzazione è composto da un driver e da una lastra di atomizzazione, che atomizza l'acqua. Può essere controllato da un microcontrollore o da pulsanti manuali.
+加湿モジュールはドライバと加湿シートで構成され、水を微粒化します。マイコンや手動ボタンで制御できます。
 
-**Principio di funzionamento:** Il modulo di atomizzazione adotta generalmente la tecnologia ultrasonica per generare la nebbia d'acqua. Contiene una piastra piezoelettrica che inizia a vibrare quando viene applicata una tensione ad alta frequenza. La vibrazione raccoglie piccole goccioline d'acqua sulla superficie dell'acqua, che vengono poi disperse formando fini nebulizzazioni.
+**動作原理：** 加湿モジュールは一般に超音波技術を用いてミストを生成します。圧電セラミック板を含み、高周波の電圧が加わると振動を始めます。振動により水面上に小さな水滴が集まり、それらが拡散して微細なミストを形成します。
 
-**Qualità della nebbia:** Questo modulo può convertire efficacemente l'acqua in particelle d'acqua molto piccole, solitamente nell'intervallo da 1 a 5 micron. Questa nebbia fine tende ad evaporare e diffondersi più facilmente nell'aria, agendo così come un umidificatore efficace.
+**ミストの粒子サイズ：** このモジュールは水を通常1〜5ミクロンの微小粒子に効果的に変換できます。この微細なミストは蒸発しやすく空気中に拡散するため、加湿効果が高いです。
 
-⚠️ **Attenzione:**
+⚠️ **注意:**
 
-**1. Dopo l'accensione, la lastra di atomizzazione deve essere posta nell'acqua. Se rimane esposta all'aria per lungo tempo, la lastra si surriscalderà e si brucerà.**
+**1. 電源を入れた後、加湿シートは必ず水中に設置してください。空気中に長時間放置するとシートが加熱して焼損する恐れがあります。**
 
-**2. Posizionare delicatamente la lastra di atomizzazione sulla superficie dell'acqua. Se viene immersa in acqua, non genererà nebbia.**
+**2. 加湿シートは水面にやさしく置いてください。水没させるとミストが発生しません。**
 
-**Parametri:**
+**パラメータ：**
 
-- Tensione di esercizio: DC 5V
-- Foro di installazione: diametro 4.8mm, distanza tra fori 16mm
-- Dimensioni: 31mm di lunghezza, 23mm di larghezza, 8mm di altezza
-- Peso: 4.5g
-- Temperatura di esercizio: -25°C a +60°C
-- Interfaccia modulo: pin curvi a 3 contatti, passo 2.54
-- Interfaccia lastra di atomizzazione: connettore femmina PH2.0
-- Funzione: utilizzato per trasformare l'acqua in fine nebbia e rilasciarla nell'aria
+- 動作電圧: DC 5V
+- 取り付け穴: 直径4.8mm、ピッチ16mm
+- 寸法: 長さ31mm、幅23mm、高さ8mm
+- 重量: 4.5g
+- 動作温度: -25℃〜+60℃
+- モジュールインターフェース: 3ピン曲線ピン、ピッチ2.54
+- 加湿シートインターフェース: PH2.0 メス端子
+- 機能: 水を微細なミストに変換して空気中に放出する
 
-**Dimensioni della lastra di atomizzazione:**
+**加湿シート寸法：**
 
 ![Img](./media/AB10.jpg)
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Nota: Non tirare il filo sulla lastra il più possibile, altrimenti il punto di saldatura potrebbe staccarsi.</span>**
+⚠️ **<span style="color: rgb(255, 76, 65);">注意: 加湿シートの配線をなるべく引っ張らないでください。はんだ付け部分が剥がれる恐れがあります。</span>**
 
-**Istruzioni per l'uso del modulo di atomizzazione:**
+**加湿モジュールの使用手順：**
 
-Esistono due modalità di controllo: tramite pulsanti e tramite programmazione MCU.
+制御方法はボタン制御と MCU による制御の2通りがあります。
 
-**Controllo tramite pulsante:** Premere il pulsante per accendere il modulo di atomizzazione. Premere nuovamente il pulsante per spegnerlo.
+**ボタン制御：** ボタンを押すと加湿モジュールがオンになります。再度ボタンを押すとオフになります。
 
-**Controllo tramite programmazione MCU:** Simula la pressione di un pulsante. In condizioni normali fornisce un livello alto e diventa basso quando premuto. Rilasciando il pulsante ritorna a livello alto.
+**MCU プログラミング制御：** ボタンの押下を模擬します。通常は出力が High で、押されたときに Low になります。ボタンを離すと再び High を出力します。
 
-Pertanto, quando si usa l'MCU, è sufficiente inviare al modulo un breve livello basso, come se si premesse il pulsante. Possiamo controllare il tempo di avvio o pausa del modulo di atomizzazione regolando la durata del livello alto.
+したがって MCU を使う場合、モジュールに短時間の Low レベルを入力すればボタンを押したのと同じ動作になります。High レベルの時間を調整することで加湿モジュールの開始・停止時間を制御できます。
 
-**<span style="color: rgb(255, 76, 65);">Installa la bacchetta di cotone:</span>**
+**<span style="color: rgb(255, 76, 65);">綿棒を取り付ける:</span>**
 
-1\. Immergere completamente la bacchetta di cotone nell'acqua (trovare un contenitore ad alta capacità che copra l'intera bacchetta con acqua e lasciarla in ammollo per più di 5 minuti per assicurarsi che assorba completamente l'acqua).
+1\. 綿棒を十分に水に浸します（綿棒全体が水で覆える大容量の容器を用意し、5分以上浸して十分に水を吸収させてください）。
 
 ![Img](./media/ASZX11.png)
 
-2\. Installare la lastra di atomizzazione all'interno del supporto di plastica. Prestare attenzione alla direzione della lastra. Posizionare il filo nella scanalatura del supporto.
+2. プラスチックブラケットの内側に加湿シートを取り付けます。シートの向きに注意し、配線をブラケットの溝に通してください。
 
 ![Img](./media/AB051.png)
 
 ![Img](./media/AB05.jpg)
 
-3\. Chiudere l'altro lato del supporto di plastica.
+3. プラスチックブラケットの反対側を閉じます。
 
 ![Img](./media/AB06.jpg)
 
-4\. Inserire la bacchetta di cotone al centro del supporto. <span style="color: rgb(255, 76, 65);">Deve essere inserita completamente fino a toccare la lastra di atomizzazione.</span>
+4. 綿棒をブラケットの中央に挿入します。<span style="color: rgb(255, 76, 65);">必ず底まで押し込み、加湿シートに触れるまで入れてください。</span>
 
 ![Img](./media/AB07.jpg)
 
-5\. Collegare la lastra di atomizzazione al connettore femmina PH2.0 del modulo, come mostrato di seguito.
+5. 加湿シートをモジュールの PH2.0 メス端子に接続します（下図参照）。
 
 ![Img](./media/AB09.png)
 
-6\. Collegare il modulo di atomizzazione allo shield per micro:bit e collegare un'alimentazione esterna.
+6. 加湿モジュールを micro:bit shield に接続し、外部電源を接続します。
 
 ![Img](./media/WPS010.png)
 
-7\. Immergere nuovamente la bacchetta di cotone in acqua per oltre 3 minuti. L'acqua dovrebbe coprire la bacchetta il più possibile, ma l'acqua non dovrebbe traboccare.
+7. 綿棒を再度水に3分以上浸してください。綿棒ができるだけ水で覆われるようにしますが、水があふれないようにしてください。
 
 ![Img](./media/WPS11.jpg)
 
-8\. Premere il pulsante nero sul modulo, e si può vedere che inizia a nebulizzare. La nebbia d'acqua viene spruzzata per 3 secondi. Premere nuovamente il pulsante per spegnerlo.
+8. モジュールの黒いボタンを押すと噴霧が始まるのが確認できます。ミストは約3秒間噴霧されます。再度ボタンを押すと停止します。
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Attenzione: la lastra di atomizzazione non deve funzionare a lungo; ogni operazione non deve superare i 5 secondi. È meglio fermarsi per 1-2 minuti fino a quando la bacchetta di cotone non sia di nuovo piena d'acqua prima di continuare a lavorare. Altrimenti potrebbe bruciarsi.</span>**
+⚠️ **<span style="color: rgb(255, 76, 65);">注意: 加湿シートを長時間連続で動作させないでください。1回の動作は5秒を超えないようにし、綿棒が十分に水を含むまで1〜2分ほど休止してから再度動作させることを推奨します。さもないと焼損する可能性があります。</span>**
 
 ![Img](./media/sz12.png)
 
@@ -143,7 +143,7 @@ Pertanto, quando si usa l'MCU, è sufficiente inviare al modulo un breve livello
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.7.3 Componenti Richiesti
+#### 3.3.7.3 必要部品
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  | ![Img](./media/Atomization1.png)|
 | :--: | :--: | :--: |
@@ -155,9 +155,9 @@ Pertanto, quando si usa l'MCU, è sufficiente inviare al modulo un breve livello
 |![Img](./media/fan.png) |![Img](./media/batterycase.png)| ![Img](./media/AAbattery.png)|
 |fan ×1|battery holder ×1|AA battery(**self-prepared**) ×6|
 
-#### 3.3.7.4 Schema di Collegamento
+#### 3.3.7.4 配線図
 
-⚠️ **Quando eseguite i collegamenti, prestate attenzione al colore dei fili.**
+⚠️ **配線する際は、必ず配線色に注意してください。**
 
 | 130 motor | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
@@ -187,64 +187,64 @@ Pertanto, quando si usa l'MCU, è sufficiente inviare al modulo un breve livello
 
 ![Img](./media/couj7.png)
 
-#### 3.3.7.5 Flusso del Codice
+#### 3.3.7.5 コードのフロー
 
 ![Img](./media/flow-chart-7.png)
 
-#### 3.3.7.6 Codice di Test
+#### 3.3.7.6 テストコード
 
-⚠️ **Nota: le soglie 30 e 70 nella condizione if() possono essere modificate in base alla situazione effettiva.**
+⚠️ **if() 条件内の閾値 30 と 70 は実際の状況に応じて変更可能です。**
 
-**Codice completo:**
+**完成コード：**
 
 ![Img](./media/couj07.png)
 
 ![Img](./media/line1.png)
 
-**Breve spiegazione:**
+**簡単な説明：**
 
-① Inizializza i pixel dell'OLED, cancella l'OLED. La matrice LED 5×5 mostra ![Img](./media/ab6.png). Definire due variabili temperature e humidity, impostando i loro valori iniziali a 0, e spegnere il modulo di atomizzazione.
+① OLED のピクセルを初期化し、OLED をクリアします。5×5 LED マトリクスは ![Img](./media/ab6.png) を表示します。temperature と humidity の2つの変数を定義し、初期値を 0 に設定し、加湿モジュールをオフにします。
 
 ![Img](./media/cou23.png)
 
-② Assegnare alla variabile temperature il valore di temperatura letto dal sensore XHT11, e alla variabile humidity il valore di umidità.
+② XHT11 センサーから読み取った温度値を変数 temperature に、湿度値を変数 humidity に代入します。
 
 ![Img](./media/cou24.png)
 
-③ L'OLED mostra i valori di temperatura e umidità rilevati dal sensore XHT11.
+③ OLED に XHT11 センサーが検出した温度と湿度の値を表示します。
 
 ![Img](./media/cou25.png)
 
-④ Istruzione di giudizio: if()...else...
+④ 判定文: if()...else...
 
-Se la temperatura rilevata è superiore a 30℃ o l'umidità è superiore a 70%RH, la ventola si fermerà dopo aver girato per 2 secondi. Poi il modulo di atomizzazione entrerà in funzione e nebulizzerà per regolare la temperatura e l'umidità ambientali. Nel frattempo, l'OLED mostra “Cooling/Humidifying”.
+検出した温度が 30℃ を超える、または湿度が 70%RH を超える場合、ファンは2秒間回転した後に停止します。その後、加湿モジュールが作動してミストを噴霧し、周囲の温度と湿度を調整します。同時に OLED には「冷却/加湿（Cooling/Humidifying）」と表示されます。
 
 ![Img](./media/cou26.png)
 
-Altrimenti, la ventola e il modulo di atomizzazione non funzioneranno e l'OLED visualizzerà “Normal State”.
+それ以外の場合は、ファンと加湿モジュールは動作せず、OLED には「通常状態（Normal State）」と表示されます。
 
 ![Img](./media/cou27.png)
 
-⑤ Ritardo di 500ms(0.5s)
+⑤ 500ms（0.5秒）待機
 
 ![Img](./media/cou28.png)
 
-#### 3.3.7.7 Risultato del Test
+#### 3.3.7.7 テスト結果
 
 ![Img](./media/4top.png)
 
-Dopo aver eseguito i collegamenti e aver alimentato tramite cavo micro USB, collegare l'alimentazione esterna (6 pile AA) per garantire un'alimentazione sufficiente.
+配線を行い、micro USB ケーブルで電源を入れた後、外部電源（単3電池×6）を接続して十分な電力供給を確認します。
 
-Per l'App Windows 10, basta cliccare su download. Per il browser, inviare il file “.hex” alla scheda micro:bit.
+Windows 10 アプリの場合は Download をクリックするだけです。ブラウザの場合は、“.hex” ファイルを micro:bit ボードに送信してください。
 
-Dopo aver caricato il codice di test sulla scheda micro:bit, l'OLED mostra in tempo reale i valori di temperatura e umidità rilevati dal sensore XHT11.
+テストコードを micro:bit ボードにアップロードすると、OLED に XHT11 センサーが検出した温度と湿度の値がリアルタイムで表示されます。
 
-Se la temperatura rilevata è superiore a 30℃ o l'umidità è superiore a 70%RH, la ventola si fermerà dopo aver girato per 2 secondi. Poi il modulo di atomizzazione entrerà in funzione e nebulizzerà per regolare la temperatura e l'umidità ambientali. Nel frattempo, l'OLED mostra “Cooling/Humidifying”. Altrimenti, la ventola e il modulo di atomizzazione non funzioneranno e l'OLED visualizzerà “Normal State”.
+検出した温度が 30℃ を超える、または湿度が 70%RH を超える場合、ファンは2秒間回転した後に停止します。その後、加湿モジュールが作動してミストを噴霧し、周囲の温度と湿度を調整します。同時に OLED には「冷却/加湿（Cooling/Humidifying）」と表示されます。それ以外の場合は、ファンと加湿モジュールは動作せず、OLED には「通常状態（Normal State）」と表示されます。
 
 ![Img](./media/dongtu-7.gif)
 
-⚠️ **Nota: i mattoncini usati nell'esperimento non sono inclusi in questo kit.**
+⚠️ **注意: 実験で使用するブロックはこのキットには含まれていません。**
 
-<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osserva alcun risultato, premere il pulsante di reset della scheda micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
 
 ![Img](./media/4bottom.png)
