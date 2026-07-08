@@ -1,102 +1,102 @@
-### 3.3.4 Testeur de bruit intelligent
+### 3.3.4 Tester di Rumore Intelligente
 
-#### 3.3.4.1 Vue d'ensemble
+#### 3.3.4.1 Panoramica
 
 ![Img](./media/top1.png)
 
-Le testeur de bruit intelligent, également appelé sonomètre ou décibelmètre, sert à détecter le bruit. Le bruit est classé en différents niveaux, et le microphone du micro:bit détectera son intensité dans l'environnement en temps réel. Selon les niveaux, le micro:bit le divise en plusieurs grades.
+Il tester di rumore intelligente, noto anche come sound level meter o decibel meter, viene utilizzato per rilevare il rumore. Il rumore è classificato in diversi livelli e il microfono sul micro:bit rileverà la sua intensità nell'ambiente in tempo reale. In base ai livelli, il micro:bit lo suddivide in vari gradi.
 
-Dans ce projet, l'écran OLED affichera le niveau de bruit actuel en temps réel, et la matrice 5×5 LED allumera/éteindra certaines LED en fonction du niveau sonore.
+In questo progetto, il display OLED mostrerà il livello di rumore corrente in tempo reale e la matrice 5×5LED accenderà/spegnerà alcuni LED in base al livello di rumore.
 
-Ce type d'appareil a considérablement abaissé le seuil technique et le coût de la surveillance du bruit, il est donc largement utilisé pour la surveillance du bruit environnemental, la santé et la sécurité au travail, les chantiers de construction, et les lieux de divertissement, etc.
+Questo tipo di dispositivo ha notevolmente abbassato la soglia tecnica e il costo del monitoraggio del rumore, pertanto è ampiamente applicato al monitoraggio del rumore ambientale, alla salute e sicurezza sul lavoro, ai cantieri e ai locali di intrattenimento, ecc.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.4.2 Connaissances sur les composants
+#### 3.3.4.2 Conoscenze sui componenti
 
 ![Img](./media/2top.png)
 
-**Microphone du micro:bit**
+**Micro:bit Microfono**
 
 ![Img](./media/j1101.png)
 
-La carte micro:bit V2 est équipée d'un microphone qui détecte les sons et les signaux audio. Le microphone est placé sur le dessus de la carte (le petit trou, utilisé pour capter les signaux sonores ambiants, et un témoin LED est à côté du trou). La puce qui contrôle et traite le microphone se trouve au dos de la carte.
+La scheda micro:bit V2 è dotata di un microfono che rileva suoni e segnali audio. Il microfono è posizionato nella parte superiore della scheda (il piccolo foro, usato per captare i segnali sonori ambientali, e un indicatore LED è accanto al foro). Il chip che controlla e gestisce il microfono si trova sul retro della scheda.
 
-Pour l'utiliser, placez simplement la carte micro:bit face vers le haut.
+Durante l'uso, posizionare semplicemente la scheda micro:bit con il lato frontale rivolto verso l'alto.
 
 ![Img](./media/j1113.png)
 
-Lorsque la carte détecte un son, le témoin LED du microphone s'allume.
+Quando la scheda rileva suono, l'indicatore LED del microfono si accende.
 
 ![Img](./media/j1112.png)
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.4.3 Composants requis
+#### 3.3.4.3 Componenti richiesti
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    carte principale micro:bit V2 ×1    |        carte d'extension micro:bit ×1         |Écran OLED ×1 |
+|    scheda principale micro:bit V2 ×1    |        shield per micro:bit ×1         |display OLED ×1 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-| câble micro USB ×1 | fil 4 broches ×1 | porte-piles ×1|
+| cavo micro USB ×1 | cavo 4 pin ×1 | portabatterie ×1|
 |![Img](./media/AAbattery.png)| | |
-| Pile AA (**à fournir par vos soins**) ×6| | |
+| Batterie AA(**da procurare autonomamente**) ×6| | |
 
-#### 3.3.4.4 Schéma de câblage
+#### 3.3.4.4 Schema di collegamento
 
-⚠️ **Lors du câblage, veuillez faire attention à la couleur des fils.**
+⚠️ **Durante il cablaggio, prestare attenzione al colore dei fili.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| GND | noir | G | G |
-| VCC | rouge | V2 | V |
-| SDA | bleu | 20 | P20 |
-| SCL | vert | 19 | P19 |
+| GND | black | G | G |
+| VCC | red | V2 | V |
+| SDA | blue | 20 | P20 |
+| SCL | green | 19 | P19 |
 
 ![Img](./media/couj4.png)
 
-#### 3.3.4.5 Flux du code
+#### 3.3.4.5 Flusso del codice
 
 ![Img](./media/flow-chart-4.png)
 
-#### 3.3.4.6 Code de test
+#### 3.3.4.6 Codice di prova
 
-**Code complet:**
+**Codice completo:**
 
 ![Img](./media/couj04.png)
 
 ![Img](./media/line1.png)
 
-**Brève explication :**
+**Breve spiegazione:**
 
-① Initialiser les pixels de l'OLED, effacer l'OLED.
+① Inizializza i pixel dell'OLED e cancella lo schermo OLED.
 
 ![Img](./media/cou06.png)
 
-② L'OLED affiche “Acoustic Sound Level: ”, et affiche l'intensité sonore sur la ligne suivante.
+② L'OLED mostra “Livello sonoro acustico: ” e visualizza l'intensità sonora nella riga successiva.
 
 ![Img](./media/cou13.png)
 
-③ Tracer un graphique à barres basé sur la « valeur » et la « valeur maximale ». Si la « valeur maximale » est 0, le graphique s'ajustera automatiquement. Le nombre de LED allumées sur la matrice 5×5 LED augmentera lorsque le son devient plus fort, comme un graphique à barres. À l'inverse, elles diminueront.
+③ Traccia un grafico a barre basato su “value” e “maximum value”. Se il “maximum value” è 0, il grafico si adatterà automaticamente. Il numero di LED accesi sulla matrice LED 5×5 aumenterà quando il suono diventa più forte, come in un grafico a barre. Al contrario, diminuiranno.
 
 ![Img](./media/cou14.png)
 
-#### 3.3.4.7 Résultat du test
+#### 3.3.4.7 Risultato del test
 
 ![Img](./media/4top.png)
 
-Après le câblage et l'alimentation via le câble micro USB, connectez une alimentation externe (6 piles AA) pour assurer une alimentation suffisante.
+Dopo aver effettuato i collegamenti e acceso tramite cavo micro USB, collegare anche un'alimentazione esterna (6 batterie AA) per garantire una fornitura di energia sufficiente.
 
-Pour l'application Windows 10, cliquez simplement sur Download. Pour le navigateur, envoyez le fichier ".hex" à la carte micro:bit.
+Per l'app Windows 10, basta cliccare su Download. Per il browser, inviare il file “.hex” alla scheda micro:bit.
 
-Après avoir téléversé le code de test sur la carte micro:bit, l'OLED affiche les valeurs sonores en temps réel.
+Dopo aver caricato il codice di prova sulla scheda micro:bit, l'OLED mostra i valori sonori in tempo reale.
 
-Faites du bruit vers le microphone de la carte micro:bit, le nombre de LED allumées sur la matrice 5×5 LED augmentera ou diminuera selon le volume sonore.
+Generare rumore verso il microfono sulla scheda micro:bit: il numero di LED accesi sulla matrice LED 5×5 aumenterà o diminuirà in base al volume sonoro.
 
 ![Img](./media/dongtu-4.gif)
 
-⚠️ **Remarque : Les blocs de construction utilisés dans l'expérience ne sont pas inclus dans ce kit.**
+⚠️ **Nota: I mattoncini utilizzati nell'esperimento non sono inclusi in questo kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Astuce :** Si aucun résultat n'est observé, veuillez appuyer sur le bouton de réinitialisation de la carte micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osserva alcun risultato, premere il pulsante di reset della scheda micro:bit.)</span>
 
 ![Img](./media/4bottom.png)

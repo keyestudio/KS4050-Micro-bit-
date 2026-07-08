@@ -1,237 +1,237 @@
-## 3.2.1 À propos de MakeCode
+## 3.2.1 About MakeCode
 
-⚠️ **Les instructions suivantes s'appliquent au système Windows (dans le navigateur Google Chrome ou Microsoft Edge) mais peuvent également servir de référence si vous utilisez un autre système.**
+⚠️ **Le seguenti istruzioni sono applicate per il sistema Windows (nel browser Google Chrome o Microsoft Edge) ma possono servire anche come riferimento se si utilizza un sistema diverso.**
 
-**Programmation MakeCode :**
+**Programmazione MakeCode:**
 
-Ouvrez la version en ligne de MakeCode : [https://makecode.microbit.org/](https://makecode.microbit.org/)
+Aprire la versione online di Makecode: [https://makecode.microbit.org/](https://makecode.microbit.org/)
 
-MakeCode :
+MakeCode:
 
 ![Img](./media/A637.png)
 
-Dans la zone d'édition de code, il y a toujours deux blocs, « **on start** » et « **forever** ». **Après la mise sous tension/réinitialisation, le code dans « on start » s'exécute une seule fois, tandis que celui dans « forever » s'exécute en boucle.**
+Nell'area di editing del codice ci sono sempre due blocchi, “**on start**” e “**forever**”. **Dopo l'accensione/reset, il codice in “on start” viene eseguito una volta, mentre quello in “forever” viene eseguito in loop.**
 
-Cliquez sur « **JS JavaScript** » pour afficher le langage JavaScript.
+Cliccare “**JS JavaScript**” per visualizzare il linguaggio JavaScript.
 
 ![Img](./media/A754.png)
 
-Cliquez sur la flèche pour passer au langage « **Python** ».
+Cliccare la freccia per passare al linguaggio “**Python**”.
 
 ![Img](./media/A814.png)
 
-**Sélectionnez la langue de l'interface :**
+**Seleziona la lingua dell'interfaccia:**
 
 ![Img](./media/Animation-3.gif)
 
-Étapes détaillées :
+Passaggi dettagliati:
 
-(1) Cliquez sur paramètres :
+(1) Cliccare impostazioni:
 
 ![Img](./media/A301.png)
 
-(2) Cliquez sur « Langue » :
+(2) Cliccare “Language”:
 
 ![Img](./media/A302.png)
 
-(3) Sélectionnez une langue que vous connaissez. Ici nous la réglons sur « anglais ».
+(3) Selezionare la lingua preferita. Qui impostiamo “English”.
 
 ![Img](./media/A303.png)
 
-## 3.2.2 Extensions MakeCode
+## 3.2.2 MakeCode Extensions
 
-### 3.2.2.1 Ajouter une extension
+### 3.2.2.1 Add an Extension
 
-⚠️ **Nous fournissons les fichiers de code hexadécimaux (.hex) de chaque projet. Vous pouvez en importer directement un dans MakeCode ou construire les blocs de code manuellement. Pour cette dernière méthode, des bibliothèques doivent être ajoutées.**
+⚠️ **Forniamo i file di codice esadecimale (.hex) di ciascun progetto. È possibile importarli direttamente in MakeCode o costruire i blocchi di codice manualmente. Per quest'ultimo metodo, è necessario aggiungere i file delle librerie.**
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Remarque :</span>** Recherchez ce lien sur la page des extensions : `https://github.com/keyestudio/pxt-environment-kit-master`
+⚠️ **<span style="color: rgb(255, 76, 65);">Nota:</span>** Cercare questo link nella pagina delle estensioni: `https://github.com/keyestudio/pxt-environment-kit-master`
 
 ![Img](./media/Animation-4.gif)
 
-Étapes détaillées :
+Passaggi dettagliati:
 
-1\. Ouvrez MakeCode et cliquez sur ![Img](./media/A806.png) (paramètres) pour entrer dans « **Extensions** ».
+1\. Open MakeCode and click ![Img](./media/A806.png)(settings) to enter “**Extensions**”.
 
 ![Img](./media/A842.png)
 
-Ou cliquez sur « **Extensions** » au-dessus de **Advanced**.
+Oppure cliccare “**Extensions**” sotto **Advanced**.
 
 ![Img](./media/A900.png)
 
-2\. Recherchez les mots-clés ou le lien GitHub de l'extension que vous souhaitez charger.
+2\. Cercare le parole chiave o il link GitHub dell'estensione che si desidera caricare.
 
 ![Img](./media/A909.png)
 
-3\. Ici, recherchez : `https://github.com/keyestudio/pxt-environment-kit-master`. Cliquez sur ![Img](./media/A3257.png) et vous verrez « **Environment-and-Science** »
+3\. Qui cercare: `https://github.com/keyestudio/pxt-environment-kit-master`. Cliccare ![Img](./media/A3257.png) e vedrete “**Environment-and-Science**”
 
 ![Img](./media/A306.png)
 
-4\. Chargez-la.
+4\. Caricarla.
 
 ![Img](./media/A3316.png)
 
-5\. Chargée :
+5\. Caricata:
 
 ![Img](./media/A335.png)
 
-### 3.2.2.2 Mettre à jour/Supprimer des extensions
+### 3.2.2.2 Update/Delete Extensions
 
-⚠️ **Dans des circonstances normales, une fois les extensions ajoutées, il n'est pas nécessaire de les supprimer. La partie suivante sert uniquement à apprendre comment supprimer des extensions inutiles.**
+⚠️ **In condizioni normali, una volta aggiunte le estensioni non è necessario eliminarle. La seguente parte serve solo per imparare come rimuovere estensioni non necessarie.**
 
 ![Img](./media/Animation-4.gif)
 
-Étape détaillée :
+Passaggio dettagliato:
 
-1\. Cliquez sur « **JavaScript** » pour passer au code texte.
+1\. Cliccare “**JavaScript**” per passare al codice testuale.
 
 ![Img](./media/A724.png)
 
-2\. Cliquez sur « **Explorer** ».
+2\. Cliccare “**Explorer**”.
 
 ![Img](./media/A749.png)
 
-3\. Trouvez « **Environment-and-Science** » et cliquez sur ![Img](./media/A813.png) pour le supprimer.
+3\. Trovare “**Environment-and-Science**” e cliccare ![Img](./media/A813.png) per eliminarla.
 
 ![Img](./media/A824.png)
 
-4\. « **Supprimer** ».
+4\. “**Remove it**”.
 
 ![Img](./media/A727.png)
 
-## 3.2.3 Téléchargement du code MakeCode
+## 3.2.3 MakeCode Code Download
 
-### 3.2.3.1 Importer du code
+### 3.2.3.1 Import Code
 
-Ici nous prenons le projet « **heartbeat** » comme exemple pour expliquer comment importer du code dans MakeCode.
+Qui prendiamo il progetto "**heartbeat**" come esempio per introdurre come importare codice in MakeCode.
 
 ![Img](./media/Animation-2.gif)
 
-Étapes détaillées :
+Passaggi dettagliati:
 
-1\. Connectez la carte à l'ordinateur via le câble USB.
+1\. Collegare la scheda al computer tramite cavo USB.
 
 ![Img](./media/A800.png)
 
-Si la LED rouge à l'arrière de la carte est allumée, cela signifie que la carte est alimentée. Lorsque votre ordinateur communique avec la carte via le câble USB, la LED jaune clignote.
+Se il LED rosso sul retro della scheda è acceso, significa che la scheda è alimentata. Quando il computer comunica con la scheda principale tramite il cavo USB, il LED giallo su di essa lampeggia.
 
-Ensuite la carte micro:bit apparaîtra sur votre ordinateur comme un lecteur nommé “MICROBIT”. Veuillez noter qu'il ne s'agit pas d'un disque USB ordinaire comme illustré ci‑dessous.
+La scheda micro:bit apparirà quindi sul computer come un driver chiamato “MICROBIT”. Si noti che non è un normale disco USB come mostrato sotto.
 
 ![Img](./media/A849.png)
 
-2\. Ouvrez la version Web de MakeCode ou l'application Windows 10 pour programmer, et cliquez sur « **Import** ».
+2\. Aprire la versione Web di MakeCode o l'APP per Windows 10 per programmare, e cliccare “**Import**”.
 
 ![Img](./media/A956.png)
 
-3\. « **Import File...** »
+3\. “**Import File...**”
 
 ![Img](./media/A042.png)
 
-4\. « Choisir un fichier ».
+4\. “**Choose File**”.
 
 ![Img](./media/A06.png)
 
-5\. Choisissez le fichier de code que vous voulez ouvrir. Ici nous choisissons « **heartbeat.hex** ».
+5\. Scegliere il file di codice che si desidera aprire. Qui scegliamo “**heartbeat.hex**”.
 
 ![Img](./media/A28.png)
 
-6\. « Allez-y √ » pour l'importer dans MakeCode.
+6\. “**Go ahead √**” per importarlo in MakeCode.
 
 ![Img](./media/A149.png)
 
-De plus, vous pouvez aussi glisser-déposer directement le fichier dans MakeCode.
+Inoltre, è possibile trascinare direttamente il file in MakeCode.
 
 ![Img](./media/A202.png)
 
-7\. Importé :
+7\. Importato:
 
 ![Img](./media/A217.png)
 
-### 3.2.3.2 Télécharger le code (WebUSB)
+### 3.2.3.2 Download Code (WebUSB)
 
-Si WebUSB de **Google Chrome**/**Microsoft Edge** est activé, vous pouvez accéder à votre périphérique matériel micro USB directement via la page web en ligne. Par conséquent, vous pouvez simplement cliquer sur « **Download** » pour télécharger le code sur la carte micro:bit.
+Se WebUSB di **Google Chrome**/**Microsoft Edge** è abilitato, è possibile accedere al dispositivo hardware micro USB direttamente tramite la pagina web online. Pertanto, è sufficiente cliccare “**Download**” per scaricare il codice sulla scheda micro:bit.
 
 ![Img](./media/Animation.gif)
 
-Étapes détaillées :
+Passaggi dettagliati:
 
-#### 3.2.3.2.1 Appairage des périphériques
+#### 3.2.3.2.1 Devices Pairing
 
-1\. Connectez la carte à l'ordinateur via le câble USB.
+1\. Collegare la scheda al computer tramite cavo USB.
 
 ![Img](./media/A951.png)
 
-2\. Cliquez sur « **...** » et « **Connect device** ».
+2\. Cliccare “**...**” e “**Connect device**”.
 
 ![Img](./media/A028.png)
 
-3\. « **Next** ».
+3\. “**Next**”.
 
 ![Img](./media/A046.png)
 
-4\. « **Pair** ».
+4\. “**Pair**”.
 
 ![Img](./media/A104.png)
 
-5\. Sélectionnez le « **device** » correspondant, puis « **Connect** ».
+5\. Selezionare il “**device**” corrispondente e cliccare “**Connect**”.
 
 ![Img](./media/A127.png)
 
-6\. « **Done** ».
+6\. “**Done**”.
 
 ![Img](./media/A144.png)
 
-#### 3.2.3.2.2 Télécharger le programme
+#### 3.2.3.2.2 Download Program
 
-Après la connexion, cliquez sur « **Download** » ![Img](./media/A212.png) et il changera en ![Img](./media/A220.png).
+Dopo la connessione, cliccare “**Download**”![Img](./media/A212.png) e si trasformerà in ![Img](./media/A220.png).
 
 ![Img](./media/A232.png)
 
-⚠️ **ATTENTION :**
+⚠️ **ATTENZIONE:**
 
-S'il n'y a aucun périphérique à choisir, veuillez vous référer au lien suivant pour le dépannage :
+Se non c'è alcun dispositivo da scegliere, fare riferimento al seguente link per la risoluzione dei problemi:
 
 [https://makecode.microbit.org/device/usb/webusb/troubleshoot](https://makecode.microbit.org/device/usb/webusb/troubleshoot)
 
-Si votre carte micro:bit doit mettre à jour son firmware, veuillez consulter :
+Se la scheda micro:bit necessita di aggiornamento del firmware, consultare:
 
 [https://microbit.org/guide/firmware/](https://microbit.org/guide/firmware/)
 
-### 3.2.3.3 Télécharger le code (non-WebUSB)
+### 3.2.3.3 Download Code (non-WebUSB)
 
-1\. Connectez la carte à l'ordinateur via le câble USB.
+1\. Collegare la scheda al computer tramite cavo USB.
 
 ![Img](./media/A800.png)
 
-Si la LED rouge à l'arrière de la carte est allumée, cela signifie que la carte est alimentée. Lorsque votre ordinateur communique avec la carte via le câble USB, la LED jaune clignote.
+Se il LED rosso sul retro della scheda è acceso, significa che la scheda è alimentata. Quando il computer comunica con la scheda principale tramite il cavo USB, il LED giallo su di essa lampeggia.
 
-Ensuite la carte micro:bit apparaîtra sur votre ordinateur comme un lecteur nommé “MICROBIT”. Veuillez noter qu'il ne s'agit pas d'un disque USB ordinaire comme illustré ci‑dessous.
+La scheda micro:bit apparirà quindi sul computer come un driver chiamato “MICROBIT”. Si noti che non è un normale disco USB come mostrato sotto.
 
 ![Img](./media/A849.png)
 
-2\. Si vous avez importé le code dans un autre navigateur, veuillez suivre :
+2\. Se si importa il codice da un altro browser, seguire:
 
 ![Img](./media/Animations-1.gif)
 
-Étapes détaillées :
+Passaggi dettagliati:
 
-① Cliquez sur « **Download** » pour enregistrer un fichier « **.hex** » (un format lisible par micro:bit). Ensuite, copiez-collez-le sur le lecteur micro:bit.
+① Cliccare “**Download**” per salvare un file “**.hex**” (un formato leggibile da micro:bit). Successivamente, copiare e incollare il file nella scheda micro:bit.
 
-Pour Windows, vous pouvez aussi le sélectionner puis choisir « Send to → MICROBIT » pour copier le fichier « **.hex** » sur le micro:bit. Pendant ce processus, l'indicateur jaune à l'arrière de la carte clignotera. Une fois terminé, la LED cesse de clignoter et reste allumée.
+Per Windows, è anche possibile selezionare “**Send to → MICROBIT**” per copiare il “**.hex**” su micro:bit. Durante questo processo, l'indicatore giallo sul retro della scheda lampeggerà. Quando termina, la luce smette di lampeggiare e rimane accesa.
 
 ![Img](./media/A319.png)
 
 ![Img](./media/A449.png)
 
-Ou glissez-déposez directement le fichier « **.hex** » dans MICROBIT.
+Oppure trascinare direttamente il “**.hex**” nella cartella MICROBIT.
 
 ![Img](./media/A341.png)
 
 ![Img](./media/A345.png)
 
-② Après avoir téléchargé le code sur la carte micro:bit, la matrice LED 5×5 embarquée affiche ![Img](./media/A903.png) et ![Img](./media/A910.png) en boucle.
+② Dopo aver caricato il codice sulla scheda micro:bit, la matrice LED 5×5 integrata mostra ![Img](./media/A903.png) e ![Img](./media/A910.png) in loop.
 
 ![Img](./media/A22.png)
 
-⚠️ **Astuce 1 :** Pour le système Windows 10, vous pouvez également choisir l'application MakeCode Windows 10. Cliquez sur [Get Windows 10 App](https://apps.microsoft.com/detail/9nmqdq2xzkwk?hl=en-gb&gl=CN) pour programmer, puis cliquez simplement sur « **Download** » pour enregistrer le code sur la carte micro:bit.
+⚠️ **Suggerimento 1:** Per il sistema Windows 10, è possibile scegliere anche la App MakeCode per Windows 10. Cliccare su [Get Windows 10 App](https://apps.microsoft.com/detail/9nmqdq2xzkwk?hl=en-gb&gl=CN) per programmare, e poi cliccare semplicemente “**Download**” per salvare il codice sulla scheda micro:bit.
 
-⚠️ **Astuce 2 :** À chaque programmation, le disque MICROBIT s'ouvrira puis se fermera automatiquement, mais le fichier hexadécimal (**.hex**) que vous y avez copié ne sera pas affiché. La carte ne reçoit et n'exécute que le dernier fichier téléchargé (**.hex**) mais ne le stocke pas !
+⚠️ **Suggerimento 2:** Ogni volta che si programma, il disco MICROBIT apparirà e poi tornerà automaticamente, ma il file esadecimale(**.hex**) che avete copiato non verrà visualizzato. La scheda riceve ed esegue solo l'ultimo file caricato(**.hex**) ma non lo memorizza!

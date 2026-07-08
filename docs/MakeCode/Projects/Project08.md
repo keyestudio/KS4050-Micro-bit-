@@ -1,69 +1,69 @@
-### 3.3.8 PM2.5 Dust Detection
+### 3.3.8 Rilevamento polveri PM2.5
 
-#### 3.3.8.1 Overview
+#### 3.3.8.1 Panoramica
 
 ![Img](./media/top1.png)
 
-Dans la détection de poussières PM2.5, un compteur de poussière laser est utilisé pour mesurer la concentration de PM2.5 dans l'air. Il peut surveiller en continu la concentration de poussières tout en collectant des particules et en analysant leurs composants. Les particules en suspension d'un diamètre aérodynamique inférieur à 2,5 micromètres sont ce que nous appelons PM2.5. Si la taille des particules diminue, le taux d'absorption par le système respiratoire augmente.
+Nel rilevamento delle polveri PM2.5 si utilizza un misuratore di polvere laser per misurare la concentrazione di PM2.5 nell'aria. Può monitorare continuamente la concentrazione delle polveri raccogliendo le particelle e analizzandone i componenti. Le particelle con un diametro aerodinamico inferiore a 2,5 micrometri sono ciò che chiamiamo PM2.5. Se la dimensione delle particelle diminuisce, aumenta la percentuale assorbita dal sistema respiratorio.
 
-Dans ce projet, nous allons construire un système de détection de PM2.5 avec une carte micro:bit, un capteur de poussière PM2.5, un affichage OLED, un module d'atomisation et le haut-parleur embarqué. Le capteur de poussière PM2.5 détecte les particules PM2.5 dans l'air, et l'OLED affiche la valeur détectée de PM2.5 en temps réel. Lorsque la valeur atteint un seuil, le haut-parleur déclenche une alarme, et le module d'atomisation pulvérise une brume d'eau pour réduire la poussière.
+In questo progetto costruiremo un sistema di rilevamento PM2.5 con una scheda micro:bit, un sensore di polveri PM2.5, un display OLED, un modulo di atomizzazione e l'altoparlante di bordo. Il sensore PM2.5 rileva le particelle PM2.5 nell'aria e l'OLED mostra in tempo reale il valore di PM2.5 rilevato. Quando il valore raggiunge una soglia, l'altoparlante emette un allarme e il modulo di atomizzazione spruzza una nebbia d'acqua per ridurre la polvere.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.8.2 Component Knowledge
+#### 3.3.8.2 Conoscenze sui componenti
 
 ![Img](./media/2top.png)
 
-**PM2.5 Dust Sensor**
+**Sensore di polveri PM2.5**
 
 ![Img](./media/PM2.5.png)
 
-Le capteur de poussière PM2.5 est équipé d'une puce GP2Y1014AU0F pour détecter efficacement des particules extrêmement fines d'un diamètre supérieur à 0,8 μm, comme la fumée de cigarette. Il est également doté d'une LED infrarouge et d'un phototransistor disposés en diagonale pour détecter la lumière réfléchie par la poussière dans l'air. Il offre une très faible consommation d'énergie (maximum 20mA, typique 11mA), et sa sortie de tension analogique varie linéairement avec la densité de poussière, il est donc largement utilisé dans les purificateurs d'air, les moniteurs d'air des climatiseurs, les détecteurs PM2.5, etc.
+Il sensore di polveri PM2.5 integra il chip GP2Y1014AU0F per rilevare efficacemente particelle estremamente fini con diametro maggiore di 0,8 μm, come il fumo di sigaretta. È inoltre dotato di un LED a infrarossi e di un fototransistor disposti diagonalmente per rilevare la luce riflessa dalle polveri presenti nell'aria. Presenta un consumo ultra-basso (corrente massima 20mA, tipica 11mA) e la sua uscita di tensione analogica varia linearmente con la densità di polvere, perciò è ampiamente impiegato in purificatori d'aria, monitor dell'aria condizionata, rilevatori PM2.5, ecc.
 
-⚠️ **Remarque : le capteur de poussière PM2.5 avec la puce GP2Y1014AU0F nécessite au moins 30 secondes à 2 minutes de préchauffage sous tension pour obtenir des lectures relativement précises.**
+⚠️ **Nota: il sensore di polveri PM2.5 con chip GP2Y1014AU0F richiede almeno 30 secondi fino a 2 minuti di preriscaldamento dopo l'accensione per ottenere letture relativamente accurate.**
 
-**Paramètres :**
+**Parametri:**
 
-- Tension d'alimentation : DC 5 ~ 7V
-- Courant de fonctionnement : 20mA(Max)
-- Valeur minimale de détection des particules : 0.8μm
-- Sensibilité : 0.5V/(0.1mg/m³)
-- Tension en air pur : 0.9V (typique)
-- Température de fonctionnement : -10℃~65℃
+- Tensione di alimentazione: DC 5 ~ 7V
+- Corrente di esercizio: 20mA (Max)
+- Valore minimo di particella rilevabile: 0.8μm
+- Sensibilità: 0.5V/(0.1mg/m³)
+- Tensione in aria pulita: 0.9V (tipica)
+- Temperatura di esercizio: -10℃~65℃
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.8.3 Required Components
+#### 3.3.8.3 Componenti necessari
 
 | ![Img](./media/microbitV2.png)|![Img](./media/ExpansionBoard.png)|![Img](./media/Atomization1.png)|
 | :--: | :--: | :--: |
-|   micro:bit V2 main board ×1    |        micro:bit shield ×1         |atomization module ×1|
+|   scheda micro:bit V2 ×1    |        micro:bit shield ×1         |modulo di atomizzazione ×1|
 |![Img](./media/PM2.5-1.png)|![Img](./media/OLED.png)| ![Img](./media/AAbattery.png)|
-|PM2.5 dust sensor ×1|OLED display ×1 |AA battery(**self-prepared**) ×6|
+|sensore di polveri PM2.5 ×1|OLED display ×1 |6 batterie AA (**da procurarsi**)|
 |![Img](./media/batterycase.png) |![Img](./media/4pin.png)|![Img](./media/3pin.png)|
-|battery holder ×1|4 pin wire ×2 |3 pin wire ×1 |
+|portapile ×1|cavo a 4 pin ×2 |cavo a 3 pin ×1 |
 |![Img](./media/usb.png) |  |    |
-| micro USB cable ×1 |  |  |
+| cavo micro USB ×1 |  |  |
 
-#### 3.3.8.4 Wiring Diagram
+#### 3.3.8.4 Schema di collegamento
 
-⚠️ **When wiring, please pay attention to the wire color.**
+⚠️ **Quando eseguite i collegamenti, prestare attenzione al colore dei fili.**
 
-| PM2.5 dust sensor | wire color | micro:bit shield pin | micro:bit board pin |
+| Sensore PM2.5 | colore del filo | pin micro:bit shield | pin scheda micro:bit |
 | :--: | :--: | :--: | :--: |
 | GND | black | G  | G |
 | VCC | red | V2 | V |
 | LED | blue | 1  | P1 |
 | OUT | green | 2  | P2 |
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| Display OLED | colore del filo | pin micro:bit shield | pin scheda micro:bit |
 | :--: | :--: | :--: | :--: |
 | GND | black | G  | G |
 | VCC | red | V2 | V |
 | SDA | blue | 20 | P20 |
 | SCL | green | 19 | P19 |
 
-| Atomization module | wire color | micro:bit shield pin | micro:bit board pin |
+| Modulo di atomizzazione | colore del filo | pin micro:bit shield | pin scheda micro:bit |
 | :--: | :--: | :--: | :--: |
 | G | black | G  | G |
 | V | red | V2 | V |
@@ -71,71 +71,71 @@ Le capteur de poussière PM2.5 est équipé d'une puce GP2Y1014AU0F pour détect
 
 ![Img](./media/couj8.png)
 
-#### 3.3.8.5 Code Flow
+#### 3.3.8.5 Flusso del codice
 
 ![Img](./media/flow-chart-8.png)
 
-#### 3.3.8.6 Test Code
+#### 3.3.8.6 Codice di prova
 
-⚠️ **Note the threshold 500 in the if() condition can be modified according to the actual situation.**
+⚠️ **Nota: la soglia 500 nella condizione if() può essere modificata in base alla situazione reale.**
 
-**Complete code:**
+**Codice completo:**
 
 ![Img](./media/couj08.png)
 
 ![Img](./media/line1.png)
 
-**Brief explanation:**
+**Breve spiegazione:**
 
-① Initialiser les pixels de l'OLED, effacer l'OLED. La matrice 5×5 LED affiche ![Img](./media/ab3.png). Définir la valeur initiale de pm2.5_dust à 0, et définir le module d'atomisation initialement éteint.
+① Inizializza i pixel dell'OLED, cancella l'OLED. La matrice 5×5 LED mostra ![Img](./media/ab3.png). Imposta il valore iniziale di pm2.5_dust a 0 e imposta il modulo di atomizzazione inizialmente spento.
 
 ![Img](./media/cou30.png)
 
-② Affecter la concentration de particules de poussière lue par le capteur de poussière PM2.5 à pm2.5_dust.
+② Assegna la concentrazione delle particelle di polvere letta dal sensore PM2.5 alla variabile pm2.5_dust.
 
 ![Img](./media/cou31.png)
 
-③ L'OLED affiche la concentration de particules de poussière lue par le capteur de poussière PM2.5.
+③ L'OLED mostra la concentrazione delle particelle di polvere letta dal sensore PM2.5.
 
 ![Img](./media/cou32.png)
 
-④ Instruction de jugement : if()...else...
+④ Istruzione di giudizio: if()...else...
 
-Lorsque la concentration détectée de particules de poussière PM2.5 dépasse 500ug/m³, la matrice 5×5 LED affiche ![Img](./media/ab2.png), et le haut-parleur émet une alarme. Après 1 seconde, le module d'atomisation pulvérise une brume d'eau.
+Quando la concentrazione rilevata delle particelle di polvere PM2.5 supera 500ug/m³, la matrice 5×5 LED mostra ![Img](./media/ab2.png) e l'altoparlante emette un allarme. Dopo 1 secondo, il modulo di atomizzazione spruzza una nebbia d'acqua.
 
-Sinon, la matrice 5×5 LED affiche ![Img](./media/ab3.png), le haut-parleur ne sonne pas, et le module d'atomisation ne fonctionne pas.
+Altrimenti, la matrice 5×5 LED mostra ![Img](./media/ab3.png), l'altoparlante non suona e il modulo di atomizzazione non funziona.
 
 ![Img](./media/cou33.png)
 
-⑤ Pause de 200ms(0.2s).
+⑤ Ritardo 200ms (0,2s).
 
 ![Img](./media/cou34.png)
 
-#### 3.3.8.7 Test Result
+#### 3.3.8.7 Risultato del test
 
 ![Img](./media/4top.png)
 
-Après le câblage et l'alimentation via le câble micro USB, connectez une alimentation externe (6 piles AA) pour garantir une alimentation suffisante.
+Dopo aver eseguito i collegamenti e alimentato tramite cavo micro USB, collegate l'alimentazione esterna (6 batterie AA) per garantire un'alimentazione sufficiente.
 
-Pour l'application Windows 10, il suffit de cliquer sur Download. Pour le navigateur, envoyez le fichier “.hex” vers la carte micro:bit.
+Per l'App Windows 10 basta cliccare su Download. Per il browser, inviare il file “.hex” alla scheda micro:bit.
 
-Après avoir téléversé le code de test sur la carte micro:bit, balayez le sol à l'intérieur / allumez légèrement des allumettes / brûlez une petite quantité de papier en toute sécurité pour produire des particules PM2.5 évidentes ; elles seront détectées par le capteur de poussière PM2.5 et leur concentration sera affichée sur l'OLED en temps réel.
+Dopo aver caricato il codice di prova sulla scheda micro:bit, spazzare il pavimento indoors / accendere fiammiferi / bruciare in sicurezza una piccola quantità di carta per produrre evidenti particelle PM2.5: queste verranno rilevate dal sensore PM2.5 e la loro concentrazione sarà mostrata in tempo reale sull'OLED.
 
-Lorsque la concentration détectée de particules de poussière PM2.5 dépasse 500ug/m³, la matrice 5×5 LED affiche ![Img](./media/ab2.png), et le haut-parleur émet une alarme. Après 1 seconde, le module d'atomisation pulvérise une brume d'eau. Sinon, la matrice 5×5 LED affiche ![Img](./media/ab3.png), le haut-parleur ne sonne pas, et le module d'atomisation ne fonctionne pas.
+Quando la concentrazione rilevata delle particelle di polvere PM2.5 supera 500ug/m³, la matrice 5×5 LED mostra ![Img](./media/ab2.png) e l'altoparlante emette un allarme. Dopo 1 secondo, il modulo di atomizzazione spruzza una nebbia d'acqua. Altrimenti, la matrice 5×5 LED mostra ![Img](./media/ab3.png), l'altoparlante non suona e il modulo di atomizzazione non funziona.
 
-|Detected values on OLED| Air quality |
+| Valori rilevati su OLED | Qualità dell'aria |
 | :--: | :--: |
-|0-75 | Excellent |
-|75-150 | Très bon |
-|150-300 | Bon |
-|300-1050 | Normal |
-|1050-3000| Mauvais |
-|3000 + | Très mauvais |
+|0-75 | Eccellente |
+|75-150 | Ottima |
+|150-300 | Buona |
+|300-1050 | Normale |
+|1050-3000| Scarsa |
+|3000 + | Molto scarsa |
 
 ![Img](./media/dongtu-8.gif)
 
-⚠️ **Note: The building blocks in the experiment are not included in this kit.**
+⚠️ **Nota: i mattoncini da costruzione usati nell'esperimento non sono inclusi in questo kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Astuce :** Si aucun résultat n'est observé, appuyez sur le bouton de réinitialisation de la carte micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osserva alcun risultato, premere il pulsante di reset della scheda micro:bit.)</span>
 
 ![Img](./media/4bottom.png)

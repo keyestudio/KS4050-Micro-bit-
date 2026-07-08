@@ -1,91 +1,91 @@
 ### 4.3.9 Micro:bit Multi-sensor OLED Monitoring Platform
 
-#### 4.3.9.1 Aperçu
+#### 4.3.9.1 Panoramica
 
 ![Img](./media/top1.png)
 
-Dans ce projet, nous prenons la carte Micro:bit comme unité de traitement centrale pour lire les valeurs de ses capteurs intégrés (y compris le capteur de lumière, le capteur de température, le microphone) ainsi que des capteurs externes (comme le capteur de poussière PM2.5, le capteur d'humidité/bruine et le capteur ultraviolet solaire), puis ces valeurs seront affichées en temps réel sur l'OLED via l'interface I2C.
+In questo progetto utilizziamo la scheda micro:bit come unità di elaborazione principale per leggere i valori dei suoi sensori integrati (inclusi sensore di luce, sensore di temperatura, microfono) e dei sensori esterni (come il sensore di polveri PM2.5, il sensore di pioggia e il sensore solare ultravioletti). Questi valori vengono poi visualizzati in tempo reale sull'OLED tramite l'interfaccia I2C.
 
-En même temps, la rotation du ventilateur sur le module moteur 130 peut être contrôlée en appuyant sur le bouton A sur la carte Micro:bit, et la pulvérisation de brume d'eau depuis le module d'atomisation peut être contrôlée en appuyant sur le bouton B de la carte Micro:bit.
+Allo stesso tempo, la rotazione della ventola sul modulo motore 130 può essere controllata premendo il tasto A sulla scheda Micro:bit, mentre la nebulizzazione dall'atomizer può essere attivata premendo il tasto B sulla scheda Micro:bit.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.9.2 Composants requis
+#### 4.3.9.2 Componenti necessari
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png) |![Img](./media/OLED.png)|
 | :--: | :--: | :--: |
-| Micro:bit V2 board ×1 | shield micro:bit ×1 |OLED display ×1 |
+| micro:bit V2 board ×1 | micro:bit shield ×1 |OLED display ×1 |
 |![Img](./media/PM2.5-1.png) |![Img](./media/motor.png)|![Img](./media/steam1.png)|
-| PM2.5 dust sensor ×1 |motor ×1 |steam sensor ×1 |
+| sensore di polveri PM2.5 ×1 | motore ×1 | sensore di pioggia ×1 |
 |![Img](./media/UV-sensor1.png)|![Img](./media/batterycase.png)| ![Img](./media/AAbattery.png)|
-|ultraviolet sensor ×1|battery holder ×1|AA battery(**à fournir**) ×6|
+| sensore solare UV ×1 | portabatterie ×1 | Batterie AA(**da procurare**) ×6 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/3pin.png)|
-| Câble micro USB ×1|4 pin wire ×3 |3 pin wire ×3 |
+| cavo micro USB ×1 | cavo 4 pin ×3 | cavo 3 pin ×3 |
 |![Img](./media/Atomization1.png) | ![Img](./media/fan.png) |  | 
-|atomization module ×1|fan ×1|  |
+| modulo di atomizzazione ×1 | ventola ×1 |  |
 
-#### 4.3.9.3 Schéma de câblage
+#### 4.3.9.3 Schema di collegamento
 
-⚠️ **Lors du câblage, veuillez prêter attention à la couleur des fils.**
+⚠️ **Quando si eseguono i collegamenti, prestare attenzione al colore dei fili.**
 
-| ultraviolet sensor | wire color | micro:bit shield pin | micro:bit board pin |
+| sensore ultravioletti | colore filo | pin micro:bit shield | pin scheda micro:bit |
 | :----------------: | :--------: | :------------------: | :-----------------: |
-|         G          |   black    |          G           |          G          |
-|         V          |    red     |          V2          |          V          |
-|         S          |   yellow   |          0           |         P0          |
+|         G          |   nero     |          G           |          G          |
+|         V          |    rosso   |          V2          |          V          |
+|         S          |   giallo   |          0           |         P0          |
 
-| steam sensor | wire color | micro:bit shield pin | micro:bit board pin |
+| sensore di pioggia | colore filo | pin micro:bit shield | pin scheda micro:bit |
 | :----------: | :--------: | :------------------: | :-----------------: |
-|      G       |   black    |          G           |          G          |
-|      V       |    red     |          V1          |          V          |
-|      S       |   yellow   |          1           |         P1          |
+|      G       |   nero     |          G           |          G          |
+|      V       |    rosso   |          V1          |          V          |
+|      S       |   giallo   |          1           |         P1          |
 
-| PM2.5 dust sensor | wire color | micro:bit shield pin | micro:bit board pin |
+| sensore polveri PM2.5 | colore filo | pin micro:bit shield | pin scheda micro:bit |
 | :---------------: | :--------: | :------------------: | :-----------------: |
-|        GND        |   black    |          G           |          G          |
-|        VCC        |    red     |          V2          |          V          |
-|        LED        |    blue    |          9           |         P9          |
-|        OUT        |   green    |          2           |         P2          |
+|        GND        |   nero     |          G           |          G          |
+|        VCC        |    rosso   |          V2          |          V          |
+|        LED        |    blu     |          9           |         P9          |
+|        OUT        |   verde    |          2           |         P2          |
 
-| atomization module | wire color | micro:bit shield pin | micro:bit board pin |
+| modulo di atomizzazione | colore filo | pin micro:bit shield | pin scheda micro:bit |
 | :----------------: | :--------: | :------------------: | :-----------------: |
-|         G          |   black    |          G           |          G          |
-|         V          |    red     |          V2          |          V          |
-|         S          |   yellow   |          16          |         P16         |
+|         G          |   nero     |          G           |          G          |
+|         V          |    rosso   |          V2          |          V          |
+|         S          |   giallo   |          16          |         P16         |
 
-| motor | wire color | micro:bit shield pin | micro:bit board pin |
+| motore | colore filo | pin micro:bit shield | pin scheda micro:bit |
 | :---: | :--------: | :------------------: | :-----------------: |
-|   G   |   black    |          G           |          G          |
-|   V   |    red     |          V2          |          V          |
-|  IN+  |    blue    |          13          |         P13         |
-|  IN-  |   green    |          15          |         P15         |
+|   G   |   nero     |          G           |          G          |
+|   V   |    rosso   |          V2          |          V          |
+|  IN+  |    blu     |          13          |         P13         |
+|  IN-  |   verde    |          15          |         P15         |
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| display OLED | colore filo | pin micro:bit shield | pin scheda micro:bit |
 | :----------: | :--------: | :------------------: | :-----------------: |
-|     GND      |   black    |          G           |          G          |
-|     VCC      |    red     |          V2          |          V          |
-|     SDA      |    blue    |          20          |         P20         |
-|     SCL      |   green    |          19          |         P19         |
+|     GND      |   nero     |          G           |          G          |
+|     VCC      |    rosso   |          V2          |          V          |
+|     SDA      |    blu     |          20          |         P20         |
+|     SCL      |   verde    |          19          |         P19         |
 
 ![Img](./media/couj11.png)
 
-#### 4.3.9.4 Flux du code
+#### 4.3.9.4 Flusso del codice
 
 ![Img](./media/flow-chart-011.png)
 
-#### 4.3.9.5 Code de test
+#### 4.3.9.5 Codice di test
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Astuce 1 : Avant de télécharger le code sur la carte Micro:bit, veuillez importer le fichier de bibliothèque “oled_ssd1306\.py” en vous référant à </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Suggerimento 1: Prima di scaricare il codice sulla scheda Microbit, importare il file di libreria “oled_ssd1306\.py” facendo riferimento a </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Astuce 2 : Si le fichier de bibliothèque "XHT11\.py" a déjà été importé sur la carte Micro:bit auparavant, il doit être supprimé de la carte Micro:bit. Sinon, cela provoquera un manque de mémoire sur la carte Micro:bit, entraînant l'échec du téléchargement du code d'exemple sur la carte Micro:bit. </span>**
+⚠️ **<span style="color: rgb(255, 76, 65);">Suggerimento 2: Se il file di libreria "XHT11\.py" è già stato importato sulla scheda micro:bit in precedenza, è necessario rimuoverlo dalla scheda micro:bit. Altrimenti, potrebbe causare memoria insufficiente sulla scheda Microbit, impedendo il corretto download del codice di esempio sulla scheda Microbit. </span>**
 
-Cliquez sur le bouton "Fichiers", puis faites un clic droit sur le fichier de bibliothèque "XHT11\.py" dans la boîte de gauche, l'option "Delete (cannot be undone)" apparaît, cliquez sur l'option "Delete (cannot be undone)". Ainsi, le fichier de bibliothèque "XHT11\.py" a été supprimé.
+Fare clic sul pulsante "Files", quindi fare clic con il tasto destro sul file di libreria "XHT11\.py" nella casella a sinistra, appare l'opzione "Delete (cannot be undone)", fare clic sull'opzione "Delete (cannot be undone)". In questo modo, il file di libreria "XHT11\.py" verrà eliminato.
 
 ![Img](./media/WPSA3.png)
 
-**Code complet :**
+**Codice completo:**
 
 ```Python
 '''
@@ -94,31 +94,31 @@ Function: OLED displays the values of multiple sensors
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''
-# importer les bibliothèques associées
+# import related libraries
 from microbit import *
 from oled_ssd1306 import *
 import math
 import time
 
-display.show(Image.HAPPY)  # la matrice LED affiche un motif heureux
+display.show(Image.HAPPY)  # La matrice LED mostra un pattern felice
 
-# initialiser et effacer l'OLED
+# initialize and clear oled
 initialize()
 clear_oled()
 
-# Connexion matérielle : capteur de poussière PM2.5
+# Hardware connection: PM2.5 dust sensor
 out_Pin = pin2
 led_Pin = pin9
 
-# Connexion matérielle : capteur de vapeur
+# Hardware connection: steam sensor
 Steam_PIN = pin1
 WET_VALUE = 1023
 DRY_VALUE = 0
 
-# Initialiser la broche ADC (le capteur ultraviolet est connecté à pin0)
+# Initialize the ADC pin (the ultraviolet sensor is connected to pin0)
 uv_sensor = pin0
 
-# Paramètre de temps
+# Time parameter
 delayTime = 280
 delayTime2 = 40
 offTime = 9680
@@ -151,12 +151,12 @@ def microsecond_delay(us):
         pass
 
 while True:
-    # Séquence de mesure
-    led_Pin.write_digital(0)      # LED ÉTEINTE
+    # Measurement sequence
+    led_Pin.write_digital(0)      # LED SPENTO
     microsecond_delay(delayTime)   # 280μs
-    dustVal = out_Pin.read_analog()  # Lire le capteur de poussière PM2.5
+    dustVal = out_Pin.read_analog()  # Legge il sensore polveri PM2.5
     microsecond_delay(delayTime2)  # 40μs
-    led_Pin.write_digital(1)      # LED ALLUMÉE
+    led_Pin.write_digital(1)      # LED ACCESO
     microsecond_delay(offTime)     # 9680μs
 
     Lightintensity = display.read_light_level()
@@ -165,16 +165,16 @@ while True:
     rain_percent = get_rain_percentage()
     uv = read_uv_index()
     clear_oled()
-    if button_a.is_pressed(): # si le bouton A est pressé
+    if button_a.is_pressed(): # se button_a è premuto
         sleep(200)
-        pin13.write_digital(1) # le ventilateur tourne.
+        pin13.write_digital(1) # la ventola è in rotazione.
         pin15.write_digital(0)
         sleep(200)
-    else: # sinon
-        pin13.write_digital(0) # le ventilateur ne tourne pas.
+    else: # altrimenti
+        pin13.write_digital(0) # la ventola non ruota.
         pin15.write_digital(0)
-    if button_b.is_pressed(): # si le bouton B est pressé
-        pin16.write_digital(0) # le module d'atomisation pulvérise de la brume d'eau.
+    if button_b.is_pressed(): # se button_b è premuto
+        pin16.write_digital(0) # il modulo di atomizzazione spruzza nebbia d'acqua.
         sleep(200)
         pin16.write_digital(1)
         sleep(3000)
@@ -182,26 +182,26 @@ while True:
         sleep(200)
         pin16.write_digital(1)
         sleep(1000)
-    else: # sinon
-        pin16.write_digital(1) # le module d'atomisation ne pulvérise pas de brume.
+    else: # altrimenti
+        pin16.write_digital(1) # il modulo di atomizzazione non spruzza nebbia d'acqua.
 
     add_text(0, 0, "Temper:")
-    add_text(7, 0, str(int(Temperature)) + "C") # Display the Temperature value on the OLED
+    add_text(7, 0, str(int(Temperature)) + "C") # Visualizza il valore della temperatura sull'OLED
     add_text(0, 2, "UV:")
-    add_text(3, 2, str(int(uv))) # Display the UV value on the OLED
+    add_text(3, 2, str(int(uv))) # Visualizza il valore UV sull'OLED
     add_text(5, 2, " | Rain:")
-    add_text(13, 2, str(int(rain_percent)) + "%") # Display the percentage of rainfall on the OLED
+    add_text(13, 2, str(int(rain_percent)) + "%") # Visualizza la percentuale di pioggia sull'OLED
     add_text(0, 4, "Light:")
-    add_text(6, 4, str(Lightintensity)) # Display the light intensity on the OLED
+    add_text(6, 4, str(Lightintensity)) # Visualizza l'intensità luminosa sull'OLED
     add_text(9, 4, " | Sound:")
-    add_text(18, 4, str(soundLevel)) # Display the noise intensity on the OLED
-    # Calcul et affichage
+    add_text(18, 4, str(soundLevel)) # Visualizza l'intensità sonora sull'OLED
+    # Calculation and display
     if dustVal > 36.455:
-        # Même formule de calcul exacte
+        # The exact same calculation formula
         voltage = dustVal / 1024.0
         pm25 = (voltage - 0.0356) * 120000 * 0.035
 
-        # L'OLED affiche les informations détaillées de la valeur PM2.5.
+        # OLED displays detailed PM2.5dust value information.
         add_text(0, 6, "PM2.5dust:")
         add_text(10, 6, str(round(pm25)) + "ug/m3")
     else:
@@ -211,9 +211,9 @@ while True:
 
 ![Img](./media/line1.png)
 
-**Brève explication :**
+**Breve spiegazione:**
 
-① Importer les bibliothèques microbit, oled_ssd1306, math et time.
+① Importare le librerie microbit, oled_ssd1306, math e time.
 
 ```Python
 from microbit import *
@@ -222,27 +222,27 @@ import math
 import time
 ```
 
-② La matrice 5×5 LED affiche ![Img](./media/ab3.png).
+② La matrice LED 5×5 mostra ![Img](./media/ab3.png).
 
 ```Python
 display.show(Image.HAPPY)
 ```
 
-③ Initialiser les pixels de l'OLED, effacer l'OLED.
+③ Inizializzare i pixel dell'OLED e pulire l'OLED.
 
 ```Python
 initialize()
 clear_oled()
 ```
 
-④ Initialiser les broches du capteur de poussière PM2.5.
+④ Inizializzare i pin del sensore di polveri PM2.5.
 
 ```Python
 out_Pin = pin2
 led_Pin = pin9
 ```
 
-⑤ Initialiser la broche et les variables du capteur de vapeur.
+⑤ Inizializzare il pin e le variabili del sensore di pioggia.
 
 ```Python
 Steam_PIN = pin1
@@ -250,13 +250,13 @@ WET_VALUE = 1023
 DRY_VALUE = 0
 ```
 
-⑥ Initialiser la broche du capteur ultraviolet solaire.
+⑥ Inizializzare il pin del sensore solare ultravioletti.
 
 ```Python
 uv_sensor = pin0
 ```
 
-⑦ Définir les valeurs initiales des variables temporelles.
+⑦ Impostare i valori iniziali delle variabili temporali.
 
 ```Python
 delayTime = 280
@@ -264,7 +264,7 @@ delayTime2 = 40
 offTime = 9680
 ```
 
-⑧ Définir une sous-fonction map (pour mapper n'importe quelle plage de nombres vers une autre).
+⑧ Definire una funzione di mapping (per mappare un intervallo di numeri in un altro).
 
 ```Python
 def map_value(value, in_min, in_max, out_min, out_max):
@@ -273,7 +273,7 @@ def map_value(value, in_min, in_max, out_min, out_max):
         return out_min
     return (value - in_min) * (out_max - out_min) // (in_max - in_min) + out_min
 ```
-⑨ Définir une sous-fonction pour obtenir le pourcentage de pluie (humidité détectée).
+⑨ Definire una funzione per ottenere la percentuale di pioggia.
 
 ```Python
 def get_rain_percentage():
@@ -283,7 +283,7 @@ def get_rain_percentage():
     return max(0, min(100, percentage))
 ```
 
-⑩ Définir une sous-fonction pour obtenir la valeur de l'intensité ultraviolet détectée par le capteur solaire.
+⑩ Definire una funzione per ottenere l'indice UV rilevato dal sensore solare ultravioletti.
 
 ```Python
 def read_uv_index():
@@ -296,7 +296,7 @@ def read_uv_index():
     return round(uvi, 1)
 ```
 
-⑪ Définir une sous-fonction de délai en microsecondes.
+⑪ Definire una funzione per il ritardo in microsecondi.
 
 ```Python
 def microsecond_delay(us):
@@ -306,18 +306,18 @@ def microsecond_delay(us):
         pass
 ```
 
-⑫ Régler le contrôle du timing de mesure du capteur de poussière PM2.5, utilisé principalement pour détecter la concentration de poussière dans l'air.
+⑫ Impostare il controllo del timing di misura del sensore di polveri PM2.5, utilizzato principalmente per rilevare la concentrazione di polveri nell'aria.
 
 ```Python
-led_Pin.write_digital(0)       # LED ÉTEINTE
+led_Pin.write_digital(0)       # LED SPENTO
 microsecond_delay(delayTime)   # 280μs
-dustVal = out_Pin.read_analog()  # Lire le capteur de poussière PM2.5
+dustVal = out_Pin.read_analog()  # Legge il sensore polveri PM2.5
 microsecond_delay(delayTime2)  # 40μs
-led_Pin.write_digital(1)       # LED ALLUMÉE
+led_Pin.write_digital(1)       # LED ACCESO
 microsecond_delay(offTime)     # 9680μs
 ```
 
-⑬ Lire les valeurs d'intensité lumineuse, de température, de niveau sonore, d'humidité/bruine et d'ultraviolet.
+⑬ Leggere i valori di intensità luminosa, temperatura, livello sonoro, percentuale di pioggia e ultravioletti.
 
 ```Python
 Lightintensity = display.read_light_level()
@@ -327,28 +327,28 @@ rain_percent = get_rain_percentage()
 uv = read_uv_index()
 ```
 
-⑭ Instruction conditionnelle : if()...else...
+⑭ Istruzione di controllo: if()...else...
 
-Appuyez sur le bouton A de la carte Micro:bit, et le moteur entraînera le ventilateur. Sinon, le ventilateur ne tournera pas.
+Premere il tasto A sulla scheda micro:bit farà avviare la ventola mediante il motore. Altrimenti, la ventola non ruoterà.
 
 ```Python
-if button_a.is_pressed(): # si le bouton A est pressé
+if button_a.is_pressed(): # se button_a è premuto
     sleep(200)
-    pin13.write_digital(1) # le ventilateur tourne.
+    pin13.write_digital(1) # la ventola è in rotazione.
     pin15.write_digital(0)
      sleep(200)
-else: # sinon
-    pin13.write_digital(0) # le ventilateur ne tourne pas.
+else: # altrimenti
+    pin13.write_digital(0) # la ventola non ruota.
     pin15.write_digital(0)
 ```
 
-⑮ Instruction conditionnelle : if()...else...
+⑮ Istruzione di controllo: if()...else...
 
-Appuyez sur le bouton B de la carte Micro:bit, et le module d'atomisation pulvérisera de la brume d'eau. Sinon, il ne fonctionnera pas.
+Premere il tasto B sulla scheda micro:bit farà attivare il modulo di atomizzazione per spruzzare la nebbia d'acqua. Altrimenti, non funzionerà.
 
 ```Python
-if button_b.is_pressed(): # si le bouton B est pressé
-    pin16.write_digital(0) # le module d'atomisation pulvérise de la brume d'eau.
+if button_b.is_pressed(): # se button_b è premuto
+    pin16.write_digital(0) # il modulo di atomizzazione spruzza nebbia d'acqua.
     sleep(200)
     pin16.write_digital(1)
     sleep(3000)
@@ -356,26 +356,26 @@ if button_b.is_pressed(): # si le bouton B est pressé
     sleep(200)
     pin16.write_digital(1)
     sleep(1000)
- else: # sinon
-    pin16.write_digital(1) # le module d'atomisation ne pulvérise pas de brume.
+ else: # altrimenti
+    pin16.write_digital(1) # il modulo di atomizzazione non spruzza nebbia d'acqua.
 ```
 
-⑯ Afficher les valeurs d'ultraviolet, de température, d'humidité/bruine, d'intensité lumineuse et de niveau sonore sur l'OLED.
+⑯ Visualizzare i valori di ultravioletti, temperatura, percentuale di pioggia, intensità luminosa e livello sonoro sull'OLED.
 
 ```Python
 add_text(0, 0, "Temper:")
-add_text(7, 0, str(int(Temperature)) + "C") # Display the Temperature value on the OLED
+add_text(7, 0, str(int(Temperature)) + "C") # Visualizza il valore della temperatura sull'OLED
 add_text(0, 2, "UV:")
-add_text(3, 2, str(int(uv))) # Display the UV value on the OLED
+add_text(3, 2, str(int(uv))) # Visualizza il valore UV sull'OLED
 add_text(5, 2, " | Rain:")
-add_text(13, 2, str(int(rain_percent)) + "%") # Display the percentage of rainfall on the OLED
+add_text(13, 2, str(int(rain_percent)) + "%") # Visualizza la percentuale di pioggia sull'OLED
 add_text(0, 4, "Light:")
-add_text(6, 4, str(Lightintensity)) # Display the light intensity on the OLED
+add_text(6, 4, str(Lightintensity)) # Visualizza l'intensità luminosa sull'OLED
 add_text(9, 4, " | Sound:")
-add_text(18, 4, str(soundLevel)) # Display the noise intensity on the OLED
+add_text(18, 4, str(soundLevel)) # Visualizza l'intensità sonora sull'OLED
 ```
 
-⑰ Lorsque la valeur analogique des particules PM2.5 dépasse 36.455, sa concentration peut être calculée et affichée sur l'OLED. Sinon, le moniteur série affiche les valeurs analogiques correspondantes de poussière.
+⑰ Quando il valore analogico delle polveri PM2.5 supera 36.455, è possibile calcolare la concentrazione e visualizzarla sull'OLED. Altrimenti, il monitor seriale stampa i corrispondenti valori analogici delle polveri.
 
 ```Python
 if dustVal > 36.455:
@@ -390,30 +390,30 @@ else:
     print("Low value:", dustVal)
 ```
 
-#### 4.3.9.6 Résultat du test
+#### 4.3.9.6 Risultato del test
 
 ![Img](./media/4top.png)
 
-Après le câblage et l'alimentation via le câble micro USB, connectez une alimentation externe (6 piles AA) pour assurer une alimentation suffisante, puis cliquez sur “<span style="color: rgb(255, 76, 65);">Flash</span>” pour télécharger le code sur la carte Micro:bit.
+Dopo aver eseguito i collegamenti e aver alimentato tramite cavo micro USB, collegare anche l'alimentazione esterna (6 batterie AA) per assicurare una fornitura adeguata di energia, quindi cliccare su “<span style="color: rgb(255, 76, 65);">Flash</span>” per scaricare il codice sulla scheda micro:bit.
 
 ![Img](./media/A133.png)
 
-Après avoir téléchargé le code de test, appuyez sur le bouton de réinitialisation au dos du Micro:bit.
+Dopo aver caricato il codice di test, premere il pulsante di reset sul retro del micro:bit.
 
 ![Img](./media/A455.png)
 
-Lire les valeurs de ses capteurs intégrés (y compris le capteur de lumière, le capteur de température, le microphone) ainsi que des capteurs externes (comme le capteur de poussière PM2.5, le capteur d'humidité/bruine et le capteur ultraviolet solaire), puis il peut afficher l'intensité lumineuse, la température, l'intensité sonore, l'intensité de pluie/bruine, l'intensité ultraviolet du soleil et la concentration de poussière PM2.5 en temps réel et de façon intuitive via l'écran OLED avec interface I2C.
+Legge i valori dei suoi sensori integrati (inclusi sensore di luce, sensore di temperatura, microfono) e dei sensori esterni (come sensore di polveri PM2.5, sensore di pioggia e sensore solare ultravioletti), e può visualizzare in modo intuitivo e in tempo reale l'intensità luminosa, la temperatura, il livello di rumore, l'intensità di pioggia, l'intensità ultravioletta del sole e la concentrazione di polveri PM2.5 sullo schermo OLED con interfaccia I2C.
 
-Soufflez de l'air (ou produisez un bruit très fort) dans le microphone sur la carte Micro:bit (⚠️ **<span style="color: rgb(255, 76, 65);">rappel spécial : souffler de l'air a un effet plus marqué</span>**), et l'affichage OLED montrera l'intensité du souffle d'air (ou du bruit).
+Soffiare aria (o fare un rumore molto forte) nel microfono sulla scheda Microbit (⚠️ **<span style="color: rgb(255, 76, 65);">promemoria speciale: Soffiare aria ha un effetto più evidente</span>**), e l'OLED mostrerà l'intensità dell'aria soffiata (o del rumore).
 
-Lorsque le bouton A sur la carte Micro:bit est pressé, le ventilateur sur le module moteur tourne. Lorsque le bouton B sur la carte est pressé, le module d'atomisation pulvérise de la brume d'eau.
+Quando si preme il tasto A sulla scheda micro:bit, la ventola sul modulo motore ruota. Quando si preme il tasto B sulla scheda, il modulo di atomizzazione spruzza la nebbia d'acqua.
 
-⚠️ <span style="color: rgb(255, 76, 65);">Rappel spécial :</span> Parfois, la tension d'alimentation externe peut être insuffisante. Dans ce cas, il peut être nécessaire d'appuyer deux fois sur le bouton de la carte Micro:bit avant que le ventilateur ne commence à tourner ou que le module de brumisation ne commence à pulvériser de la brume d'eau.
+⚠️ <span style="color: rgb(255, 76, 65);">Promemoria speciale:</span> A volte la tensione dell'alimentazione esterna potrebbe non essere sufficiente. In tali casi, potrebbe essere necessario premere il tasto due volte sulla scheda micro:bit prima che la ventola inizi a ruotare o che il modulo di nebulizzazione inizi a spruzzare.
 
 ![Img](./media/dongtu-9.gif)
 
-⚠️ **Remarque : Les blocs de construction utilisés dans l'expérience ne sont pas inclus dans ce kit.**
+⚠️ **Nota: I mattoncini (building blocks) usati nell'esperimento non sono inclusi in questo kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Astuce :** Si aucun résultat n'est observé, veuillez appuyer sur le bouton de réinitialisation de la carte Micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osservano risultati, premere il pulsante di reset della scheda micro:bit.)</span>
 
 ![Img](./media/4bottom.png)

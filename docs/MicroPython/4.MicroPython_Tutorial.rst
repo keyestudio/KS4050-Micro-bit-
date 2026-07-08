@@ -1,8 +1,8 @@
 =========
-4. MicroPython_Tutoriel
+4. Tutorial MicroPython
 =========
 
-4.1 Téléchargement des ressources
+4.1 Download delle risorse
 =========
 
 .. toctree::
@@ -11,7 +11,7 @@
     Resource_Download 
      
 
-4.2 Environnement de développement de MU Editor
+4.2 Ambiente di sviluppo dell'Editor MU
 =========
 
 .. toctree::
@@ -19,7 +19,7 @@
 
     MU_development_environment
 
-4.3 Projets
+4.3 Progetti
 =========
 
 .. toctree::
@@ -36,7 +36,7 @@
     Projects/Project09
 
   
-4.4 Dépannage
+4.4 Risoluzione dei problemi
 =========
 
 .. toctree::

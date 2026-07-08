@@ -1,66 +1,66 @@
-### 3.3.9 Plateforme de surveillance OLED multi-capteurs Micro:bit
+### 3.3.9 Micro:bit Multi-sensor OLED Monitoring Platform
 
-#### 3.3.9.1 Aperçu
+#### 3.3.9.1 Panoramica
 
 ![Img](./media/top1.png)
 
-Dans ce projet, nous utilisons la carte micro:bit comme unité de traitement centrale pour lire les valeurs de ses capteurs intégrés (y compris le capteur de lumière, le capteur de température, le microphone) ainsi que des capteurs externes (comme le capteur de poussière PM2.5, le capteur de pluie et le capteur ultraviolet solaire), puis ces valeurs seront affichées en temps réel sur l'OLED via l'interface I2C.
+In questo progetto utilizziamo la scheda micro:bit come unità di elaborazione principale per leggere i valori dei suoi sensori integrati (inclusi sensore di luce, sensore di temperatura, microfono) nonché sensori esterni (come sensore di polveri PM2.5, sensore di pioggia e sensore solare ultravioletti), e poi questi valori vengono visualizzati in tempo reale sull'OLED tramite interfaccia I2C.
 
-En même temps, la rotation du ventilateur sur le module moteur 130 peut être contrôlée en appuyant sur le bouton A de la carte Micro:bit, et la pulvérisation de brume d'eau depuis le module d'atomisation peut être contrôlée en appuyant sur le bouton B de la carte Micro:bit.
+Allo stesso tempo, la rotazione della ventola sul modulo motore 130 può essere controllata premendo il pulsante A sulla scheda micro:bit, e la nebulizzazione d'acqua dal modulo di atomizzazione può essere controllata premendo il pulsante B sulla scheda micro:bit.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.9.2 Composants requis
+#### 3.3.9.2 Componenti necessari
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png) |![Img](./media/OLED.png)|
 | :--: | :--: | :--: |
-| micro:bit V2 board ×1 | carte d'extension micro:bit ×1 | afficheur OLED ×1 |
+| scheda micro:bit V2 ×1 | shield per micro:bit ×1 | OLED display ×1 |
 |![Img](./media/PM2.5-1.png) |![Img](./media/motor.png)|![Img](./media/steam1.png)|
-| capteur de poussière PM2.5 ×1 | moteur ×1 | capteur de pluie ×1 |
+| sensore PM2.5 ×1 | motore ×1 | sensore di pioggia ×1 |
 |![Img](./media/UV-sensor1.png)|![Img](./media/batterycase.png)| ![Img](./media/AAbattery.png)|
-| capteur ultraviolet ×1| porte-piles ×1| pile AA(**auto-fournies**) ×6|
+| sensore UV ×1 | portabatterie ×1 | batterie AA (**da procurarsi**) ×6 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/3pin.png)|
-| câble micro USB ×1| fil 4 broches ×3 | fil 3 broches ×3 |
+| cavo micro USB ×1 | cavo a 4 pin ×3 | cavo a 3 pin ×3 |
 |![Img](./media/Atomization1.png) | ![Img](./media/fan.png) |  | 
-| module d'atomisation ×1| ventilateur ×1|  |
+| modulo di atomizzazione ×1 | ventola ×1 |  |
 
-#### 3.3.9.3 Schéma de câblage
+#### 3.3.9.3 Schema di collegamento
 
-⚠️ **Lors du câblage, veuillez faire attention à la couleur des fils.**
+⚠️ **Durante il cablaggio, prestare attenzione al colore dei fili.**
 
-|capteur ultraviolet| couleur du fil | broche du shield micro:bit | broche de la carte micro:bit |
+|Sensore UV| colore del filo | pin shield micro:bit | pin della scheda micro:bit |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V2 | V |
 | S | yellow | 0 | P0 |
 
-|capteur de pluie| couleur du fil | broche du shield micro:bit | broche de la carte micro:bit |
+|Sensore di pioggia| colore del filo | pin shield micro:bit | pin della scheda micro:bit |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V1 | V |
 | S | yellow | 1 | P1 |
 
-| capteur de poussière PM2.5 | couleur du fil | broche du shield micro:bit | broche de la carte micro:bit |
+| Sensore PM2.5 | colore del filo | pin shield micro:bit | pin della scheda micro:bit |
 | :--: | :--: | :--: | :--: |
 | GND | black | G | G |
 | VCC | red | V2 | V |
 | LED | blue | 9 | P9 |
 | OUT | green | 2 | P2 |
 
-| module d'atomisation | couleur du fil | broche du shield micro:bit | broche de la carte micro:bit |
+| modulo di atomizzazione | colore del filo | pin shield micro:bit | pin della scheda micro:bit |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V2 | V |
 | S | yellow | 16 | P16 |
 
-| moteur | couleur du fil | broche du shield micro:bit | broche de la carte micro:bit |
+| motore | colore del filo | pin shield micro:bit | pin della scheda micro:bit |
 | :--: | :--: | :--: | :--: |
 |  G  | black | G | G |
 |  V  | red | V2 | V |
 | IN+ | blue | 13 | P13 |
 | IN- | green | 15 | P15 |
 
-| afficheur OLED | couleur du fil | broche du shield micro:bit | broche de la carte micro:bit |
+| OLED display | colore del filo | pin shield micro:bit | pin della scheda micro:bit |
 | :--: | :--: | :--: | :--: |
 | GND | black | G | G |
 | VCC | red | V2 | V |
@@ -69,70 +69,70 @@ En même temps, la rotation du ventilateur sur le module moteur 130 peut être c
 
 ![Img](./media/couj11.png)
 
-#### 3.3.9.4 Flux du code
+#### 3.3.9.4 Flusso del codice
 
 ![Img](./media/flow-chart-11.png)
 
-#### 3.3.9.5 Code de test
+#### 3.3.9.5 Codice di prova
 
-**Code complet:**
+**Codice completo:**
 
 ![Img](./media/couj011.png)
 
 ![Img](./media/line1.png)
 
-**Brève explication:**
+**Spiegazione breve:**
 
-① Initialiser les pixels de l'OLED, effacer l'OLED. La matrice LED 5×5 affiche ![Img](./media/ab3.png). Définir les valeurs initiales des variables Total_Sound, Sample_Num, Threshold_Value, Final_Volume, UV, Rain, Temperature, Light、Sound, et pm2.5_dust à 0.
+① Inizializza i pixel dell'OLED, pulisce l'OLED. La matrice LED 5×5 mostra ![Img](./media/ab3.png). Definisce i valori iniziali delle variabili Total_Sound, Sample_Num, Threshold_Value, Final_Volume, UV, Rain, Temperature, Light, Sound e pm2.5_dust a 0.
 
 ![Img](./media/cou42.png)
 
-② L'intensité du son après filtrage.
+② L'intensità del suono dopo il filtraggio.
 
 ![Img](./media/cou43-1.png)
 
-③ Lecture des valeurs d'intensité lumineuse, du volume sonore, de la température, de l'ultraviolet, de l'intensité de pluie et de la concentration de poussières PM2.5.
+③ Legge i valori di intensità luminosa, volume del suono, temperatura, intensità ultravioletta, volume di pioggia e concentrazione di polveri PM2.5.
 
 ![Img](./media/cou43.png)
 
-④ Instruction conditionnelle : if()...else...
+④ Istruzione condizionale: if()...else...
 
-Appuyez sur le bouton A de la carte micro:bit, et le moteur fera fonctionner le ventilateur. Sinon, le ventilateur ne tournera pas.
+Premere il pulsante A sulla scheda micro:bit e il motore azionerà la ventola. Altrimenti, la ventola non ruoterà.
 
 ![Img](./media/cou44.png)
 
-⑤ Instruction conditionnelle : if()...else...
+⑤ Istruzione condizionale: if()...else...
 
-Appuyez sur le bouton B de la carte micro:bit, et le module d'atomisation pulvérisera de la brume d'eau. Sinon, il ne fonctionnera pas.
+Premere il pulsante B sulla scheda micro:bit e il modulo di atomizzazione spruzzerà nebbia d'acqua. Altrimenti, non funzionerà.
 
 ![Img](./media/cou440.png)
 
-⑥ Afficher les valeurs d'ultraviolet, de température, d'intensité de pluie, d'intensité lumineuse, de volume sonore et de concentration de poussières PM2.5 sur l'OLED.
+⑥ Visualizza i valori di intensità ultravioletta, temperatura, volume di pioggia, intensità luminosa, volume del suono e concentrazione di polveri PM2.5 sull'OLED.
 
 ![Img](./media/cou45.png)
 
-#### 3.3.9.6 Résultat du test
+#### 3.3.9.6 Risultato del test
 
 ![Img](./media/4top.png)
 
-Après avoir câblé et alimenté via le câble micro USB, connectez l'alimentation externe (6 piles AA) pour garantir une alimentation suffisante.
+Dopo aver effettuato i collegamenti e alimentato tramite cavo micro USB, collegare anche l'alimentazione esterna (6 batterie AA) per garantire una fornitura di energia sufficiente.
 
-Pour l'application Windows 10, cliquez simplement sur download. Pour le navigateur, envoyez le fichier “.hex” à la carte micro:bit.
+Per l'app Windows 10, basta cliccare su Download. Nel browser, inviare il file “.hex” alla scheda micro:bit.
 
-Après avoir téléversé le code de test sur la carte micro:bit, elle lit les valeurs de ses capteurs intégrés (y compris le capteur de lumière, le capteur de température, le microphone) ainsi que des capteurs externes (comme le capteur de poussière PM2.5, le capteur de pluie et le capteur ultraviolet solaire), puis peut afficher l'intensité lumineuse, la température, l'intensité sonore, l'intensité de précipitation, l'intensité des ultraviolets solaires et la concentration de poussières PM2.5 en temps réel et de manière intuitive via l'écran OLED avec interface I2C.
+Dopo aver caricato il codice di prova sulla scheda micro:bit, legge i valori dei suoi sensori integrati (inclusi sensore di luce, sensore di temperatura, microfono) nonché dei sensori esterni (come sensore PM2.5, sensore di pioggia e sensore solare UV), e può quindi visualizzare in tempo reale e in modo intuitivo l'intensità luminosa, la temperatura, l'intensità del rumore, l'intensità della pioggia, l'intensità della radiazione ultravioletta del sole e la concentrazione di PM2.5 sullo schermo OLED con interfaccia I2C.
 
-Soufflez de l'air (ou faites un bruit très fort) dans le microphone sur la carte Micro:bit (⚠️ **<span style="color: rgb(255, 76, 65);">rappel spécial : souffler de l'air a un effet plus prononcé</span>**), et l'affichage OLED montrera l'intensité du souffle d'air (ou du bruit).
+Soffiare aria (o produrre un rumore molto forte) nel microfono sulla scheda micro:bit (⚠️ **<span style="color: rgb(255, 76, 65);">Promemoria speciale: Soffiare aria ha un effetto più evidente</span>**), e l'OLED mostrerà l'intensità dell'aria soffiata (o del rumore).
 
-Lorsque le bouton A de la carte micro:bit est pressé, le ventilateur du module moteur tourne. Lorsque le bouton B de la carte est pressé, le module d'atomisation pulvérise de la brume d'eau.
+Quando si preme il pulsante A sulla scheda micro:bit, la ventola sul modulo motore ruota. Quando si preme il pulsante B sulla scheda, il modulo di atomizzazione spruzza nebbia d'acqua.
 
-⚠️ <span style="color: rgb(255, 76, 65);">**Rappel spécial :**</span> Parfois, la tension d'alimentation externe peut être insuffisante. Dans ce cas, il peut être nécessaire d'appuyer deux fois sur le bouton de la carte micro:bit avant que le ventilateur commence à tourner ou que le module de brumisation commence à pulvériser.
+⚠️ <span style="color: rgb(255, 76, 65);">**Promemoria speciale:**</span> Talvolta la tensione dell'alimentazione esterna potrebbe essere insufficiente. In questi casi, potrebbe essere necessario premere il pulsante due volte sulla scheda micro:bit prima che la ventola inizi a ruotare o prima che il modulo di nebulizzazione inizi a spruzzare nebbia d'acqua.
 
 ![Img](./media/dongtu-9.gif)
 
-⚠️ <span style="color: rgb(255, 76, 65);">**Note spéciale : Si les données affichées sur l'écran OLED subissent des gelures intermittentes, c'est parce que plusieurs modules de capteurs fonctionnent ensemble, entraînant une insuffisance de tension et de courant. Veuillez appuyer sur le bouton reset au dos de la carte mère Micro:bit.**</span>
+⚠️ <span style="color: rgb(255, 76, 65);">**Nota speciale: Se i dati visualizzati sullo schermo OLED risultano occasionalmente bloccati, ciò è dovuto al fatto che più moduli sensore stanno funzionando contemporaneamente, causando insufficiente tensione e corrente. Si prega di premere il pulsante di reset sul retro della scheda madre micro:bit.**</span>
 
-⚠️ **Note : Les blocs de construction utilisés dans l'expérience ne sont pas inclus dans ce kit.**
+⚠️ **Nota: I blocchi di montaggio nell'esperimento non sono inclusi in questo kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Astuce :** Si aucun résultat n'est observé, veuillez appuyer sur le bouton reset de la carte micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si ottiene alcun risultato, premere il pulsante di reset della scheda micro:bit.)</span>
 
 ![Img](./media/4bottom.png)

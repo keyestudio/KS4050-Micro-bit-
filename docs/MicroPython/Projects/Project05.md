@@ -1,75 +1,75 @@
-### 4.3.5 Alarme de détection de tremblement de terre
+### 4.3.5 Allarme per il rilevamento dei terremoti
 
-#### 4.3.5.1 Aperçu
+#### 4.3.5.1 Panoramica
 
 ![Img](./media/top1.png)
 
-Une alarme de détection de tremblement de terre est un appareil qui déclenche une alarme sonore et visuelle en détectant les ondes sismiques ou des vibrations mécaniques. Elle est principalement utilisée pour l'alerte précoce des risques sismiques.
+Un allarme per il rilevamento dei terremoti è un dispositivo che attiva un allarme acustico e visivo rilevando onde sismiche o vibrazioni meccaniche. Viene utilizzato principalmente per la segnalazione precoce dei rischi sismici.
 
-Dans ce projet, l'écran OLED affichera en temps réel les valeurs détectées par l'accéléromètre du micro:bit. Lorsqu'une inclinaison ou une légère secousse est détectée, le haut-parleur sonnera et la matrice 5×5 LED affichera un motif d'alerte pour avertir et rappeler.
+In questo progetto, il display OLED mostrerà in tempo reale i valori rilevati dall'accelerometro di micro:bit. Quando viene rilevata un'inclinazione o una lieve scossa, l'altoparlante suonerà e la matrice LED 5×5 mostrerà un pattern di allarme per avvertire e richiamare l'attenzione.
 
-Ces dispositifs (faisant spécifiquement référence aux terminaux de réception d'alerte précoce sismique) sont largement utilisés dans les écoles, les foyers, les lieux publics et les zones de surveillance des catastrophes géologiques. Leur valeur essentielle réside dans la « course contre la montre ».
+Questi dispositivi (riferendosi specificamente ai terminali riceventi di allerta precoce per i terremoti) sono ampiamente utilizzati nelle scuole, nelle famiglie, nei luoghi pubblici e nelle aree di monitoraggio dei disastri geologici. Il loro valore centrale risiede nel «correre contro il tempo».
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.5.2 Connaissances sur les composants
+#### 4.3.5.2 Conoscenze sui componenti
 
 ![Img](./media/2top.png)
 
-**Accéléromètre du micro:bit**
+**Accelerometro del micro:bit**
 
 ![Img](./media/j701.png)
 
-Le LSM303AGR est un accéléromètre haute performance à très faible consommation intégré sur la carte micro:bit, et il est principalement utilisé pour la détection de mouvements tridimensionnels (axes X, Y, Z). Il intègre un accéléromètre linéaire numérique et un magnétomètre pour réaliser une mesure précise d'attitude. Les caractéristiques principales de ce capteur incluent :
+L'SLM303AGR è un accelerometro ad alte prestazioni e ultra-basso consumo integrato nella scheda micro:bit, ed è utilizzato principalmente per il rilevamento del movimento tridimensionale (asse X, Y, Z). Integra un accelerometro lineare digitale e un magnetometro per ottenere una misurazione precisa dell'assetto. Le caratteristiche principali di questo sensore includono:
 
-Interface de communication : Il prend en charge l'interface bus série I2C (compatible avec les modes standard, fast mode, fast mode plus et high-speed mode, avec des débits maximums jusqu'à 100kHz, 400kHz, 1MHz et 3.4MHz) et l'interface série standard SPI, facilitant la connexion avec des microcontrôleurs ou d'autres périphériques.
+Interfaccia di comunicazione: supporta l'interfaccia bus seriale I2C (compatibile con standard, fast mode, fast mode plus e high-speed mode, con velocità massime fino a 100kHz, 400kHz, 1MHz e 3.4MHz) e l'interfaccia seriale standard SPI, facilitando la connessione con microcontrollori o altre periferiche.
 
-Résolution : Elle peut être configurée en sortie 8 bits, 10 bits ou 12 bits, en fonction du mode de fonctionnement (par exemple : 8 bits en mode basse consommation et 12 bits en mode haute résolution).
+Risoluzione: può essere configurato con uscite a 8 bit, 10 bit o 12 bit, a seconda della modalità di funzionamento (ad esempio: 8 bit in modalità a basso consumo e 12 bit in modalità ad alta risoluzione).
 
-Réglage de la plage : La plage d'accélération peut être programmée en ±2g, ±4g, ±8g ou ±16g, répondant aux exigences de sensibilité de différents scénarios d'application.
+Impostazione dell'intervallo: l'intervallo di accelerazione può essere programmato in ±2g, ±4g, ±8g o ±16g, soddisfacendo i requisiti di sensibilità di diversi scenari applicativi.
 
-Les directions X, Y et Z correspondant à l'accéléromètre sont montrées ci-dessous :
+Le direzioni X, Y e Z corrispondenti all'accelerometro sono mostrate di seguito:
 
 ![Img](./media/j701-1.png)
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.5.3 Composants requis
+#### 4.3.5.3 Componenti richiesti
 
 | ![Img](./media/microbitV2.png)|![Img](./media/ExpansionBoard.png)|![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    carte principale micro:bit V2 ×1    |         shield micro:bit ×1         |         écran OLED ×1         |
+|    scheda principale micro:bit V2 ×1    |         shield per micro:bit ×1         |         display OLED ×1         |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-|        câble micro USB ×1        | fil 4 broches ×1 |        porte-piles ×1        |
+|        cavo micro USB ×1        | cavo a 4 pin ×1 |        portabatterie ×1        |
 |![Img](./media/AAbattery.png)| | |
-|Piles AA (**à fournir par l'utilisateur**) ×6| | |
+|Batterie AA (**autopreparate**) ×6| | |
 
-#### 4.3.5.4 Schéma de câblage
+#### 4.3.5.4 Schema di collegamento
 
-⚠️ **Lors du câblage, veuillez prêter attention à la couleur des fils.**
+⚠️ **Quando si eseguono i collegamenti, fare attenzione al colore dei fili.**
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| Display OLED | colore filo | pin shield micro:bit | pin scheda micro:bit |
 | :----------: | :--------: | :------------------: | :-----------------: |
-|     GND      |   noir     |          G           |          G          |
-|     VCC      |    rouge   |          V2          |          V          |
-|     SDA      |    bleu    |          20          |         P20         |
-|     SCL      |   vert     |          19          |         P19         |
+|     GND      |   nero     |          G           |          G          |
+|     VCC      |    rosso   |          V2          |          V          |
+|     SDA      |    blu     |          20          |         P20         |
+|     SCL      |   verde    |          19          |         P19         |
 
 ![Img](./media/couj5.png)
 
-#### 4.3.5.5 Flux du code
+#### 4.3.5.5 Flusso del codice
 
 ![Img](./media/flow-chart-05.png)
 
-#### 4.3.5.6 Code de test
+#### 4.3.5.6 Codice di test
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Astuce 1 : Avant de télécharger le code sur la carte Microbit, veuillez importer le fichier de bibliothèque “oled_ssd1306\.py” en vous référant à </span>** "[Importer la bibliothèque sur MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)" .
+⚠️ **<span style="color: rgb(255, 76, 65);">Suggerimento 1: Prima di scaricare il codice sulla scheda micro:bit, importare il file di libreria “oled_ssd1306\.py” facendo riferimento a</span>** “[Importare la libreria su MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Astuce 2 : Les seuils 900 et 1200 dans la condition if() peuvent être modifiés en fonction de la situation réelle.**
+⚠️ **Suggerimento 2: le soglie 900 e 1200 nella condizione if() possono essere modificate in base alla situazione effettiva.**
 
-**Code complet :**
+**Codice completo:**
 
 ```Python
 '''
@@ -78,12 +78,12 @@ Function: OLED displays information related to earthquake intensity and the micr
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''
-# importer les bibliothèques associées
+# importa le librerie correlate
 from microbit import *
 from oled_ssd1306 import *
 import music
 
-# initialiser et effacer oled
+# inizializza e pulisci l'OLED
 initialize()  # initialize oled
 clear_oled()  # clear oled
 
@@ -92,52 +92,55 @@ def get_acceleration_strength():
     Read the combined acceleration intensity of the accelerometer
     Return the magnitude of the total acceleration rate (unit: mg, milli-g)
     """
-    # Lire les valeurs d'accélération sur les trois axes
+    # Legge i valori di accelerazione sui tre assi
     x = accelerometer.get_x()
     y = accelerometer.get_y()
     z = accelerometer.get_z()
 
-    # Calculer l'accélération synthétique (module du vecteur)
+    # Calcola l'accelerazione risultante (modulo del vettore)
     strength = (x**2 + y**2 + z**2) ** 0.5
 
     return strength
 
 while True:
-    strenght = get_acceleration_strength()  # Lire l'intensité détectée par l'accéléromètre sur la carte micro:bit
-    if strenght < 900 or strenght > 1200:    # Lorsque l'intensité détectée par l'accéléromètre est inférieure à 900 ou supérieure à 1200
-       clear_oled()   # effacer l'OLED
-       add_text(0, 0, 'Earthquake Warning')  # Afficher la chaîne de caractères à la position correspondante de l'OLED
-       add_text(0, 2, 'Earthquake Level: ')  # Afficher la chaîne de caractères à la position correspondante de l'OLED
-       add_text(0, 4, str(int(strenght)))  # Afficher la valeur de strength à la position correspondante de l'OLED
-       music.play("C4:1")   # le haut-parleur joue la note C4
-       display.show(Image.GHOST) # la matrice LED affiche un motif fantôme
-    else: # ou
-       clear_oled()  # effacer l'OLED
-       display.clear() # Mettre la luminosité de toutes les LED à 0 (éteintes)
-       music.reset()  # aucune tonalité
+    strenght = get_acceleration_strength()  # Legge l'intensità rilevata dall'accelerometro sulla scheda micro:bit
+    if strenght < 900 or strenght > 1200:    # Quando l'intensità rilevata dall'accelerometro è inferiore a 900 o superiore a 1200
+       clear_oled()   # pulisce l'OLED
+       add_text(0, 0, 'Earthquake Warning')  # Visualizza la stringa nella posizione corrispondente dell'OLED
+       add_text(0, 2, 'Earthquake Level: ')  # Visualizza la stringa nella posizione corrispondente dell'OLED
+       add_text(0, 4, str(int(strenght)))  # Visualizza il valore di strength nella posizione corrispondente dell'OLED
+       music.play("C4:1")   # l'altoparlante suona la nota C4
+       display.show(Image.GHOST) # la matrice LED mostra un pattern a forma di fantasma
+    else: # altrimenti
+       clear_oled()  # pulisce l'OLED
+       display.clear() # Imposta la luminosità di tutti i LED a 0 (spento)
+       music.reset()  # nessun suono
     sleep(500)
 ```
 
 ![Img](./media/line1.png)
 
-**Brève explication :**
+**Breve spiegazione:**
 
-① Importer les bibliothèques microbit, oled_ssd1306 et music.
+① Importare le librerie microbit, oled_ssd1306 e music.
 
 ```Python
+# importa le librerie microbit, oled_ssd1306 e music.
 from microbit import *
 from oled_ssd1306 import *
 import music
 ```
 
-② Initialiser les pixels de l'OLED, effacer l'OLED.
+② Inizializzare i pixel dell'OLED, cancellare l'OLED.
 
 ```Python
+# inizializza l'OLED
 initialize()  # initialize oled
+# pulisce l'OLED
 clear_oled()  # clear oled
 ```
 
-③ Définir la sous-fonction de la valeur d'accélération détectée par l'accéléromètre du micro:bit.
+③ Definire la sottofunzione per il valore di accelerazione rilevato dall'accelerometro del micro:bit.
 
 ```Python
 def get_acceleration_strength():
@@ -145,59 +148,59 @@ def get_acceleration_strength():
     Read the combined acceleration intensity of the accelerometer
     Return the magnitude of the total acceleration rate (unit: mg, milli-g)
     """
-    # Lire les valeurs d'accélération sur les trois axes
+    # Legge i valori di accelerazione sui tre assi
     x = accelerometer.get_x()
     y = accelerometer.get_y()
     z = accelerometer.get_z()
 
-    # Calculer l'accélération synthétique (module du vecteur)
+    # Calcola l'accelerazione risultante (modulo del vettore)
     strength = (x**2 + y**2 + z**2) ** 0.5
 
     return strength
 ```
 
-④ Assigner la valeur d'accélération lue à la variable strength.
+④ Assegnare il valore di accelerazione letto alla variabile strength.
 
 ```Python
-strenght = get_acceleration_strength()  # Lire l'intensité détectée par l'accéléromètre sur la carte micro:bit
+strenght = get_acceleration_strength()  # Legge l'intensità rilevata dall'accelerometro sulla scheda micro:bit
 ```
 
-⑤ Instruction de jugement : if()...else...
+⑤ Istruzione di controllo: if()...else...
 
-Lorsque la valeur d'accélération détectée est inférieure à 900 ou supérieure à 1200, l'OLED affiche la chaîne de caractères et la valeur d'accélération, la matrice LED 5×5 affiche ![Img](./media/ab4.png), et le haut-parleur déclenche l'alarme. Sinon, l'OLED et la matrice LED 5×5 n'affichent rien et le haut-parleur ne sonne pas.
+Quando il valore di accelerazione rilevato è inferiore a 900 o superiore a 1200, l'OLED visualizza la stringa e il valore di accelerazione, la matrice LED 5×5 mostra ![Img](./media/ab4.png) e l'altoparlante suona. Altrimenti, l'OLED e la matrice LED 5×5 non mostrano nulla e l'altoparlante non emette suono.
 
 ```Python
-if strenght < 900 or strenght > 1200:    # Lorsque l'intensité détectée par l'accéléromètre est inférieure à 900 ou supérieure à 1200
-   clear_oled()   # effacer l'OLED
-   add_text(0, 0, 'Earthquake Warning')  # Afficher la chaîne de caractères à la position correspondante de l'OLED
-   add_text(0, 2, 'Earthquake Level: ')  # Afficher la chaîne de caractères à la position correspondante de l'OLED
-   add_text(0, 4, str(int(strenght)))  # Afficher la valeur de strength à la position correspondante de l'OLED
-   music.play("C4:1")   # le haut-parleur joue la note C4
-   display.show(Image.GHOST) # la matrice LED affiche un motif fantôme
-else: # ou
-   clear_oled()  # effacer l'OLED
-   display.clear() # Mettre la luminosité de toutes les LED à 0 (éteintes)
-   music.reset()  # aucune tonalité
+if strenght < 900 or strenght > 1200:    # Quando l'intensità rilevata dall'accelerometro è inferiore a 900 o superiore a 1200
+   clear_oled()   # pulisce l'OLED
+   add_text(0, 0, 'Earthquake Warning')  # Visualizza la stringa nella posizione corrispondente dell'OLED
+   add_text(0, 2, 'Earthquake Level: ')  # Visualizza la stringa nella posizione corrispondente dell'OLED
+   add_text(0, 4, str(int(strenght)))  # Visualizza il valore di strength nella posizione corrispondente dell'OLED
+   music.play("C4:1")   # l'altoparlante suona la nota C4
+   display.show(Image.GHOST) # la matrice LED mostra un pattern a forma di fantasma
+else: # altrimenti
+   clear_oled()  # pulisce l'OLED
+   display.clear() # Imposta la luminosità di tutti i LED a 0 (spento)
+   music.reset()  # nessun suono
 ```
 
-#### 4.3.5.7 Résultat du test
+#### 4.3.5.7 Risultato del test
 
 ![Img](./media/4top.png)
 
-Après avoir câblé et alimenté via le câble micro USB, connectez une alimentation externe (6 piles AA) pour assurer une alimentation suffisante, puis cliquez sur “<span style="color: rgb(255, 76, 65);">Flash</span>” pour télécharger le code sur la carte micro:bit.
+Dopo aver eseguito i collegamenti e aver alimentato tramite il cavo micro USB, collegare l'alimentazione esterna (6 batterie AA) per garantire una fornitura di energia sufficiente, e cliccare “Flash” per scaricare il codice sulla scheda micro:bit.
 
 ![Img](./media/A127.png)
 
-Après le téléversement du code de test, appuyez sur le bouton de réinitialisation au dos du micro:bit.
+Dopo aver caricato il codice di test, premere il pulsante di reset sul retro della scheda micro:bit.
 
 ![Img](./media/A455.png)
 
-Inclinez ou secouez légèrement la carte micro:bit. Lorsque la valeur d'accélération détectée est inférieure à 900 ou supérieure à 1200, l'OLED affiche la chaîne et la valeur, la matrice LED 5×5 affiche ![Img](./media/ab4.png), et le haut-parleur déclenche l'alarme. Sinon, l'OLED et la matrice LED 5×5 n'affichent rien et le haut-parleur ne sonne pas.
+Inclina o scuoti leggermente la scheda micro:bit. Quando il valore di accelerazione rilevato è inferiore a 900 o superiore a 1200, l'OLED visualizza la stringa e il valore, la matrice LED 5×5 mostra ![Img](./media/ab4.png) e l'altoparlante suona. Altrimenti, l'OLED e la matrice LED 5×5 non mostrano nulla e l'altoparlante non emette suono.
 
 ![Img](./media/dongtu-5.gif)
 
-⚠️ **Remarque : Les blocs de construction utilisés dans l'expérience ne sont pas inclus dans ce kit.**
+⚠️ **Nota: i building blocks nell'esperimento non sono inclusi in questo kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Astuce :** Si aucun résultat n'est observé, veuillez appuyer sur le bouton de réinitialisation de la carte micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osserva alcun risultato, premere il pulsante di reset della scheda micro:bit.)</span>
 
 ![Img](./media/4bottom.png)

@@ -1,11 +1,11 @@
-## Dépannage
+## Risoluzione dei problemi
 
-1\. Après avoir téléversé le code, la matrice de points embarquée du micro:bit affiche un visage qui pleure puis fait défiler les messages d'erreur.
+1\. Dopo aver caricato il codice, la matrice di punti a bordo del micro:bit mostra una faccina che piange e poi scorre per visualizzare i messaggi di errore.
 
-2\. Si vous téléversez le code des projets de base Micro:bit, veuillez cliquer ![Img](./media/5457.png) pour vérifier si des caractères ou des signes ont été ajoutés ou supprimés par erreur. Cependant, certains avertissements peuvent s'afficher après vérification, mais ils ne sont pas des erreurs.
+2\. Se carichi il codice dei progetti di base per Micro:bit, fai clic su ![Img](./media/5457.png) per verificare se sono stati aggiunti o cancellati accidentalmente caratteri o simboli. Tuttavia, dopo il controllo potrebbero apparire alcuni avvisi che non sono errori.
 
-3\. Si vous téléversez le code des projets de voiture intelligente, veuillez vérifier si la bibliothèque micro:bit est importée. Pour savoir comment faire, veuillez vous référer à "**Importer la bibliothèque sur Micro:bit avec MU**".
+3\. Se carichi il codice dei progetti per auto intelligente, controlla se la libreria per micro:bit è importata. Per le istruzioni, fai riferimento a "**Importare la libreria su Micro:bit con MU**".
 
-4\. Après avoir téléversé le code, aucun message n'apparaît sur le moniteur série après avoir cliqué ![Img](./media/5530.png). N'oubliez pas d'appuyer sur le bouton de réinitialisation embarqué situé à l'arrière de Micro:bit, comme illustré ci-dessous :
+4\. Dopo aver caricato il codice, non compare alcun messaggio sul monitor seriale dopo aver cliccato ![Img](./media/5530.png). Ricorda di premere il pulsante di reset a bordo sul retro del Micro:bit, come mostrato di seguito:
 
 ![Img](./media/455.png)

@@ -1,73 +1,73 @@
-### 3.3.3 Détecteur ultraviolet solaire
+### 3.3.3 Rilevatore solare di raggi ultravioletti
 
-#### 3.3.3.1 Aperçu
+#### 3.3.3.1 Panoramica
 
 ![Img](./media/top1.png)
 
-Le détecteur ultraviolet solaire est un instrument de précision utilisé pour mesurer l'intensité du rayonnement ultraviolet provenant du soleil. Il détecte le rayonnement ultraviolet (UV) invisible à l'œil humain et en quantifie l'intensité. Similaires aux détecteurs d'intensité lumineuse, ils reposent également sur l'effet photoélectrique, mais leur cœur réside dans la détection sélective des rayons ultraviolets.
+Il rilevatore solare di raggi ultravioletti è uno strumento di precisione usato per misurare l'intensità della radiazione ultravioletta proveniente dal sole. Rileva i raggi ultravioletti (UV) invisibili all'occhio umano e ne quantifica l'intensità. Simili ai rivelatori di intensità luminosa, si basano sull'effetto fotoelettrico, ma il loro nucleo risiede nella rilevazione selettiva dei raggi ultravioletti.
 
-Dans ce projet, l'OLED affichera en temps réel l'intensité ultraviolette détectée. Lorsqu'elle dépasse une certaine valeur, le haut-parleur sur la carte émettra une alarme et la matrice LED 5×5 affichera un motif servant d'avertissement.
+In questo progetto, l'OLED mostrerà in tempo reale l'intensità ultravioletta rilevata. Quando supera un certo valore, l'altoparlante sulla scheda emetterà un allarme e la matrice LED 5×5 visualizzerà un pattern come avviso.
 
-Le détecteur ultraviolet solaire est largement utilisé dans presque toutes les occasions nécessitant la quantification de la « lumière ultraviolette », y compris les tests de lampes de durcissement UV et de produits solaires, les appareils de photothérapie UV, la surveillance des lampes de stérilisation UV dans les systèmes de purification de l'eau et d'air, etc.
+Il rilevatore solare di raggi ultravioletti è ampiamente utilizzato in quasi tutte le occasioni che richiedono la quantificazione della “luce ultravioletta”, inclusi test di lampade per polimerizzazione UV e prodotti solari, apparecchiature per la fototerapia UV, monitoraggio di lampade di sterilizzazione UV in sistemi di purificazione dell'acqua e dell'aria, ecc.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.3.2 Connaissances sur les composants
+#### 3.3.3.2 Conoscenze sui componenti
 
 ![Img](./media/2top.png)
 
-**Capteur ultraviolet solaire**
+**Sensore solare di raggi ultravioletti**
 
 ![Img](./media/UV-sensor.png)
 
-Le capteur ultraviolet est utilisé pour détecter les rayons UV, il est principalement composé du G365S01M basé sur des photodiodes semi-conductrices. Il peut convertir l'intensité du rayonnement UV ambiant en un signal de tension analogique pouvant être lu par un microcontrôleur (tel qu'une carte micro:bit). Son schéma est le suivant :
+Il sensore ultravioletti è usato per rilevare i raggi ultravioletti ed è composto principalmente da G365S01M basato su fotodiodi semiconduttori. Può convertire l'intensità della radiazione UV nell'ambiente in un segnale di tensione analogica leggibile da un microcontrollore (come la scheda micro:bit). Il suo schema è il seguente:
 
 ![Img](./media/UV.png)
 
-Conversion photoélectrique : Lorsque la photodiode UV à l'intérieur du capteur est exposée à la lumière ultraviolette, elle génère un courant extrêmement faible (proportionnel à l'intensité UV).
+Conversione fotoelettrica: Quando il fotodiodo ultravioletti all'interno del sensore è esposto alla luce UV, genera una corrente estremamente debole (proporzionale all'intensità UV).
 
-Amplification du courant : Ce courant faible est amplifié par l'amplificateur opérationnel intégré en interne.
+Amplificazione della corrente: Questa corrente debole viene amplificata dall'amplificatore operazionale integrato internamente.
 
-Sortie du signal : Le signal amplifié sort directement sous forme de tension analogique à partir d'une broche. La valeur de tension se situe généralement entre 0V et 1V (sous alimentation 3.3V). Plus l'intensité UV est forte, plus la tension sera élevée.
+Uscita del segnale: Il segnale amplificato esce direttamente come tensione analogica da un pin. Il valore di tensione è solitamente tra 0V e 1V (con alimentazione 3.3V). Più intensa è l'intensità UV, più alta sarà la tensione.
 
-**Paramètres :**
+**Parametri:**
 
-- Tension de fonctionnement : DC 5V
-- Longueur d'onde de réponse maximale : 355nm (λmax)
-- Sensibilité maximale (355nm) : 0.18A/W (Rmax)
-- Plage de réponse spectrale : 220~370nm
-- Rapport de sensibilité UV/lumière visible (Rmax/R400nm) : > ![Img](./media/103.png)(VB)
+- Tensione di esercizio: DC 5V
+- Lunghezza d'onda di risposta di picco: 355nm (λmax)
+- Sensibilità di picco (355nm) : 0.18A/W (Rmax)
+- Gamma di risposta spettrale: 220~370nm
+- Rapporto di sensibilità UV/luce visibile (Rmax/R400nm): > ![Img](./media/103.png)(VB)
 
-**Micro:bit Matrice LED 5×5**
+**Matrice LED 5×5 del micro:bit**
 
 ![Img](./media/j101.png)
 
-La matrice LED de la carte micro:bit contient 25 LED disposées en grille. Nous pouvons contrôler une LED particulière en intégrant sa position dans le code de test. Théoriquement, nous pouvons allumer plusieurs LED en même temps pour afficher des motifs, des chiffres et des caractères défilants.
+La matrice LED della scheda micro:bit contiene 25 LED disposti in una griglia. Possiamo controllare un determinato LED integrando il suo valore di posizione nel codice di prova. In teoria, possiamo accendere molti LED contemporaneamente per mostrare pattern, cifre e caratteri scorrevoli.
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.3.3 Composants requis
+#### 3.3.3.3 Componenti richiesti
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
 |   micro:bit V2 main board ×1   |        micro:bit shield ×1         |OLED display ×1 |
 |![Img](./media/UV-sensor1.png)|![Img](./media/usb.png) |![Img](./media/4pin.png)|
-| capteur ultraviolet ×1 |câble micro USB×1|4 pin wire ×1 |
+| sensore ultravioletti ×1 |micro USB cable×1|4 pin wire ×1 |
 |![Img](./media/3pin.png)|![Img](./media/batterycase.png)|![Img](./media/AAbattery.png)|
-|3 pin wire ×1 |battery holder ×1|AA battery(**self-prepared**) ×6|
+|3 pin wire ×1 |battery holder ×1|Batterie AA (**fornite dall'utente**) ×6|
 
-#### 3.3.3.4 Schéma de câblage
+#### 3.3.3.4 Diagramma dei collegamenti
 
-⚠️ **Lors du câblage, veuillez faire attention à la couleur des fils.**
+⚠️ **Quando effettuate i collegamenti, fate attenzione al colore dei fili.**
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| OLED display | colore filo | pin shield micro:bit | pin scheda micro:bit |
 | :--: | :--: | :--: | :--: |
 | GND | black | G | G |
 | VCC | red | V2 | V |
 | SDA | blue | 20 | P20 |
 | SCL | green | 19 | P19 |
 
-|ultraviolet sensor| wire color | micro:bit shield pin | micro:bit board pin |
+| sensore ultravioletti | colore filo | pin shield micro:bit | pin scheda micro:bit |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V2 | V |
@@ -75,58 +75,58 @@ La matrice LED de la carte micro:bit contient 25 LED disposées en grille. Nous 
 
 ![Img](./media/couj3.png)
 
-#### 3.3.3.5 Flux du code
+#### 3.3.3.5 Flusso del codice
 
 ![Img](./media/flow-chart-3.png)
 
-#### 3.3.3.6 Code de test
+#### 3.3.3.6 Codice di test
 
-⚠️ **Notez que le seuil 5 dans la condition if() peut être modifié en fonction de la situation réelle.**
+⚠️ **Nota che la soglia 5 nella condizione if() può essere modificata in base alla situazione reale.**
 
-**Code complet :**
+**Codice completo:**
 
 ![Img](./media/couj03.png)
 
 ![Img](./media/line1.png)
 
-**Brève explication :**
+**Spiegazione breve:**
 
-① Initialiser les pixels OLED, effacer l'OLED.
+① Inizializza i pixel dell'OLED, cancella l'OLED.
 
 ![Img](./media/cou06.png)
 
-② L'OLED affiche l'intensité ultraviolette solaire sur une ligne.
+② L'OLED mostra l'intensità ultravioletta solare su una riga.
 
 ![Img](./media/cou11.png)
 
-③ Instruction de jugement : if()...else...
+③ Istruzione condizionale: if()...else...
 
-Lorsque l'intensité ultraviolette détectée du soleil est supérieure ou égale à 5, la matrice 5×5 LED affiche ![Img](./media/ab1.png) et ![Img](./media/ab2.png), et le haut-parleur sonne. Sinon, la matrice affiche ![Img](./media/ab3.png) et le haut-parleur ne sonne pas.
+Quando l'intensità ultravioletta del sole rilevata è maggiore o uguale a 5, la matrice LED 5×5 mostra ![Img](./media/ab1.png) e ![Img](./media/ab2.png), e l'altoparlante avvisa. Altrimenti, la matrice mostra ![Img](./media/ab3.png) e l'altoparlante non emette suono.
 
 ![Img](./media/cou12.png)
 
-④ Délai 1000ms (1s).
+④ Ritardo 1000 ms (1 s).
 
 ![Img](./media/cou05.png)
 
-#### 3.3.3.7 Résultat du test
+#### 3.3.3.7 Risultato del test
 
 ![Img](./media/4top.png)
 
-Après avoir réalisé le câblage et alimenté via le câble micro USB, connectez une alimentation externe (6 piles AA) pour assurer une alimentation suffisante.
+Dopo aver collegato e alimentato tramite cavo micro USB, collegare l'alimentazione esterna (6 batterie AA) per garantire un'alimentazione sufficiente.
 
-Pour l'application Windows 10, il suffit de cliquer sur Download. Pour le navigateur, envoyez le fichier “.hex” vers la carte micro:bit.
+Per l'App Windows 10, fare clic su Download. Per il browser, inviare il file “.hex” alla scheda micro:bit.
 
-⚠️ **Remarque :** Environnement de test pour le capteur ultraviolet : lumière du midi (10:00-14:00) ; évitez l'ombrage ; orientez directement le capteur vers le soleil.
+⚠️ **Nota:** Ambiente di prova per il sensore ultravioletti: luce solare di mezzogiorno (10:00-14:00); evitare ombreggiature; rivolgere direttamente il sensore verso il sole.
 
-Après avoir téléchargé le code de test sur la carte micro:bit, l'OLED affiche en temps réel l'intensité ultraviolette détectée.
+Dopo aver caricato il codice di test sulla scheda micro:bit, l'OLED mostrerà in tempo reale l'intensità ultravioletta rilevata.
 
-Lorsque l'intensité ultraviolette détectée du soleil est supérieure ou égale à 5, la matrice 5×5 LED affiche ![Img](./media/ab1.png) et ![Img](./media/ab2.png), et le haut-parleur sonne. Sinon, la matrice affiche ![Img](./media/ab3.png) et le haut-parleur ne sonne pas.
+Quando l'intensità ultravioletta del sole rilevata è maggiore o uguale a 5, la matrice LED 5×5 mostra ![Img](./media/ab1.png) e ![Img](./media/ab2.png), e l'altoparlante avvisa. Altrimenti, la matrice mostra ![Img](./media/ab3.png) e l'altoparlante non emette suono.
 
 ![Img](./media/dongtu-3.gif)
 
-⚠️ **Remarque : Les blocs de construction utilisés dans l'expérience ne sont pas inclus dans ce kit.**
+⚠️ **Nota: I mattoncini/building blocks nell'esperimento non sono inclusi in questo kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Astuce :** Si aucun résultat n'est observé, veuillez appuyer sur le bouton de réinitialisation de la carte micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Suggerimento:** Se non si osservano risultati, premere il pulsante di reset della scheda micro:bit.)</span>
 
 ![Img](./media/4bottom.png)
