@@ -4,11 +4,11 @@
 
 ![Img](./media/top1.png)
 
-光度検出器（照度計、Luxメーターとも呼ばれる）は、表面に当たる光の総量（すなわち照度）を測定するための専用機器です。主に光電効果に基づいて動作します。
+De lichtintensiteitsdetector, ook wel illuminantiemeter of luxmeter genoemd, is een gespecialiseerd instrument dat de totale hoeveelheid licht (d.w.z. illuminantie) meet die op een oppervlak valt. Hij werkt voornamelijk op basis van het foto-elektrisch effect.
 
-このプロジェクトでは、光センサーが検出した明るさをOLEDにリアルタイムで表示し、ある値を超えるとボード上のスピーカーが警報を鳴らして注意を促します。
+In dit project wordt de door de lichtsensor gedetecteerde helderheid in real-time op de OLED weergegeven. Wanneer deze een bepaalde waarde overschrijdt, geeft de speaker op het board een alarm als waarschuwing en herinnering.
 
-光度検出器は、屋外や道路照明、屋内照明の設計・受け入れ、写真・映像制作、建築や健康管理など、「光」を定量化する必要があるほとんどすべての場面で広く使用されています。
+Lichtintensiteitsdetectors worden veel gebruikt in bijna alle situaties waarin het kwantificeren van “licht” nodig is, zoals buiten- en wegverlichting, binnenverlichtingsontwerp en -acceptatie, fotografie en videoproductie, architectuur en gezondheid, enz.
 
 ![Img](./media/bottom1.png)
 
@@ -20,13 +20,13 @@
 
 ![Img](./media/j101.png)
 
-micro:bit ボード自体にはフォトレジスタが搭載されていないため、LEDマトリクスがこの役割を担います。光信号は入力に変換され、電圧の減衰時間がサンプリングされるため、検出される明るさは相対値となります。（**Note**: 明るさはシリアルポートへ出力され、相対値です。）
+Aangezien het micro:bit-bord geen eigen fotoweerstand bevat, neemt de LED-matrix deze taak waar. Het lichtsignaal wordt geconverteerd naar een input en de spanningsvervaltijd wordt bemonsterd, zodat de gedetecteerde lichtintensiteit een relatieve waarde is. (**Note**: de lichthelderheid wordt naar de seriële poort uitgegeven en is een relatieve waarde.)
 
 **Microbit Speaker**
 
 ![Img](./media/j901.png)
 
-Micro: Bit ボードには組み込みのスピーカーがあり、プログラムから音を出すことが容易です。くすくす笑いや挨拶、あくびの音から各種のトーン、音階、ビートまで鳴らすことができます。例えば「喜びの歌」を演奏することも可能です。
+Het micro:bit-board heeft een ingebouwde speaker, wat het eenvoudiger maakt om geluid toe te voegen aan programma's. Het kan geluiden voortbrengen zoals zachte lachjes, begroetingen en geeuwen, evenals allerlei tonen, noten en ritmes. Bijvoorbeeld, het kan het liedje Ode to Joy afspelen.
 
 ![Img](./media/2bottom.png)
 
@@ -34,22 +34,22 @@ Micro: Bit ボードには組み込みのスピーカーがあり、プログラ
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    micro:bit V2 main board ×1    |        micro:bit shield ×1         |OLED display ×1 |
+|    micro:bit V2 hoofdboard ×1    |        micro:bit shield ×1         |OLED display ×1 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-| micro USB cable ×1 |4 pin wire ×1 |battery holder ×1|
+| micro USB-kabel ×1 |4-pin draad ×1 |batterijhouder ×1|
 |![Img](./media/AAbattery.png)| | |
-|単三電池(**自己準備**) ×6| | |
+|AA-batterijen (**zelf te verzorgen**) ×6| | |
 
 #### 3.3.2.4 Wiring Diagram
 
-⚠️ **配線時はワイヤーの色にご注意ください。**
+⚠️ **When wiring, please pay attention to the wire color.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| GND | 黒 | G | G |
-| VCC | 赤 | V2 | V |
-| SDA | 青 | 20 | P20 |
-| SCL | 緑 | 19 | P19 |
+| GND | black | G | G |
+| VCC | red | V2 | V |
+| SDA | blue | 20 | P20 |
+| SCL | green | 19 | P19 |
 
 ![Img](./media/couj2.png)
 
@@ -59,7 +59,7 @@ Micro: Bit ボードには組み込みのスピーカーがあり、プログラ
 
 #### 3.3.2.6 Test Code
 
-⚠️ **「if()...else if()...」の条件におけるしきい値は、実際の状況に応じて変更できます。**
+⚠️ **Note the threshold in the “if()...else if()...” condition can be modified according to the actual situation.**
 
 **Complete code:**
 
@@ -69,29 +69,29 @@ Micro: Bit ボードには組み込みのスピーカーがあり、プログラ
 
 **Brief explanation:**
 
-① OLEDのピクセルを初期化し、OLEDをクリアします。 
+① Initialiseer de OLED-pixels en wis de OLED. 
 
 ![Img](./media/cou06.png)
 
-② OLEDの1行に明るさの値を表示します。
+② De OLED toont de helderheidswaarde op één regel.
 
 ![Img](./media/cou07.png)
 
-③ 判定文： if()...else if()...else...
+③ Voorwaardelijke instructie: if()...else if()...else...
 
-検出された明るさが100以上のとき、5×5 LEDマトリクスは ![Img](./media/AAB2.png) を表示し、スピーカーはアラーム音1を鳴らします。
+Wanneer de gedetecteerde helderheid groter dan of gelijk aan 100 is, toont de 5×5 LED-matrix ![Img](./media/AAB2.png), en de speaker geeft alarmsignaal 1.
 
 ![Img](./media/cou08.png)
 
-検出された明るさが0〜100の間の場合、5×5 LEDマトリクスは ![Img](./media/AAB1.png) を表示し、スピーカーはアラーム音2を鳴らします。
+Als de gedetecteerde helderheid tussen 0 en 100 ligt, toont de 5×5 LED-matrix ![Img](./media/AAB1.png), en de speaker geeft alarmsignaal 2.
 
 ![Img](./media/cou09.png)
 
-それ以外の場合、5×5 LEDマトリクスは何も表示せず、スピーカーは鳴りません。
+Anders toont de 5×5 LED-matrix niets en geeft de speaker geen geluid.
 
 ![Img](./media/cou10.png)
 
-④ Delay 1000ms(1s)。
+④ Vertraging 1000ms (1s).
 
 ![Img](./media/cou05.png)
 
@@ -99,18 +99,18 @@ Micro: Bit ボードには組み込みのスピーカーがあり、プログラ
 
 ![Img](./media/4top.png)
 
-配線を行い、micro USBケーブルで電源を入れた後、十分な電源供給を確保するために外部電源（単三電池6本）を接続してください。
+Na het aansluiten en inschakelen via de micro USB-kabel, verbind externe voeding (6 AA-batterijen) om voldoende stroomtoevoer te garanderen.
 
-Windows 10 Appでは、ダウンロードをクリックするだけです。ブラウザ版では、“.hex”ファイルをmicro:bitボードに送ってください。
+Voor de Windows 10 App hoef je alleen op Download te klikken. Voor de browser, stuur het “.hex”-bestand naar het micro:bit-bord.
 
-テストコードをmicro:bitボードにアップロードすると、OLEDに光センサーが検出した明るさの値がリアルタイムで表示されます。
+Na het uploaden van de testcode naar het micro:bit-bord toont de OLED de door de lichtsensor gedetecteerde helderheidswaarde in real-time.
 
-検出された明るさが100より大きいとき、5×5 LEDマトリクスは ![Img](./media/AAB2.png) を表示し、スピーカーは高レベルの警告としてアラーム音1を鳴らします。検出された明るさが0〜100の間の場合、5×5 LEDマトリクスは ![Img](./media/AAB1.png) を表示し、スピーカーは低レベルの警告としてアラーム音2を鳴らします。それ以外の場合、5×5 LEDマトリクスは何も表示せず、スピーカーは鳴りません。
+Wanneer de gedetecteerde helderheid groter is dan 100, toont de 5×5 LED-matrix ![Img](./media/AAB2.png), en de speaker geeft alarmsignaal 1 als een waarschuwing op hoog niveau. Als de gedetecteerde helderheid tussen 0 en 100 ligt, toont de 5×5 LED-matrix ![Img](./media/AAB1.png), en de speaker geeft alarmsignaal 2 als een waarschuwing op laag niveau. Anders toont de 5×5 LED-matrix niets en geeft de speaker geen geluid.
 
 ![Img](./media/dongtu-2.gif)
 
-⚠️ **注意: 実験で使用するブロックはこのキットに含まれていません。**
+⚠️ **Note: The building blocks in the experiment are not included in this kit.**
 
-<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
+<span style="color: rgb(0, 209, 0);">(**Tip:** Als er geen resultaat zichtbaar is, druk dan op de resetknop van het micro:bit-bord.)</span>
 
 ![Img](./media/4bottom.png)

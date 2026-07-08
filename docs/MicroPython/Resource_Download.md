@@ -1,5 +1,5 @@
-## コードとライブラリのダウンロード
+## Code en bibliotheek downloaden
 
-まずこのチュートリアルの MicroPython リソース（コードとライブラリを含む）をダウンロードしてください。 
+Download eerst de MicroPython-bronnen van deze tutorial (inclusief code en bibliotheken). 
 
-ダウンロードするには [MicroPython_Resource](./MicroPython_Resource.7z) をクリックし、使いやすい場所に保存してください。
+Klik op [MicroPython_Resource](./MicroPython_Resource.7z) om het te downloaden en op te slaan op een locatie die voor jou handig is.

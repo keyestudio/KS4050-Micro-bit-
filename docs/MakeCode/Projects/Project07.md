@@ -1,141 +1,141 @@
-### 3.3.7 温湿度調整
+### 3.3.7 Temperatuur- en vochtigheidsregeling
 
-#### 3.3.7.1 概要
+#### 3.3.7.1 Overzicht
 
 ![Img](./media/top1.png)
 
-本プロジェクトでは、micro:bit ボード、XHT11 温湿度センサー、130 モーター、加湿モジュール（atomization module）および OLED 表示器を使って温湿度調整システムを構築する方法を紹介します。
+In dit project laten we zien hoe je een systeem voor temperatuur- en luchtvochtigheidsregeling bouwt met een micro:bit-board, XHT11 temperatuur- en vochtigheidssensor, 130 motor, vernevelingsmodule en OLED-display.
 
-システムは XHT11 センサーで周囲の温度と湿度を測定し、必要に応じてファンの回転や加湿モジュールによるミスト噴霧を制御して調整します。温度または湿度が設定した閾値を超えると、ファンを作動させ、加湿モジュールからミストを噴霧します。 同時に OLED には現在の温度と湿度がリアルタイムで表示されます。
+Het systeem meet de omgevingstemperatuur en -vochtigheid met de XHT11-sensor en stelt deze bij door de rotatie van de ventilator en het sproeien van watermist door de vernevelingsmodule naar behoefte te regelen. Wanneer de temperatuur of luchtvochtigheid de ingestelde drempel overschrijdt, schakelt het de ventilator in en sproeit de vernevelingsmodule watermist. Tegelijkertijd toont het OLED-display de huidige temperatuur en luchtvochtigheid in realtime.
 
-温湿度を調整できるため、温湿度管理が必要なプロジェクトに広く応用できます。
+Omdat het temperatuur en luchtvochtigheid kan regelen, wordt het veel toegepast in projecten die deze grootheden moeten beheersen.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.7.2 コンポーネントの知識
+#### 3.3.7.2 Componentkennis
 
 ![Img](./media/2top.png)
 
-**XHT11 Temperature and Humidity Sensor**
+**XHT11 Temperatuur- en Vochtigheidssensor**
 
 ![Img](./media/XHT11.png)
 
-XHT11 温湿度センサーはデジタル信号を出力します。アナログ信号を取得・変換し、温度と湿度を検出して長期安定性と高信頼性を確保します。さらに、高精度の抵抗式湿度センサーと抵抗式温度センサーを内蔵し、8ビットの高性能マイコンに接続されています。
+De XHT11 temperatuur- en vochtigheidssensor geeft digitale signalen uit. Hij neemt analoge signalen op en zet deze om, en meet temperatuur en luchtvochtigheid met uitstekende langetermijnstabiliteit en hoge betrouwbaarheid. Daarnaast bevat hij een hoog-precisie resistieve vochtigheidssensor en een resistieve thermogevoelige temperatuursensor, en is verbonden met een 8-bit hoogpresterende single-chip microcontroller.
 
-**XHT11 の通信方式：**
+**XHT11 communicatiemodus:**
 
-XHT11 は簡略化されたシングルバス通信を採用しています。シングルバスとはデータ線が1本しかないことを意味し、システム内のデータ交換と制御はすべてこの1本で行われます。
+De XHT11 maakt gebruik van een vereenvoudigde één-draads buscommunicatie. Eén-draads bus betekent dat er slechts één datalijn is, dus data-uitwisseling en besturing in het systeem verlopen allemaal via deze lijn.
 
-- シングルバスデータビット送信の定義：
+- Definitie van eendraadse gegevensbitoverdracht:
 
-  - シングルバスデータ形式：40ビットのデータを一度に送信し、上位ビットから出力されます。
-  - 8ビット湿度整数部 + 8ビット湿度小数部 + 8ビット温度整数部 + 8ビット温度小数部 + 8ビットパリティビット。**湿度の小数部は 0 に注意してください。**
+  - Eendraadse dataformaat: 40 bits worden tegelijk verzonden, waarbij de hogere bits eerst komen.
+  - 8-bit vochtigheidsinteger + 8-bit vochtigheidsdecimaal + 8-bit temperatuurinteger + 8-bit temperatuurdecimaal + 8-bit pariteitsbit. **Let op: het decimale deel van de vochtigheid is 0.**
   
-- パリティビットの定義：
+- Definitie van het pariteitsbit:
   
-  - 8ビット湿度整数部 + 8ビット湿度小数部 + 8ビット温度整数部 + 8ビット温度小数部。8ビットのパリティビットはこれらの合計の下位8ビットです。
+  - 8-bit vochtigheidsinteger + 8-bit vochtigheidsdecimaal + 8-bit temperatuurinteger + 8-bit temperatuurdecimaal. De 8-bit pariteitsbit is de laatste 8 bits van het resultaat.
 
 ![Img](./media/cou73-1.png)
 
-データ時系列図：
+Tijdreeksdiagram van de gegevens:
 
-ホスト（MCU）が一度スタート信号を送ると、XHT11 は低消費電力モードから高速モードに切り替わります。ホストのスタート信号が終了すると、XHT11 は応答信号を返し、40ビットデータを出力して信号を取得します。信号伝送は下図のように行われます。
+Nadat de host (MCU) eenmaal een startsignaal heeft verzonden, schakelt de XHT11 van laagverbruikmodus naar hoogsnelheidsmodus. Zodra het startsignaal van de host eindigt, stuurt de XHT11 een responssignaal, geeft 40-bit data uit en voert signaalsampling uit. De signaaloverdracht is hieronder weergegeven.
 
 ![Img](./media/A229.png)
 
-⚠️ **注意:** ホストが XHT11 から読み取る温度と湿度のデータは常に前回の測定値です。もし2回の測定間隔が長い場合は、連続で2回読み取り、2回目に得られた値をリアルタイム値として使用してください。
+⚠️ **Opmerking:** De temperatuur- en vochtigheidsgegevens die de host van de XHT11 leest, zijn altijd de vorige meetwaarde. Als het interval tussen twee metingen lang is, lees dan twee keer achter elkaar en neem de tweede verkregen waarde als de actuele waarde.
 
-**回路図：**
+**Schema:**
 
 ![Img](./media/cou73-2.png)
 
-**パラメータ：**
+**Specificaties:**
 
-- 動作電圧: DC 3.3V~5V 
-- 動作電流: (Max)2.5mA@5V
-- 最大消費電力: 0.0125W
-- 温度範囲: -25 ~ +60℃ (±2℃)
-- 湿度範囲: 5 ~ 95%R（約25℃付近で±5%RHの精度）
-- 出力信号: デジタル双方向シングルバス
+- Bedrijfsspanning: DC 3.3V~5V 
+- Bedrijfstroom: (Max)2.5mA@5V
+- Maximale voeding: 0.0125W
+- Temperatuurbereik: -25 ~ +60°C (±2℃)
+- Vochtigheidsbereik: 5 ~ 95%R (nauwkeurigheid ±5%RH rond 25 °C)
+- Outputsignaal: Digitaal bidirectionele één-draads bus
 
-**Atomization Module（加湿モジュール）**
+**Vernevelingsmodule**
 
 ![Img](./media/Atomization.jpg)
 
-加湿モジュールはドライバと加湿シートで構成され、水を微粒化します。マイコンや手動ボタンで制御できます。
+De vernevelingsmodule bestaat uit een driver en een vernevelingsplaat, die water vernevelt. Hij kan worden aangestuurd door een microcontroller of door handmatige knoppen.
 
-**動作原理：** 加湿モジュールは一般に超音波技術を用いてミストを生成します。圧電セラミック板を含み、高周波の電圧が加わると振動を始めます。振動により水面上に小さな水滴が集まり、それらが拡散して微細なミストを形成します。
+**Werking:** De vernevelingsmodule maakt doorgaans gebruik van ultrasone technologie om watermist te genereren. Hij bevat een piëzo-elektrische keramische plaat die begint te trillen wanneer er een hoogfrequente spanning op wordt aangelegd. De trillingen brengen kleine waterdeeltjes aan het oppervlak van het water bij elkaar, die vervolgens worden verspreid en fijne watermist vormen.
 
-**ミストの粒子サイズ：** このモジュールは水を通常1〜5ミクロンの微小粒子に効果的に変換できます。この微細なミストは蒸発しやすく空気中に拡散するため、加湿効果が高いです。
+**Kwaliteit van de watermist:** Deze module kan water effectief omzetten in zeer kleine waterdeeltjes, doorgaans tussen 1 en 5 micron. Deze fijne mist verdampt en verspreidt zich makkelijker in de lucht en werkt daardoor als een effectieve bevochtiger.
 
-⚠️ **注意:**
+⚠️ **Let op:**
 
-**1. 電源を入れた後、加湿シートは必ず水中に設置してください。空気中に長時間放置するとシートが加熱して焼損する恐れがあります。**
+**1. Nadat hij is ingeschakeld, moet de vernevelingsplaat in water geplaatst worden. Als hij langere tijd in de lucht blijft, wordt de plaat heet en kan hij doorbranden.**
 
-**2. 加湿シートは水面にやさしく置いてください。水没させるとミストが発生しません。**
+**2. Plaats de vernevelingsplaat voorzichtig op het wateroppervlak. Als hij ondergedompeld is, genereert hij geen watermist.**
 
-**パラメータ：**
+**Specificaties:**
 
-- 動作電圧: DC 5V
-- 取り付け穴: 直径4.8mm、ピッチ16mm
-- 寸法: 長さ31mm、幅23mm、高さ8mm
-- 重量: 4.5g
-- 動作温度: -25℃〜+60℃
-- モジュールインターフェース: 3ピン曲線ピン、ピッチ2.54
-- 加湿シートインターフェース: PH2.0 メス端子
-- 機能: 水を微細なミストに変換して空気中に放出する
+- Bedrijfsspanning: DC 5V
+- Installatiegat: diameter 4.8mm, afstand 16mm
+- Afmetingen: 31mm lengte, 23mm breedte, 8mm hoogte
+- Gewicht: 4.5g
+- Bedrijfstemperatuur: -25°C tot +60°C
+- Module-interface: 3-pins gebogen pennen, afstand 2.54
+- Vernevelingsplaat-interface: PH2.0 vrouwelijke aansluiting
+- Functie: gebruikt om water om te zetten in fijne watermist en in de lucht vrij te geven
 
-**加湿シート寸法：**
+**Afmetingen van de vernevelingsplaat:**
 
 ![Img](./media/AB10.jpg)
 
-⚠️ **<span style="color: rgb(255, 76, 65);">注意: 加湿シートの配線をなるべく引っ張らないでください。はんだ付け部分が剥がれる恐れがあります。</span>**
+⚠️ **<span style="color: rgb(255, 76, 65);">Opmerking: Trek zo veel mogelijk niet aan de draad op de plaat, anders kan het soldeer contact losschieten.</span>**
 
-**加湿モジュールの使用手順：**
+**Gebruiksinstructies voor de vernevelingsmodule:**
 
-制御方法はボタン制御と MCU による制御の2通りがあります。
+Er zijn twee bedieningsmodi: via knoppen en via MCU-programmering.
 
-**ボタン制御：** ボタンを押すと加湿モジュールがオンになります。再度ボタンを押すとオフになります。
+**Knopbediening:** Druk op de knop om de vernevelingsmodule in te schakelen. Druk nogmaals op de knop om uit te schakelen.
 
-**MCU プログラミング制御：** ボタンの押下を模擬します。通常は出力が High で、押されたときに Low になります。ボタンを離すと再び High を出力します。
+**MCU-programmering:** Simuleer het indrukken van een knop. Under normale omstandigheden geeft hij high uit en low wanneer ingedrukt. Laat de knop los en hij geeft weer een hoog niveau uit.
 
-したがって MCU を使う場合、モジュールに短時間の Low レベルを入力すればボタンを押したのと同じ動作になります。High レベルの時間を調整することで加湿モジュールの開始・停止時間を制御できます。
+Daarom hoeven we bij gebruik met een MCU slechts een korte laagspanningspuls (low) naar de module te sturen, net als het indrukken van de knop. We kunnen de start- of pauzetijd van de vernevelingsmodule regelen door de duur van het hoge niveau aan te passen.
 
-**<span style="color: rgb(255, 76, 65);">綿棒を取り付ける:</span>**
+**<span style="color: rgb(255, 76, 65);">Installeer de wattenstaaf:</span>**
 
-1\. 綿棒を十分に水に浸します（綿棒全体が水で覆える大容量の容器を用意し、5分以上浸して十分に水を吸収させてください）。
+1\. Doop de wattenstaaf volledig in water (zoek een container met voldoende inhoud om de gehele staaf met water te bedekken en laat deze meer dan 5 minuten weken zodat hij het water volledig opneemt).
 
 ![Img](./media/ASZX11.png)
 
-2. プラスチックブラケットの内側に加湿シートを取り付けます。シートの向きに注意し、配線をブラケットの溝に通してください。
+2\. Plaats de vernevelingsplaat in de plastic beugel. Let op de richting van de plaat. Leg de draad in de groef van de beugel.
 
 ![Img](./media/AB051.png)
 
 ![Img](./media/AB05.jpg)
 
-3. プラスチックブラケットの反対側を閉じます。
+3\. Sluit de andere kant van de plastic beugel.
 
 ![Img](./media/AB06.jpg)
 
-4. 綿棒をブラケットの中央に挿入します。<span style="color: rgb(255, 76, 65);">必ず底まで押し込み、加湿シートに触れるまで入れてください。</span>
+4\. Steek de wattenstaaf in het midden van de beugel. <span style="color: rgb(255, 76, 65);">Zorg dat hij volledig naar beneden wordt geschoven tot hij de vernevelingsplaat raakt.</span>
 
 ![Img](./media/AB07.jpg)
 
-5. 加湿シートをモジュールの PH2.0 メス端子に接続します（下図参照）。
+5\. Verbind de vernevelingsplaat met de PH2.0 vrouwelijke aansluiting van de module, zoals hieronder weergegeven.
 
 ![Img](./media/AB09.png)
 
-6. 加湿モジュールを micro:bit shield に接続し、外部電源を接続します。
+6\. Sluit de vernevelingsmodule aan op het micro:bit shield en sluit een externe voeding aan.
 
 ![Img](./media/WPS010.png)
 
-7. 綿棒を再度水に3分以上浸してください。綿棒ができるだけ水で覆われるようにしますが、水があふれないようにしてください。
+7\. Dompel de wattenstaaf opnieuw minstens 3 minuten in water. Het water moet de staaf zoveel mogelijk bedekken, maar er mag geen water overlopen.
 
 ![Img](./media/WPS11.jpg)
 
-8. モジュールの黒いボタンを押すと噴霧が始まるのが確認できます。ミストは約3秒間噴霧されます。再度ボタンを押すと停止します。
+8\. Druk op de zwarte knop op de module en je ziet dat hij begint te sproeien. De watermist wordt ongeveer 3 seconden gesproeid. Druk nogmaals op de knop om uit te schakelen.
 
-⚠️ **<span style="color: rgb(255, 76, 65);">注意: 加湿シートを長時間連続で動作させないでください。1回の動作は5秒を超えないようにし、綿棒が十分に水を含むまで1〜2分ほど休止してから再度動作させることを推奨します。さもないと焼損する可能性があります。</span>**
+⚠️ **<span style="color: rgb(255, 76, 65);">Let op: de vernevelingsplaat mag niet langdurig werken; elke inschakeling mag niet langer dan 5 seconden duren. Het is het beste om 1 tot 2 minuten te wachten totdat de wattenstaaf weer vol water is voordat je verdergaat. Anders kan hij doorbranden.</span>**
 
 ![Img](./media/sz12.png)
 
@@ -143,43 +143,43 @@ XHT11 は簡略化されたシングルバス通信を採用しています。�
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.7.3 必要部品
+#### 3.3.7.3 Vereiste componenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  | ![Img](./media/Atomization1.png)|
 | :--: | :--: | :--: |
-|   micro:bit V2 main board ×1   |        micro:bit shield ×1         |atomization module ×1|
+|   micro:bit V2 main board ×1   |        micro:bit shield ×1         |vernevelingsmodule ×1|
 |![Img](./media/DHT11.png)|![Img](./media/OLED.png)|![Img](./media/motor.png) |
-|XHT11 temperature and<br />humidity sensor ×1|OLED display ×1 |130 motor ×1|
+|XHT11 temperatuur- en<br />vochtigheidssensor ×1|OLED display ×1 |130 motor ×1|
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/3pin.png)|
-| micro USB cable ×1 |4 pin wire ×2 |3 pin wire ×2 |
+| micro USB-kabel ×1 |4-pin draad ×2 |3-pin draad ×2 |
 |![Img](./media/fan.png) |![Img](./media/batterycase.png)| ![Img](./media/AAbattery.png)|
-|fan ×1|battery holder ×1|AA battery(**self-prepared**) ×6|
+|ventilator ×1|batterijhouder ×1|AA-batterijen(**zelf meebrengen**) ×6|
 
-#### 3.3.7.4 配線図
+#### 3.3.7.4 Bedradingsschema
 
-⚠️ **配線する際は、必ず配線色に注意してください。**
+⚠️ **Let bij het bedraden op de draadm kleuren.**
 
-| 130 motor | wire color | micro:bit shield pin | micro:bit board pin |
+| 130 motor | draadkleur | pin op micro:bit shield | pin op micro:bit-board |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V2 | V |
 | IN+ | blue | 2 | P2 |
 | IN- | green | 13 | P13 |
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| OLED display | draadkleur | pin op micro:bit shield | pin op micro:bit-board |
 | :--: | :--: | :--: | :--: |
 | GND | black | G | G |
 | VCC | red | V2 | V |
 | SDA | blue | 20 | P20 |
 | SCL | green | 19 | P19 |
 
-| atomization module | wire color | micro:bit shield pin | micro:bit board pin |
+| vernevelingsmodule | draadkleur | pin op micro:bit shield | pin op micro:bit-board |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V2 | V |
 | S | yellow | 16 | P16 |
 
-| XHT11 temperature and<br />humidity sensor | wire color | micro:bit shield pin | micro:bit board pin |
+| XHT11 temperatuur- en<br />vochtigheidssensor | draadkleur | pin op micro:bit shield | pin op micro:bit-board |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V1 | V |
@@ -187,64 +187,64 @@ XHT11 は簡略化されたシングルバス通信を採用しています。�
 
 ![Img](./media/couj7.png)
 
-#### 3.3.7.5 コードのフロー
+#### 3.3.7.5 Code-flow
 
 ![Img](./media/flow-chart-7.png)
 
-#### 3.3.7.6 テストコード
+#### 3.3.7.6 Testcode
 
-⚠️ **if() 条件内の閾値 30 と 70 は実際の状況に応じて変更可能です。**
+⚠️ **Let op dat de drempels 30 en 70 in de if()-voorwaarde aangepast kunnen worden aan de daadwerkelijke situatie.**
 
-**完成コード：**
+**Volledige code:**
 
 ![Img](./media/couj07.png)
 
 ![Img](./media/line1.png)
 
-**簡単な説明：**
+**Korte uitleg:**
 
-① OLED のピクセルを初期化し、OLED をクリアします。5×5 LED マトリクスは ![Img](./media/ab6.png) を表示します。temperature と humidity の2つの変数を定義し、初期値を 0 に設定し、加湿モジュールをオフにします。
+① Initialiseer OLED-pixels, maak het OLED schoon. De 5×5 LED-matrix toont ![Img](./media/ab6.png). Definieer twee variabelen temperature en humidity en zet hun beginwaarden op 0, en zet de vernevelingsmodule uit.
 
 ![Img](./media/cou23.png)
 
-② XHT11 センサーから読み取った温度値を変数 temperature に、湿度値を変数 humidity に代入します。
+② Ken de door de XHT11-sensor gelezen temperatuurwaarde toe aan de variabele temperature, en de vochtigheidswaarde aan de variabele humidity.
 
 ![Img](./media/cou24.png)
 
-③ OLED に XHT11 センサーが検出した温度と湿度の値を表示します。
+③ Het OLED toont de door de XHT11-sensor gedetecteerde temperatuur- en vochtigheidswaarden.
 
 ![Img](./media/cou25.png)
 
-④ 判定文: if()...else...
+④ Voorwaardelijke instructie: if()...else...
 
-検出した温度が 30℃ を超える、または湿度が 70%RH を超える場合、ファンは2秒間回転した後に停止します。その後、加湿モジュールが作動してミストを噴霧し、周囲の温度と湿度を調整します。同時に OLED には「冷却/加湿（Cooling/Humidifying）」と表示されます。
+Als de gedetecteerde temperatuur boven 30℃ is of de luchtvochtigheid boven 70%RH ligt, stopt de ventilator na 2 seconden draaien. Vervolgens begint de vernevelingsmodule te werken en sproeit watermist om de omgevingstemperatuur en -luchtvochtigheid te regelen. Ondertussen toont het OLED “Cooling/Humidifying”.
 
 ![Img](./media/cou26.png)
 
-それ以外の場合は、ファンと加湿モジュールは動作せず、OLED には「通常状態（Normal State）」と表示されます。
+Anders werken de ventilator en de vernevelingsmodule niet en toont het OLED “Normal State”.
 
 ![Img](./media/cou27.png)
 
-⑤ 500ms（0.5秒）待機
+⑤ Pauzeer 500ms (0,5s)
 
 ![Img](./media/cou28.png)
 
-#### 3.3.7.7 テスト結果
+#### 3.3.7.7 Testresultaat
 
 ![Img](./media/4top.png)
 
-配線を行い、micro USB ケーブルで電源を入れた後、外部電源（単3電池×6）を接続して十分な電力供給を確認します。
+Nadat alles is aangesloten en van stroom is voorzien met de micro USB-kabel, sluit je externe voeding (6 AA-batterijen) aan om voldoende vermogen te garanderen.
 
-Windows 10 アプリの場合は Download をクリックするだけです。ブラウザの場合は、“.hex” ファイルを micro:bit ボードに送信してください。
+Voor de Windows 10 App klik je simpelweg op Download. Voor de browser stuur je het “.hex” bestand naar het micro:bit-board.
 
-テストコードを micro:bit ボードにアップロードすると、OLED に XHT11 センサーが検出した温度と湿度の値がリアルタイムで表示されます。
+Na het uploaden van de testcode naar het micro:bit-board toont het OLED realtime de door de XHT11-sensor gedetecteerde temperatuur- en vochtigheidswaarden.
 
-検出した温度が 30℃ を超える、または湿度が 70%RH を超える場合、ファンは2秒間回転した後に停止します。その後、加湿モジュールが作動してミストを噴霧し、周囲の温度と湿度を調整します。同時に OLED には「冷却/加湿（Cooling/Humidifying）」と表示されます。それ以外の場合は、ファンと加湿モジュールは動作せず、OLED には「通常状態（Normal State）」と表示されます。
+Als de gedetecteerde temperatuur boven 30℃ is of de luchtvochtigheid boven 70%RH ligt, stopt de ventilator na 2 seconden draaien. Vervolgens begint de vernevelingsmodule te werken en sproeit watermist om de omgevingstemperatuur en -luchtvochtigheid te regelen. Ondertussen toont het OLED “Cooling/Humidifying”. Anders werken de ventilator en de vernevelingsmodule niet en toont het OLED “Normal State”.
 
 ![Img](./media/dongtu-7.gif)
 
-⚠️ **注意: 実験で使用するブロックはこのキットには含まれていません。**
+⚠️ **Opmerking: De bouwstenen (building blocks) in het experiment zijn niet inbegrepen in deze kit.**
 
-<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
+<span style="color: rgb(0, 209, 0);">(**Tip:** Als er geen resultaat wordt waargenomen, druk dan op de resetknop van het micro:bit-board.)</span>
 
 ![Img](./media/4bottom.png)

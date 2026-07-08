@@ -1,141 +1,141 @@
-### 4.3.7 温度と湿度の調節
+### 4.3.7 Temperatuur- en vochtigheidsregeling
 
-#### 4.3.7.1 概要
+#### 4.3.7.1 Overzicht
 
 ![Img](./media/top1.png)
 
-このプロジェクトでは、micro:bit ボード、XHT11 温湿度センサ、130 モータ、加湿モジュールおよび OLED ディスプレイを使って温度と湿度を調節するシステムの作り方を紹介します。
+In dit project laten we zien hoe je een temperatuur- en vochtigheidsregelsysteem bouwt met een micro:bit board, XHT11 temperatuur- en vochtigheidssensor, 130 motor, atomisatiemodule en OLED-display.
 
-システムは XHT11 センサで周囲の温度と湿度を計測し、必要に応じてファンの回転や加湿モジュールによるミスト噴射を制御してこれらを調整します。温度または湿度が設定した閾値を超えると、ファンを回し、加湿モジュールからミストを噴射します。同時に OLED には現在の温度と湿度がリアルタイムに表示されます。
+Het systeem meet de omgevings-temperatuur en -vochtigheid met de XHT11-sensor en past deze aan door de rotatie van de ventilator en het sproeien van watermist door de atomisatiemodule te regelen wanneer dat nodig is. Wanneer de temperatuur of vochtigheid de ingestelde drempel overschrijdt, zal het de ventilator inschakelen en watermist uit de atomisatiemodule sproeien. Tegelijkertijd toont het OLED-display de actuele temperatuur en vochtigheid in realtime.
 
-温度と湿度を調節できるため、温湿度管理が必要なプロジェクトに広く応用できます。
+Aangezien het temperatuur en vochtigheid kan regelen, wordt het veel toegepast in projecten die temperatuur en vochtigheid moeten controleren.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.7.2 コンポーネントの知識
+#### 4.3.7.2 Componentkennis
 
 ![Img](./media/2top.png)
 
-**XHT11 温湿度センサ**
+**XHT11 Temperatuur- en vochtigheidssensor**
 
 ![Img](./media/XHT11.png)
 
-XHT11 温湿度センサはデジタル信号を出力します。アナログ信号を取得して変換し、温度と湿度を検出して長期の安定性と高い信頼性を確保します。さらに、高精度の抵抗式湿度センサと抵抗式温度センサを内蔵し、8ビット高性能マイコンと接続されています。
+De XHT11 temperatuur- en vochtigheidssensor geeft digitale signalen uit. Hij neemt analoge signalen op en zet deze om, en detecteert temperatuur en vochtigheid om uitstekende lange-termijn stabiliteit en hoge betrouwbaarheid te garanderen. Bovendien bevat hij een hoge-precisie resistieve vochtigheidssensor en een resistieve thermogevoelige temperatuur-sensor, en is verbonden met een 8-bit high-performance single-chip microcontroller.
 
-**XHT11 の通信方式:**
+**XHT11 communicatiemodus:**
 
-XHT11 は簡易な単線バス通信を採用しています。単線バスはデータ線が1本のみであることを意味し、システム内のデータ交換と制御はここで行われます。
+De XHT11 gebruikt een vereenvoudigde single-bus communicatie. Een single-bus betekent dat er slechts één datalijn is, dus data-uitwisseling en controle in het systeem worden hier gerealiseerd.
 
-- 単線バスのデータビット送信定義:
+- Definitie van single-bus bitoverdracht:
 
-	- 単線バスデータ形式: 40ビットのデータを一度に送信し、上位ビットが先に出力されます。
-	- 8ビット湿度整数部 + 8ビット湿度小数部 + 8ビット温度整数部 + 8ビット温度小数部 + 8ビットパリティビット。**湿度の小数部は 0 に注意してください。**
+	- Single-bus dataformaat: er worden in één keer 40 bits data verzonden, met de hogere bits eerst.
+	- 8-bit vochtigheid geheel + 8-bit vochtigheid decimaal + 8-bit temperatuur geheel + 8-bit temperatuur decimaal + 8-bit pariteitsbit. **Let op: het decimale deel van de vochtigheid is 0**.
 
-- パリティビットのデータ定義:
+- Definitie van pariteitsbit data:
 
-	- 8ビット湿度整数部 + 8ビット湿度小数部 + 8ビット温度整数部 + 8ビット温度小数部。8ビットのパリティビットは結果の最後の8ビットです。
+	- 8-bit vochtigheid geheel + 8-bit vochtigheid decimaal + 8-bit temperatuur geheel + 8-bit temperatuur decimaal. Het 8-bit pariteitsbit is de laatste 8 bits van het resultaat.
 
 ![Img](./media/cou73-1.png)
 
-データの時間系列図:
+Datatijdreeksgrafiek:
 
-ホスト（MCU）がスタート信号を1回送ると、XHT11 は低電力モードから高速モードに切り替わります。ホストのスタート信号が終了すると、XHT11 は応答信号を送り、40ビットのデータを出力して信号取得を行います。信号の送受信は下図のとおりです。
+Nadat de host (MCU) eenmaal een startsignaal verstuurt, schakelt de XHT11 van laag-energiemodus naar hoge-snelheidsmodus. Zodra het startsignaal van de host eindigt, stuurt de XHT11 een responssignaal, geeft 40-bit data uit en voert signaalacquisitie uit. De signaaltransmissie wordt hieronder weergegeven.
 
 ![Img](./media/A229.png)
 
-⚠️ **注意:** ホストが XHT11 から読み取る温度と湿度のデータは常に前回の測定値です。2回の測定の間隔が長い場合は、連続して2回読み取り、2回目の値をリアルタイム値として使用してください。
+⚠️ **Opmerking:** De temperatuur- en vochtigheidsgegevens die de host van de XHT11 leest, zijn altijd de vorige meetwaarde. Als het interval tussen twee metingen lang is, lees dan twee keer achter elkaar en neem de tweede verkregen waarde als de realtime waarde.
 
-**回路図:**
+**Schematische afbeelding:**
 
 ![Img](./media/cou73-2.png)
 
-**パラメータ:**
+**Parameters:**
 
-- 動作電圧: DC 3.3V~5V 
-- 動作電流: (最大)2.5mA@5V
-- 最大消費電力: 0.0125W
-- 温度範囲: -25 ~ +60°C (±2℃)
-- 湿度範囲: 5 ~ 95%R (約25°Cでの精度 ±5%RH)
-- 出力信号: デジタル双方向単線バス
+- Bedrijfsspanning: DC 3.3V~5V 
+- Bedrijfstroom: (Max)2.5mA@5V
+- Maximaal vermogen: 0.0125W
+- Temperatuurbereik: -25 ~ +60°C (±2℃)
+- Vochtigheidsbereik: 5 ~ 95%R (nauwkeurigheid ±5%RH rond 25 °C)
+- Uitgangssignaal: Digitale bidirectionele single bus
 
-**加湿（Atomization）モジュール**
+**Atomisatiemodule**
 
 ![Img](./media/Atomization.jpg)
 
-加湿モジュールはドライバと加湿シートで構成され、水を微粒化します。マイコンや手動ボタンで制御できます。
+De atomisatiemodule bestaat uit een stuurcircuit en een atomisatieplaat, die water vernevelt. Hij kan worden aangestuurd door een microcontroller of handmatige knoppen.
 
-**動作原理:** 加湿モジュールは一般的に超音波技術を用いてミストを発生させます。圧電セラミックプレートを含み、高周波電圧が加わると振動を始めます。振動は水面上に小さな水滴を集め、それらを拡散して細かい水ミストを形成します。
+**Werking:** De atomisatiemodule gebruikt over het algemeen ultrasone technologie om watermist te genereren. Hij bevat een piëzo-elektrische keramische plaat die begint te trillen wanneer er een hoogfrequente spanning op wordt toegepast. De trilling verzamelt kleine waterdruppels op het wateroppervlak, die vervolgens worden gedispergeerd om fijne watermist te vormen.
 
-**ミストの粒子サイズ:** このモジュールは水を効果的に微小粒子に変換でき、通常 1〜5 ミクロン程度です。この細かいミストは蒸発しやすく空気中に拡散しやすいため、効果的な加湿効果があります。
+**Kwaliteit van de watermist:** Deze module kan water effectief omzetten in kleine waterdeeltjes, meestal binnen 1 tot 5 micron. Deze fijne mist verdampt en diffuseert gemakkelijker in de lucht en fungeert daarmee als een effectieve bevochtiger.
 
-⚠️ **注意:**
+⚠️ **Aandacht:**
 
-**1. 電源を入れた後、加湿シートは水中に置いてください。長時間空気中に放置するとシートが熱くなり焼損します。**
+**1. Nadat hij is ingeschakeld, moet de atomisatieplaat in water geplaatst worden. Als hij lange tijd in de lucht blijft, wordt de plaat heet en kan hij verbranden.**
 
-**2. 加湿シートは水面に優しく置いてください。水中に完全に沈めるとミストは発生しません。**
+**2. Plaats de atomisatieplaat voorzichtig op het wateroppervlak. Als hij ondergedompeld is in water, zal hij geen watermist genereren.**
 
-**パラメータ:**
+**Parameters:**
 
-- 動作電圧: DC 3.3 ~ 5V
-- 取り付け穴: 直径 4.8mm、ピッチ 16mm
-- 寸法: 長さ 31mm、幅 23mm、高さ 8mm
-- 重量: 4.5g
-- 動作温度: -25°C ～ +60°C
-- モジュール端子: 3ピン曲げピン、ピッチ 2.54
-- 加湿シート端子: PH2.0 メス端子
-- 機能: 水を細かいミストに変換して空気中に放出する
+- Werkspanning: DC 3.3 ~ 5V
+- Installatiegat: diameter 4.8mm, afstand 16mm
+- Afmetingen: 31mm lengte, 23mm breedte en 8mm hoogte
+- Gewicht: 4.5g
+- Bedienings-temperatuur: -25°C tot +60°C
+- Module-interface: 3-pin gebogen pinnen, afstand 2.54
+- Atomisatieplaat-interface: PH2.0 female end
+- Functie: gebruikt om water om te zetten in fijne watermist en deze in de lucht vrij te geven
 
-**加湿シートの寸法:**
+**Afmetingen atomisatieplaat:**
 
 ![Img](./media/AB10.jpg)
 
-⚠️ **<span style="color: rgb(255, 76, 65);">注意: シート上の配線をなるべく引っ張らないでください。はんだ付け部が外れる恐れがあります。</span>**
+⚠️ **<span style="color: rgb(255, 76, 65);">Opmerking: Trek indien mogelijk niet aan de draad op de plaat, anders kan het soldeerpunt losraken.</span>**
 
-**加湿モジュールの使用手順:**
+**Gebruiksaanwijzing van de atomisatiemodule:**
 
-制御モードはボタン制御と MCU 制御の2種類があります。
+Er zijn twee bedieningsmodi: door knoppen en door MCU-programmering.
 
-**ボタン制御:** ボタンを押して加湿モジュールをオンにします。もう一度押すとオフになります。
+**Knopbediening:** Druk op de knop om de atomisatiemodule aan te zetten. Druk nogmaals op de knop om hem uit te zetten.
 
-**MCU プログラム制御:** ボタンの押下をシミュレートします。通常は高レベルを出力し、押されると低レベルになります。ボタンを離すと再び高レベルを出力します。
+**MCU-programmering:** Simuleer het indrukken van een knop. De uitgang is normaal hoog en laag wanneer ingedrukt. Laat de knop los en de uitgang wordt weer hoog.
 
-したがって、MCU を使う場合はモジュールに短い低レベルを入力すればよく、ボタンを押す操作と同じです。高レベルの時間を調整することで、加湿モジュールの開始・停止時間を制御できます。
+Daarom hoeven we bij gebruik met MCU slechts kortstondig een laag niveau naar de module te sturen, zoals het indrukken van de knop. We kunnen de start- of pauzetijd van de atomisatiemodule regelen door de duur van het hoge niveau aan te passen.
 
-**<span style="color: rgb(255, 76, 65);">綿棒ロッドの取り付け:</span>**
+**<span style="color: rgb(255, 76, 65);">Installeer de katoenen staaf:</span>**
 
-1\. 綿棒ロッドを完全に水に浸してください（ロッド全体を浸せる大きめの容器を用意し、5分以上浸して十分に水を吸わせてください）。
+1\. Week de katoenen staaf volledig in water (zoek een container met voldoende capaciteit zodat de gehele staaf onder water staat en week deze meer dan 5 minuten zodat hij volledig water kan opnemen).
 
 ![Img](./media/ASZX11.png)
 
-2\. プラスチックブラケットの内側に加湿シートを取り付けます。シートの向きに注意し、配線をブラケットの溝に置いてください。
+2\. Plaats de atomisatieplaat in de plastic beugel. Let op de richting van de plaat. Leg de draad in de groef van de beugel.
 
 ![Img](./media/AB051.png)
 
 ![Img](./media/AB05.jpg)
 
-3\. プラスチックブラケットのもう一方の側を閉じます。
+3\. Sluit de andere kant van de plastic beugel.
 
 ![Img](./media/AB06.jpg)
 
-4\. 綿棒ロッドをブラケットの中央に差し込みます。<span style="color: rgb(255, 76, 65);">ロッドは底までしっかり差し込み、必ず加湿シートに触れるようにしてください。</span>
+4\. Steek de katoenen staaf in het midden van de beugel. <span style="color: rgb(255, 76, 65);">Hij moet helemaal tot de bodem worden ingebracht totdat hij de atomisatieplaat raakt.</span>
 
 ![Img](./media/AB07.jpg)
 
-5\. シートをモジュールの PH2.0 メス端子に接続します。下図を参照ください。
+5\. Verbind de atomisatieplaat met de PH2.0 female aansluiting van de module, zoals hieronder getoond.
 
 ![Img](./media/AB09.png)
 
-6\. 加湿モジュールを micro:bit shield に接続し、外部電源を接続します。
+6\. Verbind de atomisatiemodule met de micro:bit shield en sluit een externe voeding aan.
 
 ![Img](./media/WPS010.png)
 
-7\. 綿棒ロッドを再度 3 分以上水に浸します。できるだけロッドが水に覆われるようにし、ただし水が溢れないようにしてください。
+7\. Dompel de katoenen staaf opnieuw meer dan 3 minuten in water. Het water moet de staaf zoveel mogelijk bedekken, maar er mag geen water overstromen.
 
 ![Img](./media/WPS11.jpg)
 
-8\. モジュールの黒いボタンを押すと噴霧が始まります。ミストは 3 秒間噴霧されます。再度ボタンを押すと停止します。
+8\. Druk op de zwarte knop op de module en je ziet dat hij begint te sproeien. De watermist wordt 3 seconden gesproeid. Druk nogmaals op de knop om hem uit te schakelen.
 
-⚠️ **<span style="color: rgb(255, 76, 65);">注意: 加湿シートを長時間連続で動作させないでください。1回の動作は 5 秒を超えないようにし、綿棒ロッドが十分に水を含むまで 1〜2 分間の休止を入れるのが望ましいです。さもなければ焼損する可能性があります。</span>**
+⚠️ **<span style="color: rgb(255, 76, 65);">Aandacht: De atomisatieplaat mag niet langdurig werken; elk gebruik mag niet langer dan 5 seconden duren. Het is het beste om 1 tot 2 minuten te stoppen totdat de katoenen staaf weer vol water zit voordat je verder gaat werken. Anders kan hij verbranden.</span>**
 
 ![Img](./media/sz12.png)
 
@@ -143,7 +143,7 @@ XHT11 は簡易な単線バス通信を採用しています。単線バスは�
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.7.3 必要な部品
+#### 4.3.7.3 Vereiste componenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  | ![Img](./media/Atomization1.png)|
 | :--: | :--: | :--: |
@@ -153,11 +153,11 @@ XHT11 は簡易な単線バス通信を採用しています。単線バスは�
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/3pin.png)|
 |              micro USB cable ×1               | 4 pin wire ×2 |          3 pin wire ×2           |
 |![Img](./media/fan.png) |![Img](./media/batterycase.png)| ![Img](./media/AAbattery.png)|
-|                    fan ×1                     |          battery holder ×1          | AA battery(**自分で用意**) ×6 |
+|                    fan ×1                     |          battery holder ×1          | AA battery(**self-prepared**) ×6 |
 
-#### 4.3.7.4 配線図
+#### 4.3.7.4 Bedradingsschema
 
-⚠️ **配線時はケーブルの色に注意してください。**
+⚠️ **Let bij het bedraden op de draadkleur.**
 
 | 130 motor | wire color | micro:bit shield pin | micro:bit board pin |
 | :-------: | :--------: | :------------------: | :-----------------: |
@@ -187,17 +187,17 @@ XHT11 は簡易な単線バス通信を採用しています。単線バスは�
 
 ![Img](./media/couj7.png)
 
-#### 4.3.7.5 コードの流れ
+#### 4.3.7.5 Codeflow
 
 ![Img](./media/flow-chart-07.png)
 
-#### 4.3.7.6 テスト用コード
+#### 4.3.7.6 Testcode
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: Microbit ボードにコードをダウンロードする前に、ライブラリファイル “oled_ssd1306\.py” とライブラリファイル “DHT11\.py” を “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” を参照してインポートしてください。</span>**
+⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: Voordat je de code naar de Microbit board downloadt, importeer het bibliotheekbestand “oled_ssd1306\.py” en het bibliotheekbestand “DHT11\.py” verwijzend naar </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
-⚠️ **Tip 2: if() 条件内の閾値 30 と 70 は実際の状況に合わせて変更できます。**
+⚠️ **Tip 2: De drempelwaarden 30 en 70 in de if()-voorwaarde kunnen aangepast worden aan de praktische situatie.**
 
-**完全なコード:**
+**Volledige code:**
 
 ```Python
 '''
@@ -206,63 +206,63 @@ Function: OLED displays temperature and humidity, XHT11 sensor controls the moto
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''
-# ライブラリをインポート
+# import gerelateerde bibliotheken
 from microbit import *
 from oled_ssd1306 import *
 from DHT11 import *
 
-# OLED を初期化してクリア
+# initialiseer en wis oled
 initialize()
 clear_oled()
 
-sensor = DHT11(pin0)  # 温湿度センサのピンを設定
+sensor = DHT11(pin0)  # stel pin voor temperatuur en vochtigheid in
 
-# 初期化の待ち時間を追加
+# Voeg een initiële wachttijd toe
 display.show(Image.ALL_CLOCKS, wait=False, loop=True)
-sleep(3000)  # センサに 3 秒の安定化時間を与える
+sleep(3000)  # Geef de sensor 3 seconden stabilisatietijd
 display.clear()
 
-pin16.write_digital(1) # P16 ピンを高レベルに設定
+pin16.write_digital(1) # zet P16 pin op hoog niveau
 
-# 読み取りカウンタを追加
+# Voeg een lees-teller toe
 read_count = 0
 last_valid_temp = 0
 last_valid_humid = 0
 
 while True:
-    # 複数回読み取りを試行
+    # Probeer meerdere keren te lezen
     for i in range(3):
-        sensor.read() # 温度と湿度の値を読み取る
+        sensor.read() # lees de temperatuur- en vochtigheidswaarden
         if sensor.temp != 0 or sensor.humid != 0:
             break
         sleep(1000)
-    T = sensor.temp  # 温度の値を T に保存
-    H = sensor.humid  # 湿度の値を H に保存
+    T = sensor.temp  # sla de temperatuurwaarde op in T
+    H = sensor.humid  # sla de vochtigheidswaarde op in H
 
-    # データの妥当性をチェック
+    # Controleer de geldigheid van de data
     if T == 0 and H == 0 and read_count < 5:
-        # 最初の数回の読み取りは 0 になることがある。継続して試行する
+        # De eerste paar uitlezingen kunnen 0 zijn. Blijf proberen
         read_count += 1
         add_text(0, 0, "Initializing...")
         add_text(0, 2, "Attempt: " + str(read_count))
         sleep(1000)
         continue
 
-    # データが有効なら、最後の有効値を更新
+    # Als de data geldig is, werk de laatst geldige waarde bij
     if T != 0 or H != 0:
         last_valid_temp = T if T != 0 else last_valid_temp
         last_valid_humid = H if H != 0 else last_valid_humid
-        read_count = 10  # マークが正常に読み取られた
+        read_count = 10  # De waarde is succesvol gelezen
 
-    # 有効なデータを使用（現在の値が 0 の場合は最後の有効値を使用）
+    # Gebruik geldige data (als de huidige waarde 0 is, gebruik de laatst geldige waarde
     display_temp = T if T != 0 else last_valid_temp
     display_humid = H if H != 0 else last_valid_humid
 
     clear_oled()
-    add_text(0, 0, "Temper: " + str(display_temp) + " C")   # 温度を表示
-    add_text(0, 2, "Humid: " + str(display_humid) + " %RH")   # 湿度を表示
+    add_text(0, 0, "Temper: " + str(display_temp) + " C")   # Toon de temperatuurwaarde
+    add_text(0, 2, "Humid: " + str(display_humid) + " %RH")   # Toon de vochtigheidswaarde
 
-    # 制御ロジック
+    # regel-logica
     if display_temp > 30 or display_humid > 70:
         add_text(0, 4, "Cooling/Humidifying")
         pin2.write_analog(500)
@@ -289,9 +289,9 @@ while True:
 
 ![Img](./media/line1.png)
 
-**簡単な説明:**
+**Korte uitleg:**
 
-① microbit、oled_ssd1306、DHT11 のライブラリをインポートします。
+① Importeer bibliotheken microbit, oled_ssd1306 en DHT11.
 
 ```Python
 from microbit import *
@@ -299,20 +299,20 @@ from oled_ssd1306 import *
 from DHT11 import *
 ```
 
-② OLED の初期化とクリアを行います。
+② Initialiseer OLED-pixels, wis het OLED.
 
 ```Python
 initialize()
 clear_oled()
 ```
 
-③ XHT11 温湿度センサのピンを初期化します。
+③ Initialiseer de pin van de XHT11 temperatuur- en vochtigheidssensor.
 
 ```Python
-sensor = DHT11(pin0)  # 温湿度センサのピンを設定
+sensor = DHT11(pin0)  # stel pin voor temperatuur en vochtigheid in
 ```
 
-④ 変数を定義し初期値を 0 に設定します。
+④ Definieer variabelen en zet hun beginwaarden op 0.
 
 ```Python
 read_count = 0
@@ -320,23 +320,23 @@ last_valid_temp = 0
 last_valid_humid = 0
 ```
 
-⑤ 温度と湿度を複数回読み取り、読み取った温度を変数 T、湿度を H に代入します。
+⑤ Lees meerdere keren de temperatuur en vochtigheid en wijs de gelezen temperatuur toe aan variabele T en de vochtigheid aan variabele H.
 
 ```Python
 for i in range(3):
-    sensor.read() # 温度と湿度の値を読み取る
+    sensor.read() # lees de temperatuur- en vochtigheidswaarden
      if sensor.temp != 0 or sensor.humid != 0:
         break
     sleep(1000)
-T = sensor.temp  # 温度の値を T に保存
-H = sensor.humid  # 湿度の値を H に保存
+T = sensor.temp  # sla de temperatuurwaarde op in T
+H = sensor.humid  # sla de vochtigheidswaarde op in H
 ```
 
-⑥ 温度と湿度の値の妥当性を確認します。
+⑥ Controleer de geldigheid van de temperatuur- en vochtigheidswaarden.
 
 ```Python
 if T == 0 and H == 0 and read_count < 5:
-   # 最初の数回の読み取りは 0 になることがある。継続して試行する
+   # De eerste paar uitlezingen kunnen 0 zijn. Blijf proberen
    read_count += 1
    add_text(0, 0, "Initializing...")
    add_text(0, 2, "Attempt: " + str(read_count))
@@ -344,32 +344,32 @@ if T == 0 and H == 0 and read_count < 5:
    continue
 ```
 
-⑦ データが有効なら最後の有効値を更新します。
+⑦ Als ze geldig zijn, werk de laatst geldige waarde bij.
 
 ```Python
 if T != 0 or H != 0:
     last_valid_temp = T if T != 0 else last_valid_temp
     last_valid_humid = H if H != 0 else last_valid_humid
-    read_count = 10  # マークが正常に読み取られた
+    read_count = 10  # De waarde is succesvol gelezen
 ```
 
-⑧ 有効なデータを使用します（現在の値が 0 の場合は最後の有効値を使用）。
+⑧ Gebruik de geldige data (als de huidige waarde 0 is, gebruik de laatst geldige waarde).
 
 ```Python
 display_temp = T if T != 0 else last_valid_temp
 display_humid = H if H != 0 else last_valid_humid
 ```
 
-⑨ XHT11 センサで検出した温度と湿度を OLED に表示します。
+⑨ Toon de door de XHT11 gedetecteerde temperatuur en vochtigheid op het OLED.
 
 ```Python
-add_text(0, 0, "Temper: " + str(display_temp) + " C")   # 温度を表示
-add_text(0, 2, "Humid: " + str(display_humid) + " %RH")   # 湿度を表示
+add_text(0, 0, "Temper: " + str(display_temp) + " C")   # Toon de temperatuurwaarde
+add_text(0, 2, "Humid: " + str(display_humid) + " %RH")   # Toon de vochtigheidswaarde
 ```
 
-⑩ 判定文: if()...else...
+⑩ Beslissingsverklaring: if()...else...
 
-検出した温度が 30℃ を超えるか湿度が 70%RH を超えると、ファンは 2 秒間回転した後停止します。その後、加湿モジュールが動作してミストを噴射し、周囲の温度と湿度を調節します。同時に OLED には “Cooling/Humidifying” と表示されます。
+Als de gedetecteerde temperatuur hoger is dan 30℃ of de vochtigheid hoger is dan 70%RH, stopt de ventilator na 2 seconden draaien. Vervolgens werkt de atomisatiemodule en sproeit watermist om de omgevings-temperatuur en -vochtigheid te regelen. Ondertussen toont het OLED “Cooling/Humidifying”.
 
 ```Python
 if display_temp > 30 or display_humid > 70:
@@ -390,7 +390,7 @@ if display_temp > 30 or display_humid > 70:
     sleep(1000)
 ```
 
-それ以外の場合は、ファンと加湿モジュールは動作せず、OLED には “Normal State” と表示されます。
+Anders zullen de ventilator en de atomisatiemodule niet werken en toont het OLED “Normal State”.
 
 ```Python
 else:
@@ -400,32 +400,32 @@ else:
     pin16.write_digital(1)
 ```
 
-⑪ 500ms（0.5秒）待機
+⑪ Pauze 500ms(0.5s)
 
 ```Python
 sleep(500)
 ```
 
-#### 4.3.7.7 テスト結果
+#### 4.3.7.7 Testresultaat
 
 ![Img](./media/4top.png)
 
-配線を行い micro USB ケーブルで電源を入れ、外部電源（6 本の AA 電池）を接続して十分な電力供給を確保し、“<span style="color: rgb(255, 76, 65);">Flash</span>” をクリックしてコードを micro:bit ボードにダウンロードします。
+Na het aansluiten en inschakelen via de micro USB-kabel, sluit je de externe voeding aan (6 AA-batterijen) om voldoende stroomvoorziening te garanderen, en klik op “<span style="color: rgb(255, 76, 65);">Flash</span>” om de code naar de micro:bit board te downloaden.
 
 ![Img](./media/A129.png)
 
-テストコードをアップロードした後、micro:bit の背面にあるリセットボタンを押します。
+Na het uploaden van de testcode, druk op de resetknop aan de achterkant van de micro:bit.
 
 ![Img](./media/A455.png)
 
-micro:bit ボードの 5×5 LED ドットマトリクスは回転ポインタのパターンを表示し、OLED は XHT11 温湿度センサの初期化情報を表示した後、XHT11 センサが検出した温度と湿度の値をリアルタイムで表示します。
+De 5×5 LED-matrix op de micro:bit board toont het roterende wijzerpatroon, het OLED toont de initialisatie-informatie van de XHT11 temperatuur- en vochtigheidssensor, en daarna toont het OLED in realtime de temperatuur- en vochtigheidswaarde die door de XHT11-sensor is gedetecteerd.
 
-検出した温度が 30℃ を超えるか湿度が 70%RH を超えると、ファンは 2 秒間回転した後停止します。その後、加湿モジュールが動作してミストを噴射し、周囲の温度と湿度を調節します。同時に OLED には “Cooling/Humidifying” と表示されます。そうでない場合は、ファンと加湿モジュールは動作せず、OLED には “Normal State” と表示されます。
+Als de gedetecteerde temperatuur hoger is dan 30℃ of de vochtigheid hoger is dan 70%RH, stopt de ventilator na 2 seconden draaien. Vervolgens werkt de atomisatiemodule en sproeit watermist om de omgevings-temperatuur en -vochtigheid te regelen. Ondertussen toont het OLED “Cooling/Humidifying”. Anders werken de ventilator en atomisatiemodule niet en toont het OLED “Normal State”.
 
 ![Img](./media/dongtu-07.gif)
 
-⚠️ **注意: 実験で使われているブロックはこのキットには含まれていません。**
+⚠️ **Opmerking: De bouwstenen in het experiment zijn niet inbegrepen in deze kit.**
 
-<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
+<span style="color: rgb(0, 209, 0);">(**Tip:** Als er geen resultaat wordt waargenomen, druk dan op de resetknop van de micro:bit board.)</span>
 
 ![Img](./media/4bottom.png)

@@ -1,106 +1,106 @@
-### 3.3.5 地震検知アラーム
+### 3.3.5 Earthquake Detection Alarm
 
-#### 3.3.5.1 概要
+#### 3.3.5.1 Overzicht
 
 ![Img](./media/top1.png)
 
-地震検知アラームは、地震波や機械的振動を検出して音と光のアラームを鳴らす装置で、地震リスクの早期警報に主に使用されます。
+Een aardbevingdetectie-alarm is een apparaat dat een hoorbaar en visueel alarm activeert door aardbevingsgolven of mechanische vibraties te detecteren. Het wordt voornamelijk gebruikt voor vroege waarschuwing van aardbevingsrisico's.
 
-本プロジェクトでは、OLEDディスプレイにmicro:bitの加速度センサが検出した値をリアルタイムで表示します。傾きやわずかな揺れを検出するとスピーカーが鳴動し、5×5 LEDマトリクスに警告用の表示パターンが表示されます。
+In dit project zal het OLED-scherm de waarden die door de micro:bit-versnellingsmeter worden gedetecteerd in realtime tonen. Bij kantelen of lichte schudbewegingen zal de luidspreker een geluid geven en zal de 5×5 LED-matrix een waarschuwingspatroon weergeven om te waarschuwen en te herinneren.
 
-これらの機器（ここでは地震早期警報受信端末を指します）は、学校、家庭、公共の場、地質災害監視地域などで広く利用されています。その核心的な価値は「時間との勝負」にあります。
+Deze apparaten (specifiek verwijzend naar aardbevingswaarschuwingsontvangstterminals) worden veel toegepast in scholen, gezinnen, openbare plaatsen en gebieden voor monitoring van geologische rampen. Hun kernwaarde ligt in "strijd tegen de klok".
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.5.2 コンポーネントの知識
+#### 3.3.5.2 Componentkennis
 
 ![Img](./media/2top.png)
 
-**Microbit 加速度計**
+**Microbit Versnellingsmeter**
 
 ![Img](./media/j701.png)
 
-LSM303AGRはmicro:bit基板に統合された超低消費電力の高性能加速度計で、主に3次元（X軸、Y軸、Z軸）の動き検出に使用されます。デジタル線形加速度計と磁力計を統合して精密な姿勢測定を実現します。このセンサの主な特徴は以下のとおりです。
+De LSM303AGR is een ultra-laag-vermogen hoogwaardige versnellingsmeter geïntegreerd op de micro:bit-printplaat, en wordt voornamelijk gebruikt voor driedimensionale (X-as, Y-as, Z-as) bewegingsdetectie. Het integreert een digitale lineaire versnellingsmeter en een magnetometer om nauwkeurige oriëntatiemeting te realiseren. De kernkenmerken van deze sensor omvatten:
 
-通信インターフェース: I2Cシリアルバスインターフェース（標準、ファーストモード、ファーストモードプラス、高速モードに対応し、最大100kHz、400kHz、1MHz、3.4MHzまで）およびSPIシリアル標準インターフェースをサポートし、マイコンや他の周辺機器との接続が容易です。
+Communicatie-interface: Het ondersteunt de I2C seriële businterface (compatibel met standaard, fast mode, fast mode plus en high-speed mode, met maximale snelheden tot 100kHz, 400kHz, 1MHz en 3.4MHz) en SPI seriële standaardinterface, wat de aansluiting op microcontrollers of andere randapparatuur vergemakkelijkt.
 
-分解能: 動作モードに応じて出力を8ビット、10ビット、12ビットに設定できます（例: 低消費電力モードで8ビット、高解像度モードで12ビット）。
+Resolutie: Het kan worden geconfigureerd als 8-bit, 10-bit of 12-bit output, afhankelijk van de werkmodus (bijvoorbeeld: 8-bit in laagvermogenmodus en 12-bit in hoge-resolutiemodus).
 
-レンジ設定: 加速度レンジは±2g、±4g、±8g、±16gにプログラム可能で、さまざまなアプリケーションシナリオの感度要件を満たします。
+Bereikinstelling: Het acceleratiebereik kan worden geprogrammeerd als ±2g, ±4g, ±8g of ±16g, waarmee voldaan wordt aan de gevoeligheidseisen van verschillende toepassingsscenario's.
 
-加速度計に対応するX、Y、Z方向は以下に示されています:
+De X-, Y- en Z-richtingen die overeenkomen met de versnellingsmeter zijn hieronder weergegeven:
 
 ![Img](./media/j701-1.png)
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.5.3 必要なコンポーネント
+#### 3.3.5.3 Vereiste componenten
 
 | ![Img](./media/microbitV2.png)|![Img](./media/ExpansionBoard.png)|![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    micro:bit V2 メインボード ×1    |        micro:bit シールド ×1         |OLEDディスプレイ ×1 |
+|    micro:bit V2 hoofdboard ×1    |        micro:bit shield ×1         |OLED-display ×1 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-| micro USB ケーブル ×1 |4ピンワイヤー ×1 |電池ケース ×1|
+| micro USB-kabel ×1 |4-pins kabel ×1 |batterijhouder ×1|
 |![Img](./media/AAbattery.png)| | |
-| 単3電池（**自分で用意**）×6| | |
+| AA-batterijen (**zelf mee te nemen**) ×6| | |
 
-#### 3.3.5.4 配線図
+#### 3.3.5.4 Aansluitschema
 
-⚠️ **配線する際は、ワイヤーの色にご注意ください。**
+⚠️ **Let bij het aansluiten op de draadkleur.**
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| OLED display | draadkleur | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| GND | 黒 | G | G |
-| VCC | 赤 | V2 | V |
-| SDA | 青 | 20 | P20 |
-| SCL | 緑 | 19 | P19 |
+| GND | black | G | G |
+| VCC | red | V2 | V |
+| SDA | blue | 20 | P20 |
+| SCL | green | 19 | P19 |
 
 ![Img](./media/couj5.png)
 
-#### 3.3.5.5 コードの流れ
+#### 3.3.5.5 Programmaflow
 
 ![Img](./media/flow-chart-5.png)
 
-#### 3.3.5.6 テストコード
+#### 3.3.5.6 Testcode
 
-⚠️ **if() 条件内のしきい値 900 と 1200 は実際の状況に応じて変更可能であることに注意してください。**
+⚠️ **Let op: de drempels 900 en 1200 in de if()-voorwaarde kunnen worden aangepast op basis van de praktijk.**
 
-**Complete code:**
+**Volledige code:**
 
 ![Img](./media/couj05.png)
 
 ![Img](./media/line1.png)
 
-**簡単な説明:**
+**Korte uitleg:**
 
-① OLEDのピクセルを初期化し、OLEDをクリアします。変数 strength の初期値を0に設定します。
+① Initialiseer OLED-pixels, wis het OLED-scherm. Stel de initiële waarde van de variabele strength in op 0.
 
 ![Img](./media/cou15.png)
 
-② micro:bitが読み取った加速度を strength に代入します。
+② Wijs de door de micro:bit gelezen versnelling toe aan strength.
 
 ![Img](./media/cou16.png)
 
-③ 判定文: if()...else...
+③ Keuzevoorwaarde: if()...else...
 
-検出した加速度が900未満または1200より大きい場合、OLEDに文字列と値を表示し、5×5 LEDマトリクスに ![Img](./media/ab4.png) を表示してスピーカーがアラームを鳴らします。そうでなければ、OLEDや5×5 LEDマトリクスには何も表示されず、スピーカーは鳴りません。
+Wanneer de gedetecteerde acceleratiewaarde kleiner is dan 900 of groter dan 1200, toont het OLED de string en de waarde, en toont de 5×5 LED-matrix ![Img](./media/ab4.png), en klinkt de luidspreker als alarm. Anders tonen het OLED en de 5×5 LED-matrix niets en klinkt de luidspreker niet.
 
 ![Img](./media/cou17.png)
 
-#### 3.3.5.7 テスト結果
+#### 3.3.5.7 Testresultaat
 
 ![Img](./media/4top.png)
 
-配線を行い、micro USB ケーブルで電源を入れた後、外部電源（単3電池6本）を接続して十分な電源供給を確保してください。
+Na het aansluiten en inschakelen via de micro USB-kabel, sluit externe voeding aan (6 AA-batterijen) om voldoende stroomvoorziening te garanderen.
 
-Windows 10 Appでは、単にクリックして Download してください。ブラウザの場合は、“.hex”ファイルをmicro:bitボードに送信します。
+Voor de Windows 10 App, klik gewoon op Download. Voor de browser, stuur het “.hex” bestand naar de micro:bit board.
 
-テストコードをmicro:bitボードにアップロードした後、micro:bitボードを傾けたり軽く振ったりしてください。検出した加速度が900未満または1200より大きいと、OLEDに文字列と値が表示され、5×5 LEDマトリクスに ![Img](./media/ab4.png) が表示され、スピーカーがアラームを鳴らします。そうでなければ、OLEDや5×5 LEDマトリクスには何も表示されず、スピーカーは鳴りません。
+Nadat de testcode naar de micro:bit board is geüpload: kantel of schud de micro:bit board lichtjes. Wanneer de gedetecteerde acceleratiewaarde kleiner is dan 900 of groter dan 1200, toont het OLED de string en de waarde, en toont de 5×5 LED-matrix ![Img](./media/ab4.png), en klinkt de luidspreker als alarm. Anders tonen het OLED en de 5×5 LED-matrix niets en klinkt de luidspreker niet.
 
 ![Img](./media/dongtu-5.gif)
 
-⚠️ **注意: 実験で使用するブロックはこのキットに含まれていません。**
+⚠️ **Opmerking: De bouwstenen in het experiment zijn niet inbegrepen in deze kit.**
 
-<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
+<span style="color: rgb(0, 209, 0);">(**Tip:** Als er geen resultaat wordt waargenomen, druk dan op de resetknop van de micro:bit board.)</span>
 
 ![Img](./media/4bottom.png)

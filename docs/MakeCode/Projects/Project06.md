@@ -1,64 +1,64 @@
-### 3.3.6 雨水モニタリング
+### 3.3.6 Regenwatermonitoring
 
-#### 3.3.6.1 概要
+#### 3.3.6.1 Overzicht
 
 ![Img](./media/top1.png)
 
-水検出センサーが雨を検知すると、micro:bit ボードに信号を送りさまざまな動作をトリガーします。例えば、micro:bit のスピーカーでアラームを鳴らして雨が降っていることを知らせたり、OLED に現在の降水量をリアルタイムで表示したりできます。これは屋外の気象や環境で特に有用で、ユーザーが必要な予防措置を取るのに役立ちます。さらに、屋根や建物の漏水を検知して浸水による被害を防ぐための、水検出センサー、OLED 表示、micro:bit ボードを含む雨水監視システムとしても利用可能です。
+Wanneer de vochtsensor regen detecteert, stuurt deze een signaal naar de micro:bit board om verschillende acties te activeren. Bijvoorbeeld, de micro:bit speaker kan een alarm geven om gebruikers te waarschuwen dat het regent, en de huidige hoeveelheid regen wordt in realtime op de OLED weergegeven. Dit is bijzonder nuttig in buitenomgevingen of weersituaties, waarmee gebruikers noodzakelijke preventieve maatregelen kunnen nemen. Daarnaast kan een regenwaterbewakingssysteem, bestaande uit vochtsensor, OLED-display en micro:bit board, lekkages in daken of gebouwen detecteren om schade door waterinfiltratie te voorkomen.
 
-全体として、さまざまな用途で雨水の存在を検出できる多機能で有効なツールです。
+Al met al is het een multifunctioneel en effectief hulpmiddel dat de aanwezigheid van regenwater in verschillende toepassingen kan detecteren.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.6.2 コンポーネントの知識
+#### 3.3.6.2 Componentkennis
 
 ![Img](./media/2top.png)
 
-**水センサー**
+**Vochtsensor**
 
 ![Img](./media/steam.png)
 
-水センサーは水の存在を検出できるため、通常は雨水検出システムに使用されます。雨水がセンサーの導電パッド（検知領域）に接触すると、開発用ボード（micro:bit など）に信号を送り、さまざまな動作をトリガーします。検知領域に水が多いほど、アナログ値は大きくなります。
+De vochtsensor kan de aanwezigheid van water detecteren en wordt daarom typisch gebruikt in regenwaterdetectiesystemen. Wanneer regenwater in contact komt met het geleidende vlak (detectiegebied) op de sensor, stuurt deze een signaal naar de ontwikkelkaart (micro:bit, enz.) om diverse acties te activeren. Hoe meer water zich in het detectiegebied bevindt, hoe groter de analoge waarde zal zijn.
 
 ![Img](./media/cou41.png)
 
-**回路図：**
+**Schematisch diagram:**
 
 ![Img](./media/couy41.png)
 
-基板上の露出した平行線によって水量を検出します。水が増えるほど多くの配線が接続され、導通の接触面積が増えることで検知領域のピン2の電圧出力が徐々に上昇し、信号端子 S で検出されるアナログ値も大きくなります。水に加えて、空気中の水蒸気も検知できます。
+Hij detecteert de hoeveelheid water door de blootliggende parallelle lijnen op de printplaat. Hoe meer water er is, hoe meer draden met elkaar worden verbonden. Naarmate het contactgebied voor geleiding toeneemt, stijgt de spanninguitgang op pin 2 van het detectiegebied geleidelijk, en wordt er een grotere analoge waarde gedetecteerd op de signaalterminal S. Naast vloeibaar water kan hij ook waterdamp in de lucht detecteren.
 
-**パラメータ：**
+**Parameters:**
 
-- 動作電圧: DC 3.3V~5V
-- 動作電流: (最大)1.5mA@5V
-- 最大消費電力: 0.075W
-- 信号タイプ: アナログ信号
+- Bedrijfsspanning: DC 3.3V~5V
+- Bedrijfsstroom: (Max)1.5mA@5V
+- Maximale vermogen: 0.075W
+- Signaaltype: Analoog signaal
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.6.3 必要な部品
+#### 3.3.6.3 Vereiste componenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|   micro:bit V2 メインボード ×1   |        micro:bit シールド ×1         |OLED ディスプレイ ×1 |
+|   micro:bit V2 hoofdkaart ×1   |        micro:bit uitbreidingsbord ×1         |OLED display ×1 |
 |![Img](./media/steam1.png)|![Img](./media/usb.png) |![Img](./media/4pin.png)|
-| 水センサー ×1 |micro USB ケーブル ×1|4ピンワイヤー ×1 |
+| vochtsensor ×1 |micro USB-kabel ×1|4-pins kabel ×1 |
 |![Img](./media/3pin.png)|![Img](./media/batterycase.png)|![Img](./media/AAbattery.png)|
-|3ピンワイヤー ×1 |電池ホルダー ×1|AA電池(**自前で用意**) ×6|
+|3-pins kabel ×1 |batterijhouder ×1|AA-batterij (**zelf mee te nemen**) ×6|
 
-#### 3.3.6.4 配線図
+#### 3.3.6.4 Bedradingsschema
 
-⚠️ **配線する際は、配線の色に注意してください。**
+⚠️ **Let op de draadkleuren bij het aansluiten.**
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| OLED display | draadkleur | pin van micro:bit shield | pin van micro:bit board |
 | :--: | :--: | :--: | :--: |
 | GND | black | G | G |
 | VCC | red | V2 | V |
 | SDA | blue | 20 | P20 |
 | SCL | green | 19 | P19 |
 
-|steam sensor| wire color | micro:bit shield pin | micro:bit board pin |
+|vochtsensor| draadkleur | pin van micro:bit shield | pin van micro:bit board |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V1 | V |
@@ -66,64 +66,64 @@
 
 ![Img](./media/couj6.png)
 
-#### 3.3.6.5 プログラムの流れ
+#### 3.3.6.5 Code-stroom
 
 ![Img](./media/flow-chart-6.png)
 
-#### 3.3.6.6 テスト用コード
+#### 3.3.6.6 Testcode
 
-⚠️ **“if()...else if()...” 条件の閾値は実際の状況に応じて変更できます。**
+⚠️ **Let op: de drempelwaarde in de “if()...else if()...”-voorwaarde kan worden aangepast aan de werkelijke situatie.**
 
-**Complete code:**
+**Volledige code:**
 
 ![Img](./media/couj06.png)
 
 ![Img](./media/line1.png)
 
-**簡単な説明：**
+**Korte uitleg:**
 
-① OLED のピクセルを初期化し、OLED をクリアします。変数 rain の初期値を 0 に設定し、5×5 LED マトリックスに ![Img](./media/ab3.png) を表示します。
+① Initialiseer de OLED-pixels, wis de OLED. Stel de initiële waarde van variabele rain in op 0, en de 5×5 LED-matrix toont ![Img](./media/ab3.png).
 
 ![Img](./media/cou18.png)
 
-② 水センサーで読み取った降水量を変数 rain に代入し、OLED に 1 行で降水量を表示します。
+② Wijs de door de vochtsensor uitgelezen regenhoeveelheid toe aan rain, en de OLED toont de regenhoeveelheid op één regel.
 
 ![Img](./media/cou19.png)
 
-③ 判定文: if()...else if()...else...
+③ Beslissingsverklaring: if()...else if()...else...
 
-検出された降水量が 15% より大きく 60% 未満の場合、5×5 LED マトリックスは ![Img](./media/ab2.png) を表示し、スピーカーは警告として C3 フラット音を再生します。
+Wanneer de gedetecteerde regenhoeveelheid groter is dan 15% maar kleiner dan 60%, toont de 5×5 LED-matrix ![Img](./media/ab2.png) en speelt de speaker een C3 flat-toon als waarschuwing.
 
 ![Img](./media/cou20.png)
 
-検出された降水量が 60% 以上の場合、5×5 LED マトリックスは ![Img](./media/ab5.png) を表示し、スピーカーは警告として B5 シャープ音を再生します。
+Als de gedetecteerde regenhoeveelheid groter dan of gelijk aan 60% is, toont de 5×5 LED-matrix ![Img](./media/ab5.png), en speelt de speaker een B5 sharp-toon als waarschuwing.
 
 ![Img](./media/cou21.png)
 
-それ以外の場合、5×5 LED は ![Img](./media/ab3.png) を表示し、スピーカーは無音です。
+Anders toont de 5×5 LED ![Img](./media/ab3.png) en blijft de speaker stil.
 
 ![Img](./media/cou22.png)
 
-④ 1000ms（1秒）遅延します。
+④ Pauze 1000ms (1 s).
 
 ![Img](./media/cou05.png)
 
-#### 3.3.6.7 テスト結果
+#### 3.3.6.7 Testresultaat
 
 ![Img](./media/4top.png)
 
-配線を行い、micro USB ケーブルで電源を入れた後、外部電源（単三電池 6 本）を接続して十分な電力供給を確保してください。
+Na het aansluiten en inschakelen via de micro USB-kabel, sluit extra voeding aan (6 AA-batterijen) om voldoende stroomvoorziening te garanderen.
 
-Windows 10 用アプリでは、ダウンロードをクリックするだけです。ブラウザの場合は、“.hex” ファイルを micro:bit ボードに送ってください。
+Voor de Windows 10 App klik gewoon op Download. Voor de browser, stuur het “.hex” bestand naar het micro:bit board.
 
-テストコードを micro:bit ボードにアップロードすると、OLED に検出された降水量がリアルタイムで表示されます。(**<span style="color: rgb(255, 76, 65);">例：濡らした手で水センサーの検知領域に触れて雨をシミュレートしてください</span>**)
+Na het uploaden van de testcode naar het micro:bit board, toont de OLED de gedetecteerde regenhoeveelheid in real time.(**<span style="color: rgb(255, 76, 65);">Bijvoorbeeld: gebruik een vochtige hand om het detectiegebied van de vochtsensor aan te raken om regenval te simuleren</span>**)
 
-検出された降水量が 15% より大きく 60% 未満の場合、5×5 LED マトリックスは ![Img](./media/ab2.png) を表示し、スピーカーは警告として C3 フラット音を再生します。検出された降水量が 60% 以上の場合、5×5 LED マトリックスは ![Img](./media/ab5.png) を表示し、スピーカーは警告として B5 シャープ音を再生します。降水量が 15% 未満の場合は、5×5 LED は ![Img](./media/ab3.png) を表示し、スピーカーは無音になります。
+Wanneer de gedetecteerde regenhoeveelheid groter is dan 15% maar kleiner dan 60%, toont de 5×5 LED-matrix ![Img](./media/ab2.png) en speelt de speaker een C3 flat-toon als waarschuwing. Als de gedetecteerde regenhoeveelheid groter dan of gelijk aan 60% is, toont de 5×5 LED-matrix ![Img](./media/ab5.png), en speelt de speaker een B5 sharp-toon als waarschuwing. Anders, wanneer de gedetecteerde regenhoeveelheid minder is dan 15%, toont de 5×5 LED ![Img](./media/ab3.png) en blijft de speaker stil.
 
 ![Img](./media/dongtu-6.gif)
 
-⚠️ **注意：実験で使われているブロック（building blocks）はこのキットには含まれていません。**
+⚠️ **Opmerking: De bouwstenen in het experiment zijn niet inbegrepen in deze set.**
 
-<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
+<span style="color: rgb(0, 209, 0);">(**Tip:** Als er geen resultaat wordt waargenomen, druk dan op de resetknop van het micro:bit board.)</span>
 
 ![Img](./media/4bottom.png)

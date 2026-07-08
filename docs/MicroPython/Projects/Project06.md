@@ -1,84 +1,84 @@
-### 4.3.6 雨水モニタリング
+### 4.3.6 Regenwatermonitoring
 
-#### 4.3.6.1 概要
+#### 4.3.6.1 Overzicht
 
 ![Img](./media/top1.png)
 
-スチームセンサーが雨を検知すると、micro:bit ボードに信号を送ってさまざまな動作をトリガーします。例えば、micro:bit のスピーカーがアラームを鳴らして雨を知らせたり、現在の降雨量を OLED にリアルタイム表示したりします。これは屋外の天候や環境で特に有用で、利用者が必要な予防措置を取るのに役立ちます。さらに、スチームセンサー、OLEDディスプレイ、micro:bit ボードを含む雨水監視システムは、屋根や建物の漏水を検知して水の侵入による被害を防ぐことができます。
+Wanneer de vochtsensor regen detecteert, stuurt deze een signaal naar de micro:bit-board om diverse acties te activeren. Bijvoorbeeld kan de micro:bit-speaker een alarm afgeven om gebruikers te waarschuwen dat het regent, en de huidige hoeveelheid regen wordt in real-time op de OLED weergegeven. Dit is bijzonder nuttig in buitenomgevingen of weersituaties, waardoor gebruikers de nodige preventieve maatregelen kunnen nemen. Daarnaast kan een regenwatermonitoringsysteem, bestaande uit vochtsensor, OLED-display en micro:bit-board, lekkages in daken of gebouwen detecteren om schade door waterintrusie te voorkomen.
 
-全体として、さまざまな用途で雨水の存在を検知できる多機能で効果的なツールです。
+Kortom, het is een multifunctioneel en effectief hulpmiddel dat de aanwezigheid van regenwater in verschillende toepassingen kan detecteren.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.6.2 コンポーネントの知識
+#### 4.3.6.2 Componentkennis
 
 ![Img](./media/2top.png)
 
-**水検出センサー**
+**Vochtsensor**
 
 ![Img](./media/steam.png)
 
-このスチームセンサーは水の存在を検知できるため、通常は雨水検知システムに使用されます。雨水がセンサーの導電パッド（検出領域）に接触すると、開発ボード（micro:bit など）に信号を送り、さまざまな動作をトリガーします。検出領域に水が多いほど、アナログ値は大きくなります。
+De vochtsensor kan de aanwezigheid van water detecteren en wordt daarom doorgaans gebruikt in regenwater-detectiesystemen. Wanneer regenwater in contact komt met het geleidende pad (detectiegebied) op de sensor, zal deze een signaal naar de ontwikkelkaart (micro:bit, enz.) sturen om diverse acties te activeren. Hoe meer water zich op het detectiegebied bevindt, hoe hoger de analoge waarde zal zijn.
 
 ![Img](./media/cou41.png)
 
-**回路図：**
+**Schema:**
 
 ![Img](./media/couy41.png)
 
-基板上の露出した平行線によって水の量を検出します。水が多いほど接続される配線が増え、導通の接触面積が増えるため、検出領域のピン2での電圧出力が徐々に上昇し、信号端子 S で検出されるアナログ値が大きくなります。水以外に空気中の水蒸気も検出できます。
+Hij detecteert de hoeveelheid water door de blootgestelde parallelle lijntjes op de printplaat. Hoe meer water er is, hoe meer draadjes met elkaar verbonden raken. Naarmate het contactoppervlak voor geleiding toeneemt, zal de spanningsuitgang op pin 2 van het detectiegebied geleidelijk stijgen, en zal de analoge waarde die op het signaalklem S wordt gedetecteerd groter zijn. Naast water kan hij ook waterdamp in de lucht detecteren.
 
-**パラメータ：**
+**Parameters:**
 
-- 動作電圧: DC 3.3V~5V
-- 動作電流: (Max)1.5mA@5V
-- 最大消費電力: 0.075W
-- 信号タイプ: アナログ信号
+- Bedrijfsspanning: DC 3.3V~5V
+- Bedrijfsstroom: (Max)1.5mA@5V
+- Maximaal vermogen: 0.075W
+- Signaaltype: Analoog signaal
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.6.3 必要なコンポーネント
+#### 4.3.6.3 Vereiste componenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|   micro:bit V2 main board ×1   |        micro:bit shield ×1         |           OLED display ×1           |
+|   micro:bit V2 hoofdkaart ×1   |        micro:bit shield ×1         |           OLED-display ×1           |
 |![Img](./media/steam1.png)|![Img](./media/usb.png) |![Img](./media/4pin.png)|
-|        steam sensor ×1         |         micro USB cable ×1         | 4 pin wire ×1 |
+|        vochtsensor ×1         |         micro USB-kabel ×1         | 4-pins kabel ×1 |
 |![Img](./media/3pin.png)|![Img](./media/batterycase.png)|![Img](./media/AAbattery.png)|
-|         3 pin wire ×1          |         battery holder ×1          |  AA battery(**自分で用意**) ×6   |
+|         3-pins kabel ×1          |         batterijhouder ×1          |  AA-batterijen(**zelf voorbereiden**) ×6   |
 
-#### 4.3.6.4 配線図
+#### 4.3.6.4 Aansluitschema
 
-⚠️ **配線する際は、ワイヤーの色にご注意ください。**
+⚠️ **Let bij het aansluiten op de kleur van de draden.**
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| OLED display | draadkleur | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
-|     GND      |   black    |          G           |          G          |
-|     VCC      |    red     |          V2          |          V          |
-|     SDA      |    blue    |          20          |         P20         |
-|     SCL      |   green    |          19          |         P19         |
+|     GND      |   zwart    |          G           |          G          |
+|     VCC      |    rood    |          V2          |          V          |
+|     SDA      |    blauw   |          20          |         P20         |
+|     SCL      |   groen    |          19          |         P19         |
 
-| steam sensor | wire color | micro:bit shield pin | micro:bit board pin |
+| vochtsensor | draadkleur | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
-|      G       |   black    |          G           |          G          |
-|      V       |    red     |          V1          |          V          |
-|      S       |   yellow   |          1           |         P1          |
+|      G       |   zwart    |          G           |          G          |
+|      V       |    rood    |          V1          |          V          |
+|      S       |   geel     |          1           |         P1          |
 
 ![Img](./media/couj6.png)
 
-#### 4.3.6.5 コードフロー
+#### 4.3.6.5 Programmastroom
 
 ![Img](./media/flow-chart-06.png)
 
-#### 4.3.6.6 テスト用コード
+#### 4.3.6.6 Testcode
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: コードを Microbit ボードにダウンロードする前に、ライブラリファイル “oled_ssd1306\.py” をインポートしてください。詳しくは </span>** “[MUでのライブラリのインポート](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: Voordat je de code naar de Microbit-board downloadt, importeer het bibliotheekbestand “oled_ssd1306\.py” volgens </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Tip 2: “if()...elif()...” の閾値は実際の状況に応じて変更できます。**
+⚠️ **Tip 2: De drempelwaarden in de “if()...elif()...” voorwaarden kunnen gewijzigd worden op basis van de werkelijke situatie.**
 
-**完成コード:**
+**Volledige code:**
 
 ```Python
 '''
@@ -92,11 +92,11 @@ from oled_ssd1306 import *
 import math
 import music
 
-# OLEDを初期化
+# Initialize OLED
 initialize()
 clear_oled()
 
-# 設定パラメータ
+# Configuration parameters
 RAIN_PIN = pin1
 WET_VALUE = 1023
 DRY_VALUE = 0
@@ -128,7 +128,7 @@ def display_rain_info():
     percentage, raw_value = get_rain_percentage()
     level_text, level = get_rain_level(percentage)
 
-    # OLEDに表示
+    # Display on OLED
     clear_oled()
     add_text(0, 0, "Rainfall Monitor")
     add_text(0, 1, "Analog: {}".format(raw_value))
@@ -142,30 +142,30 @@ def display_rain_info():
 while True:
     percentage, status = display_rain_info()
 
-    # LEDマトリクスに表示し、スピーカーで異なる音を鳴らす
+    # Display on the LED matrix and speaker plays different tones
     if percentage >= 10 and percentage < 20:
-        display.show(Image("00000:00000:00900:00000:00000"))  # 点
-        music.play("C3:1")  # スピーカーがC3音を再生
+        display.show(Image("00000:00000:00900:00000:00000"))  # dot
+        music.play("C3:1")  # speaker plays C3 tone
     elif percentage >= 20 and percentage < 40:
-        display.show(Image("00000:00900:09990:00900:00000"))  # 小さな円
-        music.play("C4:1")  # スピーカーがC4音を再生
+        display.show(Image("00000:00900:09990:00900:00000"))  # small circle
+        music.play("C4:1")  # speaker plays C4 tone
     elif percentage >= 40 and percentage < 60:
-        display.show(Image("00900:09990:99999:09990:00900"))  # 中くらいの円
-        music.play("C5:1")  # スピーカーがC5音を再生
+        display.show(Image("00900:09990:99999:09990:00900"))  # middle circle
+        music.play("C5:1")  # speaker plays C5 tone
     elif percentage >= 60:
-        display.show(Image("09990:90009:90009:90009:09990"))  # 大きな円
-        music.play("B5:1")  # スピーカーがB5音を再生
+        display.show(Image("09990:90009:90009:90009:09990"))  # large circle
+        music.play("B5:1")  # speaker plays B5 tone
     else:
-        display.show(Image("00000:00000:00000:00000:00000"))  # パターンを表示しない
-        music.reset()  # 音を停止
-    sleep(1000)  # 毎秒更新
+        display.show(Image("00000:00000:00000:00000:00000"))  # do not display any patterns
+        music.reset()  # no tone
+    sleep(1000)  # Update every second
 ```
 
 ![Img](./media/line1.png)
 
-**簡単な説明:**
+**Korte uitleg:**
 
-① microbit、oled_ssd1306、music、math のライブラリをインポートします。
+① Importeer de bibliotheken microbit, oled_ssd1306, music en math.
 
 ```Python
 from microbit import *
@@ -174,14 +174,14 @@ import music
 import math
 ```
 
-② OLED の初期化とクリアを行います。
+② Initialiseer de OLED-pixels en maak de OLED leeg.
 
 ```Python
-initialize()  # OLEDを初期化
-clear_oled()  # OLEDをクリア
+initialize()  # initialize oled
+clear_oled()  # clear oled
 ```
 
-③ スチームセンサーのピン、最大値・最小値の変数を初期化します。
+③ Initialiseer de pin- en maximale/minimale waardevariabelen van de vochtsensor.
 
 ```Python
 RAIN_PIN = pin1
@@ -189,7 +189,7 @@ WET_VALUE = 1023
 DRY_VALUE = 0
 ```
 
-④ 任意の数値レンジを別のレンジにマッピングする map サブ関数を定義します。
+④ Definieer een map-subfunctie (om een getallenbereik lineair naar een ander bereik te mappen).
 
 ```Python
 def map_value(value, in_min, in_max, out_min, out_max):
@@ -199,7 +199,7 @@ def map_value(value, in_min, in_max, out_min, out_max):
     return (value - in_min) * (out_max - out_min) // (in_max - in_min) + out_min
 ```
 
-⑤ 雨量の割合（強度）を取得するサブ関数を定義します。
+⑤ Definieer een subfunctie om de intensiteit van de regenhoeveelheid te verkrijgen.
 
 ```Python
 def get_rain_percentage():
@@ -208,7 +208,7 @@ def get_rain_percentage():
     return max(0, min(100, percentage)), raw_value 
 ```
 
-⑥ 雨量のレベルを取得するサブ関数を定義します。
+⑥ Definieer een subfunctie om het niveau van de regenhoeveelheid te verkrijgen.
 
 ```Python
 def get_rain_level(percentage):
@@ -224,14 +224,14 @@ def get_rain_level(percentage):
         return "hydrops", 4
 ```
 
-⑦ OLED に雨量情報を表示するサブ関数を定義します。
+⑦ Definieer een subfunctie om informatie over de regenhoeveelheid op de OLED weer te geven.
 
 ```Python
 def display_rain_info():
     percentage, raw_value = get_rain_percentage()
     level_text, level = get_rain_level(percentage)
 
-    # OLEDに表示
+    # Display on OLED
     clear_oled()
     add_text(0, 0, "Rainfall Monitor")
     add_text(0, 1, "Analog:: {}".format(raw_value))
@@ -243,87 +243,87 @@ def display_rain_info():
     return percentage, level_text
 ```
 
-⑧ OLED の表示内容を percentage と status の変数に代入します。
+⑧ Ken de waarden van de OLED toe aan de variabelen percentage en status.
 
 ```Python
 percentage, status = display_rain_info()
 ```
 
-⑨ 判定文: if()...elif()...elif()...elif()...else...
+⑨ Beslissingsstructuur: if()...elif()...elif()...elif()...else...
 
-検出された雨量が 10% 以上 20% 未満の場合、5×5 LED マトリクスは ![Img](./media/ab7.png) を表示し、スピーカーは警告として C3 音を再生します。
+Wanneer de gedetecteerde regenhoeveelheid groter dan of gelijk aan 10% maar kleiner dan 20% is, toont de 5×5 LED-matrix ![Img](./media/ab7.png) en speelt de speaker de C3-toon als waarschuwing.
 
 ```Pytho
 if percentage >= 10 and percentage < 20:
-    display.show(Image("00000:00000:00900:00000:00000"))  # 点
-    music.play("C3:1")  # スピーカーがC3音を再生
+    display.show(Image("00000:00000:00900:00000:00000"))  # dot
+    music.play("C3:1")  # speaker plays C3 tone
 ```
 
-検出された雨量が 20% 以上 40% 未満の場合、5×5 LED マトリクスは ![Img](./media/ab8.png) を表示し、スピーカーは警告として C4 音を再生します。
+Als de gedetecteerde regenhoeveelheid groter dan of gelijk aan 20% maar kleiner dan 40% is, toont de 5×5 LED-matrix ![Img](./media/ab8.png) en speelt de speaker de C4-toon als waarschuwing.
 
 ```Python
 elif percentage >= 20 and percentage < 40:
-    display.show(Image("00000:00900:09990:00900:00000"))  # 小さな円
-    music.play("C4:1")  # スピーカーがC4音を再生
+    display.show(Image("00000:00900:09990:00900:00000"))  # small circle
+    music.play("C4:1")  # speaker plays C4 tone
 ```
 
-検出された雨量が 40% 以上 60% 未満の場合、5×5 LED マトリクスは ![Img](./media/ab9.png) を表示し、スピーカーは警告として C5 音を再生します。
+Als de gedetecteerde regenhoeveelheid groter dan of gelijk aan 40% maar kleiner dan 60% is, toont de 5×5 LED-matrix ![Img](./media/ab9.png), en speelt de speaker de C5-toon als waarschuwing.
 
 ```Python
 elif percentage >= 40 and percentage < 60:
-    display.show(Image("00900:09990:99999:09990:00900"))  # 中くらいの円
-    music.play("C5:1")  # スピーカーがC5音を再生
+    display.show(Image("00900:09990:99999:09990:00900"))  # middle circle
+    music.play("C5:1")  # speaker plays C5 tone
 ```
 
-検出された雨量が 60% 以上の場合、5×5 LED マトリクスは ![Img](./media/ab10.png) を表示し、スピーカーは警告として B5 音を再生します。
+Als de gedetecteerde regenhoeveelheid groter dan of gelijk aan 60% is, toont de 5×5 LED-matrix ![Img](./media/ab10.png), en speelt de speaker de B5-toon als waarschuwing.
 
 ```Python
 elif percentage >= 60:
-    display.show(Image("09990:90009:90009:90009:09990"))  # 大きな円
-    music.play("B5:1")  # スピーカーがB5音を再生
+    display.show(Image("09990:90009:90009:90009:09990"))  # large circle
+    music.play("B5:1")  # speaker plays B5 tone
 ```
 
-それ以外の場合、5×5 LED は何も表示せず、スピーカーは無音になります。
+Anders toont de 5×5 LED niets en blijft de speaker stil.
 
 ```Python
-display.show(Image("00000:00000:00000:00000:00000"))  # パターンを表示しない
-music.reset()  # 音を停止
+display.show(Image("00000:00000:00000:00000:00000"))  # do not display any patterns
+music.reset()  # no tone
 ```
 
-④ 1000ms（1秒）待機します。
+④ Pauze 1000ms (1s).
 
 ```Python
-sleep(1000)  # 毎秒更新
+sleep(1000)  # Update every second
 ```
 
-#### 4.3.6.7 テスト結果
+#### 4.3.6.7 Testresultaat
 
 ![Img](./media/4top.png)
 
-配線して micro USB ケーブルで電源を入れた後、外部電源（6本の AA 電池）を接続して十分な電力供給を確保し、 “<span style="color: rgb(255, 76, 65);">Flash</span>” をクリックしてコードを micro:bit ボードにダウンロードします。
+Na het aansluiten en inschakelen via de micro USB-kabel, sluit een externe voeding aan (6 AA-batterijen) om een voldoende stroomvoorziening te garanderen, en klik op “<span style="color: rgb(255, 76, 65);">Flash</span>” om de code naar de micro:bit-board te downloaden.
 
 ![Img](./media/A128.png)
 
-テストコードをアップロードした後、micro:bit の背面にあるリセットボタンを押します。
+Na het uploaden van de testcode, druk op de resetknop aan de achterkant van de micro:bit.
 
 ![Img](./media/A455.png)
 
-OLED には検出された雨量がリアルタイムで表示されます。（**<span style="color: rgb(255, 76, 65);">例：濡れた手でスチームセンサーの検出領域に触れて雨が降っている状態をシミュレートする</span>**）。
+De OLED toont in real-time de gedetecteerde regenhoeveelheid. (**<span style="color: rgb(255, 76, 65);">Bijvoorbeeld: gebruik een vochtige hand om het detectiegebied van de vochtsensor aan te raken om regen na te bootsen</span>**).
 
-検出された雨量が 10% 以上 20% 未満の場合、5×5 LED マトリクスは ![Img](./media/ab7.png) を表示し、スピーカーは警告として C3 音を再生します。
+Als de gedetecteerde regenhoeveelheid groter dan of gelijk aan 10% maar kleiner dan 20% is, toont de 5×5 LED-matrix ![Img](./media/ab7.png) en speelt de speaker de C3-toon als waarschuwing.
 
-検出された雨量が 20% 以上 40% 未満の場合、5×5 LED マトリクスは ![Img](./media/ab8.png) を表示し、スピーカーは警告として C4 音を再生します。
+Als de gedetecteerde regenhoeveelheid groter dan of gelijk aan 20% maar kleiner dan 40% is, toont de 5×5 LED-matrix ![Img](./media/ab8.png) en speelt de speaker de C4-toon als waarschuwing.
 
-検出された雨量が 40% 以上 60% 未満の場合、5×5 LED マトリクスは ![Img](./media/ab9.png) を表示し、スピーカーは警告として C5 音を再生します。
+Als de gedetecteerde regenhoeveelheid groter dan of gelijk aan 40% maar kleiner dan 60% is, toont de 5×5 LED-matrix ![Img](./media/ab9.png), en speelt de speaker de C5-toon als waarschuwing.
 
-検出された雨量が 60% 以上の場合、5×5 LED マトリクスは ![Img](./media/ab10.png) を表示し、スピーカーは警告として B5 音を再生します。
+Als de gedetecteerde regenhoeveelheid groter dan of gelijk aan 60% is, toont de 5×5 LED-matrix ![Img](./media/ab10.png), en speelt de speaker de B5-toon als waarschuwing.
 
-検出された雨量が 10% 未満の場合、5×5 LED は何も表示せず、スピーカーは無音になります。
+Als de gedetecteerde regenhoeveelheid minder dan 10% is, toont de 5×5 LED niets en blijft de speaker stil.
 
 ![Img](./media/dongtu-06.gif)
 
-⚠️ **注意: 実験で使用しているブロック類はこのキットに含まれていません。**
+⚠️ **Opmerking: De bouwsteentjes in het experiment zijn niet inbegrepen in dit kit.**
 
-<span style="color: rgb(0, 209, 0);">（**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。）</span>
+<span style="color: rgb(0, 209, 0);">(**Tip:** Als er geen resultaat wordt waargenomen, druk dan op de resetknop van de micro:bit-board.)</span>
 
 ![Img](./media/4bottom.png)

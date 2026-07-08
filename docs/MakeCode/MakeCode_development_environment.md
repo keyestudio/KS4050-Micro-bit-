@@ -1,237 +1,237 @@
-## 3.2.1 About MakeCode
+## 3.2.1 Over MakeCode
 
-⚠️ **以下の手順は Windows システム（Google Chrome または Microsoft Edge ブラウザ）向けに適用されますが、他のシステムを使用している場合の参考にもなります。**
+⚠️ **De volgende instructies gelden voor het Windows-systeem (in Google Chrome of Microsoft Edge-browser), maar kunnen ook als referentie dienen als u een ander systeem gebruikt.**
 
-**MakeCode プログラミング：**
+**MakeCode-programmering:**
 
-オンライン版 Makecode を開きます: [https://makecode.microbit.org/](https://makecode.microbit.org/)
+Open de online versie van MakeCode: [https://makecode.microbit.org/](https://makecode.microbit.org/)
 
 MakeCode:
 
 ![Img](./media/A637.png)
 
-コード編集領域には常に 2 つのブロック「**on start**」と「**forever**」があります。**電源投入／リセット後、“on start” の中のコードは一度だけ実行され、“forever” の中のコードはループして実行されます。**
+In het codebewerkingsgebied staan altijd twee blokken, “**on start**” en “**forever**”. **Na inschakelen/resetten wordt de code in “on start” één keer uitgevoerd, terwijl die in “forever” in een lus wordt uitgevoerd.**
 
-「**JS JavaScript**」をクリックして JavaScript 言語を確認します。
+Klik op “**JS JavaScript**” om JavaScript te bekijken.
 
 ![Img](./media/A754.png)
 
-矢印をクリックして「**Python**」言語に切り替えます。
+Klik op de pijl om over te schakelen naar de **Python**-taal.
 
 ![Img](./media/A814.png)
 
-**インターフェイスの言語を選択：**
+**Selecteer de taal van de interface:**
 
 ![Img](./media/Animation-3.gif)
 
-詳細手順：
+Gedetailleerde stappen:
 
-(1) settings をクリック：
+(1) Klik op instellingen:
 
 ![Img](./media/A301.png)
 
-(2) 「Language」をクリック：
+(2) Klik op “Taal”:
 
 ![Img](./media/A302.png)
 
-(3) 自分の使いやすい言語を選択します。ここでは「English」に設定します。
+(3) Kies een taal waarmee u vertrouwd bent. Hier stellen we het in op “English”.
 
 ![Img](./media/A303.png)
 
-## 3.2.2 MakeCode Extensions
+## 3.2.2 MakeCode-extensies
 
-### 3.2.2.1 Add an Extension
+### 3.2.2.1 Een extensie toevoegen
 
-⚠️ **各プロジェクトの hexadecimal コードファイル（.hex）を提供しています。これを直接 MakeCode にインポートするか、コードブロックを手動で作成してください。手動で作成する場合はライブラリファイルを追加する必要があります。**
+⚠️ **We leveren hexadecimale codebestanden (.hex) van elk project. U kunt er direct een importeren in MakeCode of de codeblokken handmatig opbouwen. Voor die laatste methode moeten bibliotheekbestanden worden toegevoegd.**
 
-⚠️ **<span style="color: rgb(255, 76, 65);">注意：</span>** 拡張機能ページで次のリンクを検索してください: `https://github.com/keyestudio/pxt-environment-kit-master`
+⚠️ **<span style="color: rgb(255, 76, 65);">Opmerking:</span>** Zoek deze link op de extensiepagina: `https://github.com/keyestudio/pxt-environment-kit-master`
 
 ![Img](./media/Animation-4.gif)
 
-詳細手順：
+Gedetailleerde stappen:
 
-1\. MakeCode を開き、![Img](./media/A806.png)(settings) をクリックして「**Extensions**」に入ります。
+1\. Open MakeCode en klik op ![Img](./media/A806.png) (instellingen) om “**Extensies**” te openen.
 
 ![Img](./media/A842.png)
 
-または、**Advanced** の上にある「**Extensions**」をクリックします。
+Of klik op “**Extensies**” boven **Geavanceerd**.
 
 ![Img](./media/A900.png)
 
-2\. 読み込みたい拡張機能のキーワードまたは GitHub リンクを検索します。
+2\. Zoek naar trefwoorden of de GitHub-link van de extensie die u wilt laden.
 
 ![Img](./media/A909.png)
 
-3\. ここでは `https://github.com/keyestudio/pxt-environment-kit-master` を検索します。![Img](./media/A3257.png) をクリックすると「**Environment-and-Science**」が表示されます。
+3\. Zoek hier naar: `https://github.com/keyestudio/pxt-environment-kit-master`. Klik op ![Img](./media/A3257.png) en u ziet “**Environment-and-Science**”
 
 ![Img](./media/A306.png)
 
-4\. 読み込みます。
+4\. Laad deze. 
 
 ![Img](./media/A3316.png)
 
-5\. 読み込まれました：
+5\. Geladen:
 
 ![Img](./media/A335.png)
 
-### 3.2.2.2 Update/Delete Extensions
+### 3.2.2.2 Extensies bijwerken/verwijderen
 
-⚠️ **通常は拡張機能を追加した後に削除する必要はありません。以下は不要な拡張機能を削除する方法を学ぶための手順です。**
+⚠️ **Onder normale omstandigheden hoeft u, nadat extensies zijn toegevoegd, ze niet te verwijderen. Het volgende gedeelte is alleen om te leren hoe u onnodige extensies kunt verwijderen.**
 
 ![Img](./media/Animation-4.gif)
 
-詳細手順：
+Gedetailleerde stap:
 
-1\. 「**JavaScript**」をクリックしてテキストコードに切り替えます。
+1\. Klik op “**JavaScript**” om over te schakelen naar tekstcode.
 
 ![Img](./media/A724.png)
 
-2\. 「**Explorer**」をクリックします。
+2\. Klik op “**Explorer**”.
 
 ![Img](./media/A749.png)
 
-3\. 「**Environment-and-Science**」を見つけ、![Img](./media/A813.png) をクリックして削除します。
+3\. Zoek “**Environment-and-Science**” en klik op ![Img](./media/A813.png) om deze te verwijderen.
 
 ![Img](./media/A824.png)
 
-4\. 「**Remove it**」。
+4\. “**Remove it**”.
 
 ![Img](./media/A727.png)
 
-## 3.2.3 MakeCode Code Download
+## 3.2.3 MakeCode-code downloaden
 
-### 3.2.3.1 Import Code
+### 3.2.3.1 Code importeren
 
-ここでは「**heartbeat**」プロジェクトを例に、MakeCode へコードをインポートする方法を紹介します。
+Hier gebruiken we het project "**heartbeat**" als voorbeeld om uit te leggen hoe u code naar MakeCode importeert.
 
 ![Img](./media/Animation-2.gif)
 
-詳細手順：
+Gedetailleerde stappen:
 
-1\. USB ケーブルでボードをコンピュータに接続します。
+1\. Verbind de micro:bit met de computer via de USB-kabel.
 
 ![Img](./media/A800.png)
 
-ボード裏面の赤い LED が点灯していれば電源が供給されています。コンピュータが USB ケーブルを通じてメインボードと通信すると、黄の LED が点滅します。
+Als de rode LED aan de achterkant van het board brandt, betekent dit dat het board van stroom wordt voorzien. Wanneer uw computer via de USB-kabel met de hoofdboard communiceert, knippert de gele LED. 
 
-その後、micro:bit ボードはコンピュータ上で「MICROBIT」というドライブとして表示されます。これは下図のような通常の USB ディスクではないことに注意してください。
+Vervolgens verschijnt de micro:bit op uw computer als een schijf met de naam “MICROBIT”. Houd er rekening mee dat het geen gewone USB-schijf is, zoals hieronder weergegeven.
 
 ![Img](./media/A849.png)
 
-2\. Web 版の MakeCode または Windows 10 アプリを開いてプログラミングし、「**Import**」をクリックします。
+2\. Open de webversie van MakeCode of de Windows 10-app om te programmeren, en klik op “**Import**”.
 
 ![Img](./media/A956.png)
 
-3\. 「**Import File...**」
+3\. “**Import File...**”
 
 ![Img](./media/A042.png)
 
-4\. 「**Choose File**」。
+4\. “**Choose File**”.
 
 ![Img](./media/A06.png)
 
-5\. 開きたいコードファイルを選択します。ここでは「**heartbeat.hex**」を選びます。
+5\. Kies het codebestand dat u wilt openen. Hier kiezen we “**heartbeat.hex**”.
 
 ![Img](./media/A28.png)
 
-6\. 「**Go ahead √**」で MakeCode にインポートします。
+6\. Klik op “**Go ahead √**” om het in MakeCode te importeren.
 
 ![Img](./media/A149.png)
 
-また、ファイルを直接 MakeCode にドラッグすることもできます。
+Daarnaast kunt u het bestand ook direct naar MakeCode slepen.
 
 ![Img](./media/A202.png)
 
-7\. インポートされました：
+7\. Geïmporteerd:
 
 ![Img](./media/A217.png)
 
-### 3.2.3.2 Download Code (WebUSB)
+### 3.2.3.2 Code downloaden (WebUSB)
 
-Google Chrome / Microsoft Edge の WebUSB が有効になっている場合、オンラインページから直接 micro USB ハードウェアデバイスにアクセスできます。したがって、「**Download**」をクリックするだけでコードを micro:bit ボードにダウンロードできます。
+Als WebUSB in **Google Chrome**/**Microsoft Edge** is ingeschakeld, kunt u rechtstreeks toegang krijgen tot uw micro-USB-hardwareapparaat via de online webpagina. U kunt daarom gewoon op “**Download**” klikken om de code naar de micro:bit te downloaden.
 
 ![Img](./media/Animation.gif)
 
-詳細手順：
+Gedetailleerde stappen:
 
-#### 3.2.3.2.1 Devices Pairing
+#### 3.2.3.2.1 Apparaten koppelen
 
-1\. USB ケーブルでボードをコンピュータに接続します。
+1\. Verbind de micro:bit met de computer via de USB-kabel.
 
 ![Img](./media/A951.png)
 
-2\. 「**...**」をクリックして「**Connect device**」を選びます。
+2\. Klik op “**...**” en op “**Connect device**”.
 
 ![Img](./media/A028.png)
 
-3\. 「**Next**」。
+3\. “**Next**”.
 
 ![Img](./media/A046.png)
 
-4\. 「**Pair**」。
+4\. “**Pair**”.
 
 ![Img](./media/A104.png)
 
-5\. 対応する「**device**」を選択して「**Connect**」。
+5\. Selecteer het overeenkomstige “**device**” en klik op “**Connect**”.
 
 ![Img](./media/A127.png)
 
-6\. 「**Done**」。
+6\. “**Done**”.
 
 ![Img](./media/A144.png)
 
-#### 3.2.3.2.2 Download Program
+#### 3.2.3.2.2 Programma downloaden
 
-接続後、「**Download**」をクリックします。![Img](./media/A212.png) すると ![Img](./media/A220.png) に変わります。
+Na verbinding klikt u op “**Download**”![Img](./media/A212.png) en dit verandert in ![Img](./media/A220.png).
 
 ![Img](./media/A232.png)
 
-⚠️ **注意：**
+⚠️ **LET OP:**
 
-選択できるデバイスが表示されない場合は、次のリンクのトラブルシューティングを参照してください：
+Als er geen apparaat is om uit te kiezen, raadpleeg dan de volgende link voor het oplossen van problemen:
 
 [https://makecode.microbit.org/device/usb/webusb/troubleshoot](https://makecode.microbit.org/device/usb/webusb/troubleshoot)
 
-micro:bit ボードのファームウェアを更新する必要がある場合は、次を参照してください：
+Als uw micro:bit board zijn firmware moet bijwerken, raadpleeg dan:
 
 [https://microbit.org/guide/firmware/](https://microbit.org/guide/firmware/)
 
-### 3.2.3.3 Download Code (non-WebUSB)
+### 3.2.3.3 Code downloaden (niet-WebUSB)
 
-1\. USB ケーブルでボードをコンピュータに接続します。
+1\. Verbind de micro:bit met de computer via de USB-kabel.
 
 ![Img](./media/A800.png)
 
-ボード裏面の赤い LED が点灯していれば電源が供給されています。コンピュータが USB ケーブルを通じてメインボードと通信すると、黄の LED が点滅します。
+Als de rode LED aan de achterkant van het board brandt, betekent dit dat het board van stroom wordt voorzien. Wanneer uw computer via de USB-kabel met de hoofdboard communiceert, knippert de gele LED. 
 
-その後、micro:bit ボードはコンピュータ上で「MICROBIT」というドライブとして表示されます。これは下図のような通常の USB ディスクではないことに注意してください。
+Vervolgens verschijnt de micro:bit op uw computer als een schijf met de naam “MICROBIT”. Houd er rekening mee dat het geen gewone USB-schijf is, zoals hieronder weergegeven.
 
 ![Img](./media/A849.png)
 
-2\. 別のブラウザでコードをインポートした場合は、次に従ってください：
+2\. Als u de code in een andere browser importeert, volg dan het volgende:
 
 ![Img](./media/Animations-1.gif)
 
-詳細手順：
+Gedetailleerde stappen:
 
-① 「**Download**」をクリックして「**.hex**」ファイル（micro:bit が読み取れる形式）を保存します。その後、それを micro:bit ドライブにコピー＆ペーストします。
+① Klik op “**Download**” om een “**.hex**” bestand op te slaan (een formaat dat door de micro:bit kan worden gelezen). Daarna kopieert en plakt u het naar de micro:bit. 
 
-Windows では、「**Send to → MICROBIT**」を選択して「**.hex**」を micro:bit にコピーすることもできます。この操作中、ボード裏面の黄のインジケータが点滅します。完了すると点滅が止まり点灯したままになります。
+Voor Windows kunt u het ook selecteren en kiezen voor “**Send to → MICROBIT**” om het “**.hex**” naar de micro:bit te kopiëren. Tijdens dit proces knippert de gele indicator aan de achterkant van het board. Wanneer het klaar is stopt het knipperen en blijft het lampje aan.
 
 ![Img](./media/A319.png)
 
 ![Img](./media/A449.png)
 
-または、直接「**.hex**」を MICROBIT にドラッグします。
+Of sleep het “**.hex**” direct naar MICROBIT.
 
 ![Img](./media/A341.png)
 
 ![Img](./media/A345.png)
 
-② コードを micro:bit ボードにアップロードすると、オンボードの 5×5 LED マトリクスが ![Img](./media/A903.png) と ![Img](./media/A910.png) をループ表示します。
+② Nadat u de code naar de micro:bit hebt geüpload, toont de ingebouwde 5×5 LED-matrix afwisselend ![Img](./media/A903.png) en ![Img](./media/A910.png).
 
 ![Img](./media/A22.png)
 
-⚠️ **ヒント 1：** Windows 10 システムでは、MakeCode Windows 10 アプリを選ぶこともできます。プログラミングのために [Get Windows 10 App](https://apps.microsoft.com/detail/9nmqdq2xzkwk?hl=en-gb&gl=CN) をクリックし、その後「**Download**」をクリックするだけで micro:bit ボードにコードを保存できます。
+⚠️ **Tip 1:** Voor Windows 10 kunt u ook kiezen voor de MakeCode Windows 10-app. Klik op [Get Windows 10 App](https://apps.microsoft.com/detail/9nmqdq2xzkwk?hl=en-gb&gl=CN) om te programmeren, en klik vervolgens op “**Download**” om de code op de micro:bit op te slaan.
 
-⚠️ **ヒント 2：** プログラミングするたびに、MICROBIT ドライブが自動的にポップアップして戻りますが、そこにコピーした hexadecimal（**.hex**）ファイルは表示されません。ボードは最新のアップロードされたファイル（**.hex**）のみを受信して実行しますが、保存はしません。
+⚠️ **Tip 2:** Elke keer dat u programmeert verschijnt de MICROBIT-schijf automatisch kort en verdwijnt weer, maar het hexadecimale(**.hex**) bestand dat u ernaar hebt gekopieerd wordt niet weergegeven. Het board ontvangt en voert alleen het laatst geüploade bestand(**.hex**) uit, maar slaat het niet op!

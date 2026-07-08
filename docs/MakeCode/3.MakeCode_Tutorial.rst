@@ -1,9 +1,8 @@
----
 =========
-3. MakeCode チュートリアル
+3. MakeCode Handleiding
 =========
 
-3.1 リソースのダウンロード
+3.1 Bronnen downloaden
 =========
 
 .. toctree::
@@ -11,7 +10,7 @@
 
     Resource_Download      
 
-3.2 MakeCode 開発環境
+3.2 MakeCode ontwikkelomgeving
 =========
 
 .. toctree::
@@ -19,7 +18,7 @@
 
     MakeCode_development_environment
 
-3.3 プロジェクト
+3.3 Projecten
 =========
 
 .. toctree::
@@ -36,10 +35,12 @@
     Projects/Project09
 
   
-3.4 トラブルシューティング
+3.4 Probleemoplossing
 =========
 
 .. toctree::
     :maxdepth: 1
 
     Troubleshooting
+    
+

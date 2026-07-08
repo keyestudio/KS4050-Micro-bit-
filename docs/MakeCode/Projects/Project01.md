@@ -1,160 +1,160 @@
-### 3.3.1 スマート温度制御ファン
+### 3.3.1 Slimme temperatuurgestuurde ventilator
 
-#### 3.3.1.1 概要
+#### 3.3.1.1 Overzicht
 
 ![Img](./media/top1.png)
 
-室内温度が設定した基準値を超えると、スマートファンが作動して部屋を快適な温度まで冷却します。さらに、OLEDディスプレイは現在の室内温度とファンの動作状態をリアルタイムで表示し、直感的な温度制御のフィードバックを提供します。
+Wanneer de kamertemperatuur de vooraf ingestelde waarde overschrijdt, schakelt de slimme ventilator in om de ruimte af te koelen tot een comfortabele temperatuur. Daarnaast geeft het OLED-display in real time de huidige binnentemperatuur en de werkingstoestand van de ventilator weer, waardoor gebruikers intuïtieve feedback over de temperatuurregeling krijgen.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.1.2 コンポーネントの知識
+#### 3.3.1.2 Componentkennis
 
 ![Img](./media/2top.png)
 
-**micro:bit 温度センサー**
+**micro:bit Temperatuursensor**
 
 ![Img](./media/j501.png)
 
-micro:bit のメインボードには専用の温度センサーは搭載されておらず、nRF52833 チップを用いて温度検出を行います。したがって、検出値はプロセッサの温度に近く、周囲温度と若干のずれが生じることがあります。
+Het micro:bit hoofdboard is feitelijk niet uitgerust met een speciale temperatuursensor, maar gebruikt de nRF52833-chip voor temperatuurdetectie. Daarom is de gemeten waarde veel dichter bij de temperatuur van de processor, en kan er een afwijking zijn ten opzichte van de omgevingswaarde.
 
-検出範囲は -40 ～ 105℃ です。
+Het detectiebereik is -40 ~ 105℃.
 
-**OLED ディスプレイ**
+**OLED Display**
 
 ![Img](./media/A636.png)
 
-OLED 技術は豊かな色表現、高コントラスト、広い視野角という顕著な利点があり、特に黒の描写に優れており、鮮明で生き生きとした画像を提供します。
+OLED-technologie heeft duidelijke voordelen zoals rijke kleurweergave, hoog contrast en brede kijkhoek, wat zorgt voor scherpe en levendige beelden, vooral bij zwartwaarden.
 
-OLED ディスプレイの各ピクセルはバックライトを必要とせず自ら発光するため、比較的低消費電力です。小型（0.96インチ）、高解像度（128×64ピクセル）、低消費電力であるため、ウェアラブル機器に非常に適しています。
+Elke pixel van het OLED-display straalt zelf licht uit zonder achtergrondverlichting, waardoor het relatief weinig stroom verbruikt. Met zijn kleine formaat (0.96 inch), hoge resolutie (128×64 pixels) en laag stroomverbruik is het zeer geschikt voor draagbare apparaten.
 
-⚠️ **注:** 本プロジェクトでは、OLED モジュールの SDA 接続はピン P20、SCL はピン P19 に接続します。
+⚠️ **Opmerking:** In dit project is de SDA-interface van het OLED-display aangesloten op pin P20 en SCL op pin P19.
 
-**パラメータ:**
+**Parameters:**
 
-- 動作電圧: DC 3.3V-5V
-- 動作電流: 30mA
-- インターフェース: ピンヘッダ ピッチ 2.54mm
-- 通信方式: I2C 通信
-- 内蔵ドライブチップ: SSD1306
-- 解像度: 128×64
-- 視野角: 150° 以上
+- Bedrijfsspanning: DC 3.3V-5V
+- Werkstroom: 30mA
+- Interface: pinheaders met 2.54mm tussenruimte
+- Communicatiemodus: I2C-communicatie
+- Interne driverchip: SSD1306
+- Resolutie: 128×64
+- Kijkhoek: groter dan 150°
 
-**130 モーター**
+**130 Motor**
 
 ![Img](./media/cou710.png)
 
-130 モーターモジュールには、電磁誘導とローレンツ力に基づいて動作する DC モーターが搭載されています。主にステーター、ローター（アンチュア）および整流子で構成されます。ステーターは固定磁界を生成し、コイル巻線からなるローターは通電時に磁界を発生します。ブラシと整流子を経てローターコイルに電流が流れると、ローターの磁界とステーターの磁界が相互作用し、ローターを回転させるローレンツ力が発生します。回転中、整流子は電流の向きを切り替え、ローターが常に同じ方向の力を受け続けるようにして回転を維持します。電磁誘導とローレンツ力により、DC モーターは電気エネルギーを機械エネルギーに変換します。
+Op de 130-motormodule bevindt zich een DC-motor die werkt op basis van elektromagnetische inductie en Lorentzkracht. Hij bestaat voornamelijk uit een stator, een rotor (anker) en een commutator. De stator genereert een vast magneetveld, terwijl de rotor, opgebouwd uit spoelen, een magneetveld genereert wanneer deze wordt bekrachtigd. Wanneer stroom via de borstels en de commutator naar de rotorspoel gaat, werkt het magneetveld van de rotor samen met dat van de stator, waardoor een Lorentzkracht ontstaat die de rotor doet draaien. Tijdens deze rotatie schakelt de commutator de stroomrichting om, zodat de rotor continu een kracht in dezelfde richting ondervindt en de rotatie wordt gehandhaafd. Met elektromagnetische inductie en Lorentzkracht zet de DC-motor elektrische energie om in mechanische energie.
 
-優れた速度制御性能と大きな始動トルクを持つため、DC モーターは電動工具、車両、家庭用電化製品で広く使用されています。
+Door de uitstekende toerenregeling en het hoge startkoppel worden DC-motoren veel toegepast in elektrisch gereedschap, voertuigen en huishoudelijke apparaten.
 
 ![j124](./media/j124.png)
 
-130 モーターは PWM による速度制御が可能です。使用時には2本のピンを接続して制御します。ファンの回転速度を調整する必要がある応用（PC 冷却や工業生産など）に適しており、小型・軽量で取り付けが容易なため実用的です。
+De 130-motor kan in snelheid worden geregeld via PWM. Bij gebruik moeten twee pinnen worden aangesloten voor de besturing. Hij is geschikt voor toepassingenscenario's waar de ventilatorsnelheid moet worden aangepast, zoals computerkoeling en industriële productie. Hij is klein, lichtgewicht en eenvoudig te monteren, wat hem zeer praktisch maakt.
 
-**回路図:**
+**Schematische tekening:**
 
 ![Img](./media/cou712.png)
 
-HR1124S チップがモーター駆動を補助します。ただしモーターは大電流を必要とするためトランジスタでも直接 IO ポートでも駆動できません。モーターの両端に電圧を加えることで回転させることができます。回転方向は電圧の向きによって変わります。定格電圧範囲内では、電圧が高いほどモーターは高速に回転し、逆に電圧が低いほど回転は遅くなり、場合によってはまったく回転しないこともあります。
+De HR1124S-chip helpt bij het aansturen van de motor. De motor vereist echter een grote stroom en kan niet door een transistor worden aangestuurd, laat staan direct door een IO-poort. Zodra er spanning op de motor wordt gezet, kan deze gaan draaien. De draairichting van de motor varieert afhankelijk van de spanningsrichting. Binnen het nominale spanningsbereik geldt: hoe hoger de spanning, hoe sneller de motor draait. Omgekeerd: hoe lager de spanning, hoe langzamer de motor draait, of in sommige gevallen kan hij helemaal niet draaien.
 
-制御方法は、高低レベルによる制御（回転／停止）と PWM による制御（回転速度）があります。
+Er zijn twee besturingsmodi: via hoge/lage niveau (rotatie en stoppen) en via PWM (regel van de rotatiesnelheid).
 
-**パラメータ:**
+**Parameters:**
 
-- 動作電圧: DC 5V
-- 動作電流: (Max)400mA@5V
-- 最大出力: 2W
-- 回転数: (16000+10%) r/min@5V
+- Werkspanning: DC 5V
+- Bedrijfstroom: (Max)400mA@5V
+- Maximale vermogen: 2W
+- Snelheid: (16000+10%) omw/min@5V
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.1.3 必要な部品
+#### 3.3.1.3 Vereiste componenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-| micro:bit V2 メインボード ×1 | micro:bit シールド ×1 |OLED ディスプレイ ×1 |
+| micro:bit V2 hoofdboard ×1 | micro:bit shield ×1 |OLED-display ×1 |
 |![Img](./media/motor.png) |![Img](./media/usb.png) |![Img](./media/4pin.png)|
-|130 モーター ×1| micro USB ケーブル ×1 |4ピン配線 ×2 |
+|130 motor ×1| micro USB-kabel ×1 |4-aderige kabel ×2 |
 |![Img](./media/fan.png) |![Img](./media/batterycase.png)| ![Img](./media/AAbattery.png)|
-|ファン ×1|電池ホルダー ×1|単3電池（**自分で用意**） ×6|
+|ventilator ×1|batterijhouder ×1|AA-batterij (**zelf mee te brengen**) ×6|
 
-#### 3.3.1.4 配線図
+#### 3.3.1.4 Aansluitschema
 
-⚠️ **配線時は、配線の色にご注意ください。**
+⚠️ **Let op de draadkleuren bij het aansluiten.**
 
-| 130 モーター | 配線色 | micro:bit シールド ピン |micro:bit ボード ピン |
+| 130 motor | wire color | micro:bit shield pin |micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| G | 黒 | G | G |
-| V | 赤 | V2 | V |
-| IN+ | 青 | 2 | P2 |
-| IN- | 緑 | 16 | P16 |
+| G | black | G | G |
+| V | red | V2 | V |
+| IN+ | blue | 2 | P2 |
+| IN- | green | 16 | P16 |
 
-| OLED ディスプレイ | 配線色 | micro:bit シールド ピン |micro:bit ボード ピン |
+| OLED display | wire color | micro:bit shield pin |micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| GND | 黒 | G | G |
-| VCC | 赤 | V2 | V |
-| SDA | 青 | 20 | P20 |
-| SCL | 緑 | 19 | P19 |
+| GND | black | G | G |
+| VCC | red | V2 | V |
+| SDA | blue | 20 | P20 |
+| SCL | green | 19 | P19 |
 
 ![Img](./media/couj1.png)
 
-#### 3.3.1.5 コードのフロー
+#### 3.3.1.5 Codeflow
 
 ![Img](./media/flow-chart-1.png)
 
-#### 3.3.1.6 テストコード
+#### 3.3.1.6 Testcode
 
-⚠️ **if() 条件内のしきい値 28 は実際の状況に応じて変更できます。**
+⚠️ **Let op: de drempelwaarde 28 in de if()-voorwaarde kan aangepast worden aan de werkelijke situatie.**
 
-**完全なコード:**
+**Volledige code:**
 
 ![Img](./media/couj01.png)
 
-⚠️ **注: コードでは ℃ の代わりに C を使用しています。OLED に表示すると ℃ が文字化けするためです。**
+⚠️ **Let op dat de code 'C' gebruikt in plaats van ℃, omdat ℃ vervormd wordt weergegeven op de OLED.**
 
 ![Img](./media/line1.png)
 
-**簡単な説明:**
+**Korte uitleg:**
 
-① OLED のピクセルを初期化し、OLED をクリアし、micro:bit の 5×5 LED ドットマトリクスが ![Img](./media/ab3.png) を表示します。
+① Initialiseer OLED-pixels, wis de OLED, en de Micro:bit 5×5 LED-dotmatrix toont ![Img](./media/ab3.png).
 
 ![Img](./media/cou00.png)
 
-② OLED に温度値を1行で表示します。
+② Het OLED toont de temperatuurwaarde op één regel.
 
 ![Img](./media/cou01.png)
 
-③ 改行を挿入します。
+③ Ga naar een nieuwe regel.
 
 ![Img](./media/cou02.png)
 
-④ 判断文: if()...else...
+④ Beslissingsstructuur: if()...else...
 
-センサーで検出した温度が 28℃ 以上の場合、OLED に “Fan on” と表示され、ファンが回転します。それ以外では、OLED に “Fan off” と表示され、ファンは動作しません。
+Wanneer de door de sensor gedetecteerde temperatuur groter dan of gelijk aan 28℃ is, toont het OLED “Fan on” en draait de ventilator. Anders toont het OLED “Fan off” en werkt de ventilator niet.
 
 ![Img](./media/cou04.png)
 
-⑤ 1000ms（1秒）待機します。
+⑤ Vertraging 1000ms (1s).
 
 ![Img](./media/cou05.png)
 
-#### 3.3.1.7 テスト結果
+#### 3.3.1.7 Testresultaat
 
 ![Img](./media/4top.png)
 
-配線および micro USB ケーブルによる電源供給後、外部電源（単3電池6本）を接続して十分な電力供給を確保してください。
+Na het aansluiten en het inschakelen via de micro USB-kabel, sluit ook de externe voeding (6 AA-batterijen) aan om voldoende stroom te garanderen.
 
-Windows 10 用 App ではダウンロードをクリックするだけです。ブラウザの場合は、生成された “.hex” ファイルを micro:bit ボードに送信してください。
+Voor de Windows 10-app gewoon op Download klikken. Voor de browser, stuur het “.hex”-bestand naar het micro:bit-board.
 
-テストコードを micro:bit ボードにアップロードすると、オンボードの 5×5 LED マトリクスが ![Img](./media/ab3.png) を表示し、OLED は温度とファンの状態をリアルタイムで表示します。
+Na het uploaden van de testcode naar het micro:bit-board toont de ingebouwde 5×5 LED-matrix ![Img](./media/ab3.png), en geeft het OLED-display de temperatuur en de ventilatortoestand in real time weer.
 
-温度が 28℃ を超えるとファンが回転します。そうでない場合、ファンは動作しません。
+Wanneer de temperatuur boven 28℃ ligt, draait de ventilator. Anders werkt de ventilator niet.
 
 ![Img](./media/dongtu-1.gif)
 
-⚠️ **注: 実験で使用したブロックはこのキットに含まれていません。**
+⚠️ **Let op: de bouwstenen in het experiment zijn niet bij deze kit inbegrepen.**
 
-<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
+<span style="color: rgb(0, 209, 0);">(**Tip:** Als er geen resultaat wordt waargenomen, druk dan op de resetknop van het micro:bit-board.)</span>
 
 ![Img](./media/4bottom.png)

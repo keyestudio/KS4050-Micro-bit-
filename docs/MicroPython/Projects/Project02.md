@@ -1,36 +1,36 @@
-### 4.3.2 照度検出器
+### 4.3.2 Light Intensity Detector
 
-#### 4.3.2.1 概要
+#### 4.3.2.1 Overzicht
 
 ![Img](./media/top1.png)
 
-照度検出器（イリュミナンスメーター、Luxメーターとも呼ばれる）は、ある面に当たる光の総量（つまり照度）を測定するための専用機器です。主に光電効果に基づいて動作します。
+De light intensity detector, ook wel de illuminance meter of Lux meter genoemd, is een gespecialiseerd instrument dat wordt gebruikt om de totale hoeveelheid licht (d.w.z. verlichtingssterkte) die op een oppervlak valt te meten. Het werkt voornamelijk op basis van het foto-elektrische effect.
 
-このプロジェクトでは、光センサーで検出した明るさをOLEDにリアルタイム表示します。ある値を超えると、基板上のスピーカーがアラームを鳴らして注意・通知します。
+In dit project wordt de door de lichtsensor gedetecteerde helderheid in realtime op de OLED weergegeven. Wanneer deze een bepaalde waarde overschrijdt, geeft de speaker op de board een alarm als waarschuwing en herinnering.
 
-照度検出器は、屋外・道路照明、屋内照明の設計・受入れ、写真・映像制作、建築や健康管理など、「光」を定量化する必要があるほとんどすべての場面で広く利用されています。
+Light intensity detectors worden veel gebruikt in vrijwel alle situaties waarin het kwantificeren van “licht” vereist is, zoals buiten- en straatverlichting, binnenverlichtingsontwerp en -acceptatie, fotografie en videoproductie, architectuur en gezondheid, enz.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.2.2 部品の説明
+#### 4.3.2.2 Componentkennis
 
 ![Img](./media/2top.png)
 
-**Microbit 光センサー**
+**Microbit Light Sensor**
 
 ![Img](./media/j101.png)
 
-micro:bit基板には独自のフォトレジスタが含まれていないため、LEDマトリクスがこの役割を担います。光信号は入力に変換され、電圧の減衰時間がサンプリングされることで、検出された照度は相対値として得られます。（**注**：明るさはシリアルポートに出力され、相対値です。）
+Aangezien de micro:bit board geen eigen fotoresistor bevat, neemt de LED-matrix deze taak op zich. Het lichtsignaal wordt omgezet naar input, en de spanningsvervaltijd wordt bemonsterd zodat de gedetecteerde lichtintensiteit een relatieve waarde is. (**Opmerking**: de lichthelderheid wordt naar de seriële poort gestuurd en is een relatieve waarde.)
 
-**Microbit スピーカー**
+**Microbit Speaker**
 
 ![Img](./media/j901.png)
 
-Micro: Bit基板には組み込みスピーカーがあり、プログラムで音を出すのが容易です。笑い声や挨拶、あくびのような音のほか、さまざまな音階やビートを鳴らすことができます。たとえば、曲「Ode to Joy」を演奏できます。
+Micro: Bit board beschikt over een ingebouwde speaker, wat het maken van geluid in programma’s vergemakkelijkt. Het kan geluiden voortbrengen zoals giechels, begroetingen en geeuwen, evenals allerlei tonen, noten en ritmes. Bijvoorbeeld, het kan het nummer *Ode to Joy* spelen.
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.2.3 必要な部品
+#### 4.3.2.3 Vereiste componenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
@@ -38,11 +38,11 @@ Micro: Bit基板には組み込みスピーカーがあり、プログラムで�
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
 |        micro USB cable ×1        | 4 pin wire ×1 |        battery holder ×1        |
 |![Img](./media/AAbattery.png)| | |
-|AA電池(**別途用意**) ×6| | |
+|AA battery(**zelf mee te brengen**) ×6| | |
 
-#### 4.3.2.4 配線図
+#### 4.3.2.4 Aansluitschema
 
-⚠️ **配線の際は、ワイヤーの色に注意してください。**
+⚠️ **Let bij het aansluiten op de kleur van de draden.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
@@ -53,17 +53,17 @@ Micro: Bit基板には組み込みスピーカーがあり、プログラムで�
 
 ![Img](./media/couj2.png)
 
-#### 4.3.2.5 コードの流れ
+#### 4.3.2.5 Stroomdiagram van de code
 
 ![Img](./media/flow-chart-02.png)
 
-#### 4.3.2.6 テストコード
+#### 4.3.2.6 Testcode
 
-⚠️ **<span style="color: rgb(255, 76, 65);">ヒント1: Microbitボードにコードをダウンロードする前に、ライブラリファイル “oled_ssd1306\.py” をインポートしてください。参照</span>** “[MUでのライブラリのインポート](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: Voordat je de code naar de Microbit board downloadt, importeer je het bibliotheekbestand “oled_ssd1306\.py” verwijzend naar </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **ヒント2: “if()...elif()...” 条件内のしきい値は実際の状況に応じて変更できます。**
+⚠️ **Tip 2: De drempel in de “if()...elif()...” voorwaarde kan aangepast worden afhankelijk van de daadwerkelijke situatie.**
 
 **Complete code:**
 
@@ -74,130 +74,131 @@ Function: OLED displays the light intensity and the microbit light sensor contro
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''
-# 関連ライブラリをインポート
+# importeer gerelateerde bibliotheken
 from microbit import *
 from oled_ssd1306 import *
 import music
 
-val1 = Image("90909:""09990:""99999:""09990:""90909")  # パターンを設定
-val2 = Image("00000:""00900:""09990:""00900:""00000")  # パターンを設定
+val1 = Image("90909:""09990:""99999:""09990:""90909")  # Stel patroon in
+val2 = Image("00000:""00900:""09990:""00900:""00000")  # Stel patroon in
 
-# OLEDを初期化してクリア
-initialize()  # OLEDを初期化
-clear_oled()  # OLEDをクリア
+# initialiseer en wis OLED
+initialize()  # initialiseer OLED
+clear_oled()  # wis OLED
 
 while True:
-    clear_oled()  # OLEDをクリア
-    Lightintensity = display.read_light_level() # microbitの光センサーで検出した照度を読み取り、変数Lightintensityに代入
-    add_text(0, 0, 'Lightintensity:')  # OLEDの該当位置に文字列を表示
-    add_text(16, 0, str(Lightintensity))  # OLEDの該当位置にLightintensityを表示
-    if Lightintensity >= 100: # 照度が100以上のとき
-       display.show(val1)   # 5×5LEDマトリクスにパターン1を表示
-       music.play("C5:1")   # スピーカーがC5音を鳴らす
+    clear_oled()  # wis OLED
+    Lightintensity = display.read_light_level() # Lees de lichtintensiteit gedetecteerd door de micro:bit lichtsensor en ken deze toe aan de variabele Lightintensity
+    add_text(0, 0, 'Lightintensity:')  # Toon de tekenreeks op de overeenkomstige positie van OLED
+    add_text(16, 0, str(Lightintensity))  # Toon Lightintensity op de overeenkomstige positie van OLED
+    if Lightintensity >= 100: # wanneer lichtintensiteit >= 100
+       display.show(val1)   # LED-matrix toont patroon1
+       music.play("C5:1")   # speaker speelt toon C5
        sleep(50)
-       music.play("D5:2")   # スピーカーがD5音を鳴らす
+       music.play("D5:2")   # speaker speelt toon D5
        sleep(50)
-       music.play("B5:4")   # スピーカーがB5音を鳴らす
+       music.play("B5:4")   # speaker speelt toon B5
        sleep(50)
-    elif Lightintensity > 0 and Lightintensity < 100:  # 照度が0より大きく100未満のとき
-       display.show(val2)   # 5×5LEDマトリクスにパターン2を表示
-       music.play("C3:1")   # スピーカーがC3音を鳴らす
-    else: # それ以外
-       display.clear()   # 全てのLEDの輝度を0（オフ）に設定
-       music.reset()     # 音を止める
+    elif Lightintensity > 0 and Lightintensity < 100:  # wanneer 0 < lichtintensiteit < 100
+       display.show(val2)   # LED-matrix toont patroon2
+       music.play("C3:1")   # speaker speelt toon C3
+    else: # anders
+       display.clear()   # Zet de helderheid van alle LEDs op 0 (uit)
+       music.reset()     # geen toon
     sleep(1000)
 ```
 
 ![Img](./media/line1.png)
 
-**簡単な説明:**
+**Korte uitleg:**
 
-① microbit、oled_ssd1306、musicのライブラリをインポートします。
+① Importeer de libraries microbit, oled_ssd1306 en music.
 
 ```Python
-# 関連ライブラリをインポート
+# importeer gerelateerde bibliotheken
 from microbit import *
 from oled_ssd1306 import *
 import music
 ```
 
-② 2つのパターンを定義します。
+② Definieer twee patronen.
 
 ```Python
-val1 = Image("90909:""09990:""99999:""09990:""90909")  # パターンを設定
-val2 = Image("00000:""00900:""09990:""00900:""00000")  # パターンを設定
+val1 = Image("90909:""09990:""99999:""09990:""90909")  # Stel patroon in
+val2 = Image("00000:""00900:""09990:""00900:""00000")  # Stel patroon in
 ```
 
-③ OLEDのピクセルを初期化し、OLEDをクリアします。
+③ Initialiseer OLED-pixels en wis de OLED.
 
 ```Python
-initialize()  # OLEDを初期化
-clear_oled()  # OLEDをクリア
+# initialiseer en wis OLED
+initialize()  # initialiseer OLED
+clear_oled()  # wis OLED
 ```
 
-④ microbitで明るさの値を読み取り、OLEDに表示します。
+④ Lees de helderheidswaarde via de micro:bit en toon deze op de OLED.
 
 ```Python
-Lightintensity = display.read_light_level() # microbitの光センサーで検出した照度を読み取り、変数Lightintensityに代入
-add_text(0, 0, 'Lightintensity:')  # OLEDの該当位置に文字列を表示
-add_text(16, 0, str(Lightintensity))  # OLEDの該当位置にLightintensityを表示
+Lightintensity = display.read_light_level() # Lees de lichtintensiteit gedetecteerd door de micro:bit lichtsensor en ken deze toe aan de variabele Lightintensity
+add_text(0, 0, 'Lightintensity:')  # Toon de tekenreeks op de overeenkomstige positie van OLED
+add_text(16, 0, str(Lightintensity))  # Toon Lightintensity op de overeenkomstige positie van OLED
 ```
 
-⑤ 判定文：if()...elif()...else...
+⑤ Beslissingsstructuur: if()...elif()...else...
 
-検出した明るさが100以上の場合、5×5 LEDマトリクスは ![Img](./media/AAB2.png) を表示し、スピーカーはアラーム音1を鳴らします（高レベルの警告）。
+Wanneer de gedetecteerde helderheid groter dan of gelijk aan 100 is, toont de 5×5 LED-matrix ![Img](./media/AAB2.png), en geeft de speaker alarmgeluid 1.
 
 ```Python
-if Lightintensity >= 100: # 照度が100以上のとき
-   display.show(val1)   # 5×5LEDマトリクスにパターン1を表示
-   music.play("C5:1")   # スピーカーがC5音を鳴らす
+if Lightintensity >= 100: # wanneer lichtintensiteit >= 100
+   display.show(val1)   # LED-matrix toont patroon1
+   music.play("C5:1")   # speaker speelt toon C5
    sleep(50)
-   music.play("D5:2")   # スピーカーがD5音を鳴らす
+   music.play("D5:2")   # speaker speelt toon D5
    sleep(50)
-   music.play("B5:4")   # スピーカーがB5音を鳴らす
+   music.play("B5:4")   # speaker speelt toon B5
    sleep(50)
 ```
 
-検出した明るさが0から100の間の場合、5×5 LEDマトリクスは ![Img](./media/AAB1.png) を表示し、スピーカーはアラーム音2を鳴らします（低レベルの警告）。
+Als de gedetecteerde helderheid tussen 0 en 100 ligt, toont de 5×5 LED-matrix ![Img](./media/AAB1.png), en geeft de speaker alarmgeluid 2.
 
 ```Python
-elif Lightintensity > 0 and Lightintensity < 100:  # 照度が0より大きく100未満のとき
-   display.show(val2)   # 5×5LEDマトリクスにパターン2を表示
-   music.play("C3:1")   # スピーカーがC3音を鳴らす
+elif Lightintensity > 0 and Lightintensity < 100:  # wanneer 0 < lichtintensiteit < 100
+   display.show(val2)   # LED-matrix toont patroon2
+   music.play("C3:1")   # speaker speelt toon C3
 ```
 
-それ以外の場合、5×5 LEDマトリクスは何も表示せず、スピーカーは鳴りません。
+Anders toont de 5×5 LED-matrix niets en klinkt de speaker niet.
 
 ```Python
-else: # それ以外
-   display.clear()  # 全てのLEDの輝度を0（オフ）に設定
-   music.reset()    # 音を止める
+else: # anders
+   display.clear()  # Zet de helderheid van alle LEDs op 0 (uit)
+   music.reset()    # geen toon
 ```
 
-⑥ 1000ms（1秒）待機します。
+⑥ Pauze van 1000 ms (1 s).
 
 ```Python
 sleep(1000)
 ```
 
-#### 4.3.2.7 テスト結果
+#### 4.3.2.7 Testresultaat
 
 ![Img](./media/4top.png)
 
-配線してmicro USBケーブルで電源を入れた後、外部電源（AA電池6本）に接続して十分な電源供給を確保し、“<span style="color: rgb(255, 76, 65);">Flash</span>” をクリックしてコードをmicro:bitボードにダウンロードします。
+Na het aansluiten en inschakelen via de micro USB-kabel, koppel externe voeding (6 AA-batterijen) om voldoende stroom te garanderen, en klik “<span style="color: rgb(255, 76, 65);">Flash</span>” om de code naar de micro:bit board te downloaden.
 
 ![Img](./media/A124.png)
 
-テストコードをアップロードしたら、micro:bitの背面にあるリセットボタンを押してください。
+Na het uploaden van de testcode, druk op de resetknop aan de achterkant van de micro:bit.
 
 ![Img](./media/A455.png)
 
-OLEDには光センサーで検出した明るさの値がリアルタイムに表示されます。検出した明るさが100より大きい場合、5×5 LEDマトリクスは ![Img](./media/AAB2.png) を表示し、スピーカーは高レベルの警告としてアラーム音1を鳴らします。検出した明るさが0から100の間の場合、5×5 LEDマトリクスは ![Img](./media/AAB1.png) を表示し、スピーカーは低レベルの警告としてアラーム音2を鳴らします。それ以外の場合、5×5 LEDマトリクスは何も表示せず、スピーカーは鳴りません。
+De OLED toont realtime de door de lichtsensor gedetecteerde helderheidswaarde. Wanneer de gedetecteerde helderheid groter is dan 100, toont de 5×5 LED-matrix ![Img](./media/AAB2.png), en geeft de speaker alarmgeluid 1 als een hoog-niveau waarschuwing. Als de gedetecteerde helderheid tussen 0 en 100 ligt, toont de 5×5 LED-matrix ![Img](./media/AAB1.png), en geeft de speaker alarmgeluid 2 als een laag-niveau waarschuwing. Anders toont de 5×5 LED-matrix niets en klinkt de speaker niet.
 
 ![Img](./media/dongtu-2.gif)
 
-⚠️ **注意: 実験で使用しているブロックはこのキットに含まれていません。**
+⚠️ **Opmerking: De bouwstenen in het experiment zijn niet inbegrepen in deze kit.**
 
-<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bitボードのリセットボタンを押してください。)</span>
+<span style="color: rgb(0, 209, 0);">(**Tip:** Als er geen resultaat zichtbaar is, druk dan op de resetknop van de micro:bit board.)</span>
 
 ![Img](./media/4bottom.png)

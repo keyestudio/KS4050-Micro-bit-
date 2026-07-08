@@ -1,108 +1,108 @@
-## 4.2.1 MU on Windows
+## 4.2.1 MU op Windows
 
-「**This PC**」をクリックして「**Properties**」を確認し、システムが32ビットか64ビットかを確認します。
+Klik op “**Deze pc**” en controleer “**Eigenschappen**” om te weten of je systeem 32-bit of 64-bit is.
 
 ![Img](./media/A225.png)
 
-システムの種類が表示されます：64-bit
+Het systeemtype is te zien: 64-bit
 
 ![Img](./media/A253.png)
 
-⚠️ **Note:** MUはもはや32ビット版Windowsをサポートしていません。現在推奨されているバージョンはMU 1.2.0です。お使いのコンピューターをこのバージョンにアップデートしてください。
+⚠️ **Opmerking:** MU ondersteunt geen 32-bit Windows meer. De momenteel aanbevolen versie is MU 1.2.0. Werk je computer daarom bij naar deze versie.
 
-### 4.2.1.1 Download MU
+### 4.2.1.1 MU downloaden
 
-[Click to download the MU on Windows](https://codewith.mu/en/download).
+[Klik hier om MU voor Windows te downloaden](https://codewith.mu/en/download).
 
 ![Img](./media/A422.png)
 
-### 4.2.1.2 Install MU
+### 4.2.1.2 MU installeren
 
-**Step 1-Run the installation program:**
+**Stap 1 - Start het installatieprogramma:**
 
-先ほどダウンロードしたインストーラー（ダウンロードフォルダーにある場合があります）を見つけ、クリックして開きます。
+Zoek het installatiebestand dat je zojuist hebt gedownload (dit kan in je map Downloads staan) en klik erop om het te openen.
 
 ![Img](./media/A440.png)
 
-Windows Defenderで警告メッセージが表示されます。「**More info**」をクリックしてください。
+Er verschijnt een waarschuwing van Windows Defender. Klik op “**Meer info**”.
 
 ![Img](./media/A615.png)
 
-メッセージがより詳細な情報を表示し、「**Run anyway**」ボタンが表示されます。ボタンをクリックします。
+Het bericht verandert en geeft meer informatie over het installatiebestand, en toont een knop “**Toch uitvoeren**”. Klik op die knop.
 
 ![Img](./media/A626.png)
 
-**Step 2-License agreement:**
+**Stap 2 - Licentieovereenkomst:**
 
-ライセンスを確認し、同意するボックスにチェックを入れ、「**Install**」をクリックします。
+Lees de licentie, vink het acceptatievak aan en klik op “**Install**”.
 
 ![Img](./media/A1716.png)
 
-**Step 3-Installation:**
+**Stap 3 - Installatie:**
 
-MUのインストールには数秒かかります。
+Het installeren van MU op je computer duurt enkele seconden.
 
 ![Img](./media/A1740.png)
 
-**Step 4-Complete:**
+**Stap 4 - Voltooid:**
 
-インストールが完了したら「**Finish**」をクリックします。
+Na installatie klik je op “**Finish**”.
 
 ![Img](./media/A817.png)
 
-**Step 5-Start the MU:**
+**Stap 5 - MU starten:**
 
-MUを直接クリックして起動するか、検索して開きます。初回起動時は数秒かかる場合があります。
+Klik direct op MU om het te openen, of zoek ernaar om het te starten. Bij de eerste keer openen kan dit enkele seconden duren.
 
 ![Img](./media/A852.png)
 
-MUのメインインターフェース：
+Hoofdscherm van MU:
 
 ![Img](./media/A909.png)
 
-[How to install MU on windows?](https://codewith.mu/en/howto/1.2/install_windows) 
+[Hoe installeer je MU op Windows?](https://codewith.mu/en/howto/1.2/install_windows) 
 
-## 4.2.2 MU on MacOSX
+## 4.2.2 MU op MacOSX
 
-### 4.2.2.1 Download MU
+### 4.2.2.1 MU downloaden
 
-[Click to download the MU on MacOS](https://codewith.mu/en/download).
+[Klik hier om MU voor MacOS te downloaden](https://codewith.mu/en/download).
 
 ![Img](./media/A77.png)
 
-### 4.2.2.2 Install MU
+### 4.2.2.2 MU installeren
 
-[How to install MU on MacOS?](https://codewith.mu/en/howto/1.2/install_macos) 
+[Hoe installeer je MU op MacOS?](https://codewith.mu/en/howto/1.2/install_macos) 
 
-## 4.2.3 MU on Linux
+## 4.2.3 MU op Linux
 
-### 4.2.3.1 Download MU
+### 4.2.3.1 MU downloaden
 
-[Click to download the MU on Linux](https://codewith.mu/en/download).
+[Klik hier om MU voor Linux te downloaden](https://codewith.mu/en/download).
 
 ![Img](./media/A78.png)
 
-### 4.2.3.2 Install MU
+### 4.2.3.2 MU installeren
 
-[How to install MU on Linux?](https://codewith.mu/en/howto/1.2/install_linux) 
+[Hoe installeer je MU op Linux?](https://codewith.mu/en/howto/1.2/install_linux) 
 
-## 4.3 Settings and Toolbar
+## 4.3 Instellingen en werkbalk
 
-⚠️ **Note:** ここではWindowsでの使い方を示します（MacOSXやLinuxの参考になります）。
+⚠️ **Opmerking:** Hier laten we zien hoe je het op een Windows-systeem gebruikt (als referentie voor MacOSX en Linux).
 
-MUを開き、「**Mode**」をクリックして「**BBC micro:bit**」を選択し、次に「**OK**」をクリックします。
+Open MU, klik op “**Modus**” om “**BBC micro:bit**” te selecteren, en klik vervolgens op “**OK**”.
 
 ![Img](./media/A022.png)
 
-MUの操作については公式の紹介とチュートリアルを参照してください: [https://codewith.mu/en/tutorials/1.1/start](https://codewith.mu/en/tutorials/1.1/start)。
+Raadpleeg de [officiële introductie en tutorials voor het gebruik van MU](https://codewith.mu/en/tutorials/1.1/start).
 
-MUに関するさらに多くのチュートリアルは次をご覧ください: [https://codewith.mu/en/tutorials/](https://codewith.mu/en/tutorials/)
+Voor meer tutorials over MU, bezoek: [https://codewith.mu/en/tutorials/](https://codewith.mu/en/tutorials/)
 
-## 4.4 Import Library on MU
+## 4.4 Bibliotheek importeren in MU
 
-⚠️ **Note:** ライブラリファイルをインポートする前に、.pyコード（空のコードでも可）をmicro:bitボードにアップロードする必要があります。ここでは空のコードをアップロードします。
+⚠️ **Opmerking:** Voordat je een bibliotheekbestand importeert, moet je eerst een .py-code uploaden naar de micro:bit-board (lege code is ook acceptabel). Hier importeren we een lege code.
 
-1\. micro USBケーブルでmicro:bitボードをコンピューターに接続し、Muエディタを開き、「**New**」をクリックして .py コード（空）を作成し、続いて「**Flash**」をクリックして空のコードをボードにアップロードします。
+1\. Verbind de micro:bit-board met de computer via een micro-USB-kabel, open de Mu-editor, klik “**Nieuw**” om een .py-bestand (leeg) te maken, en klik vervolgens op “**Flash**” om de lege code naar de board te uploaden.
 
 ![Img](./media/A252.png)
 
@@ -110,120 +110,120 @@ MUに関するさらに多くのチュートリアルは次をご覧ください
 
 ![Img](./media/A4315.png)
 
-このチュートリアルではOLEDディスプレイとXHT11温湿度センサーにライブラリが必要です。したがって「**oled_ssd1306\.py**」と「**DHT11\.py**」をインポートする必要があります。
+In deze handleiding hebben het OLED-display en de XHT11 temperatuurlijke en vochtigheidssensor bibliotheken nodig. Daarom moeten we “**oled_ssd1306\.py**” en “**DHT11\.py**” importeren.
 
-MUでファイルを保存するデフォルトのディレクトリは「**mu_code**」で、ユーザーディレクトリのルートにあります。
+De standaardmap om bestanden in MU op te slaan is “**mu_code**”, die zich bevindt in de hoofdmap van de gebruikersdirectory. 
 
-参考: [https://codewith.mu/en/tutorials/1.0/files](https://codewith.mu/en/tutorials/1.0/files)。
+Referentie: [https://codewith.mu/en/tutorials/1.0/files](https://codewith.mu/en/tutorials/1.0/files).
 
-**<span style="color: rgb(255, 76, 65);">2\. Import libraries:</span>**
+**<span style="color: rgb(255, 76, 65);">2\. Bibliotheken importeren:</span>**
 
-2.1\. コンピューターのCドライブをダブルクリックして開きます。Cドライブで「**mu_code**」を検索して、該当する「**mu_code**」フォルダを見つけます。
+2.1\. Dubbelklik om de C-schijf van je computer te openen. Zoek op de C-schijf naar “**mu_code**” en vind de map “**mu_code**”.
 
 ![Img](./media/A543.png)
 
 ![Img](./media/A550.png)
 
-2.2\. 「**mu_code**」を開きます。
+2.2\. Open “**mu_code**”.
 
 ![Img](./media/A628.png)
 
-2.3\. 「**Libraries**」フォルダからライブラリファイル「**oled_ssd1306\.py**」と「**DHT11\.py**」をコピーして、以下のパスにある「**mu_code**」ディレクトリに貼り付けます。
+2.3\. Kopieer en plak de bibliotheekbestanden “**oled_ssd1306\.py**” en “**DHT11\.py**” uit de map “**Libraries**” naar de “**mu_code**” map op het volgende pad.
 
 ![Img](./media/A4716.png)
 
-2.4\. 「**mu_code**」内に「**oled_ssd1306\.py**」と「**DHT11\.py**」が表示されます:
+2.4\. In “**mu_code**” zie je nu “**oled_ssd1306\.py**” en “**DHT11\.py**”:
 
 ![Img](./media/A735.png)
 
-2.5\. MUを開き「**Files**」をクリックします。「**DHT11\.py**」をmicro:bitにドラッグします。
+2.5\. Open MU en klik op “**Bestanden**”. Sleep “**DHT11\.py**” naar de micro:bit.
 
 ![Img](./media/A816.png)
 
 ![Img](./media/A820.png)
 
-2.6\. 左側のボックスに「**DHT11\.py**」が表示されます:
+2.6\. En je ziet “**DHT11\.py**” in het linker vak:
 
 ![Img](./media/A841.png)
 
-2.7\. 同様に「**oled_ssd1306\.py**」をインポートします。
+2.7\. Importeer op dezelfde manier “**oled_ssd1306\.py**”.
 
 ![Img](./media/A916.png)
 
 ![Img](./media/A4920.png)
 
-2.8\. ライブラリファイル「**oled_ssd1306\.py**」と「**DHT11\.py**」を追加した後、もう一度「**Files**」ボタンをクリックします。
+2.8\. Nadat je de bibliotheekbestanden “**oled_ssd1306\.py**” en “**DHT11\.py**” hebt toegevoegd, klik je nogmaals op de knop “**Bestanden**”.
 
 ![Img](./media/AB12.png)
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Note:</span> ライブラリをインポートした後、**Flash** をクリックして .py コードファイルをmicro:bitボードにダウンロードしてください。オンボードの5×5 LEDマトリクスにエラーが表示される場合は、これらのライブラリを再度ロードする必要があります。**
+⚠️ **<span style="color: rgb(255, 76, 65);">Opmerking:</span> Nadat je de bibliotheken hebt geïmporteerd, klik je op “**Flash**” om het .py-codebestand naar de micro:bit te downloaden. Als de ingebouwde 5×5 LED-matrix een fout aangeeft, moet je deze bibliotheken opnieuw laden.**
 
-## 4.5 Load Code to MU
+## 4.5 Code laden in MU
 
-ここではフォルダ「**Heart beat**」内の「**heartbeat\.py**」を例にとります。
+Hier gebruiken we “**heartbeat\.py**” in de map “**Heart beat**” als voorbeeld.
 
 ![Img](./media/A200.png)
 
-**Method one:**
+**Methode één:**
 
-MUを開き「**Load**」をクリックして、必要なファイルを開きます。
+Open MU en klik op “**Laden**” om het gewenste bestand te openen.
 
 ![Img](./media/A341.png)
 
 ![Img](./media/A345.png)
 
-読み込まれました:
+Geladen:
 
 ![Img](./media/A354.png)
 
-**Method two:**
+**Methode twee:**
 
-コードを読み込むもっと簡単な方法があります。
+Er is een veel eenvoudigere manier om code te laden.
 
-MUを開き ![Img](./media/A503.png) をクリックし、「**heartbeat\.py**」を選択してMUにドラッグします:
+Open MU en klik ![Img](./media/A503.png), selecteer “**heartbeat\.py**” en sleep het in MU:
 
 ![Img](./media/A521.png)
 
-読み込まれました:
+Geladen:
 
 ![Img](./media/A354.png)
 
-## 4.6 Download Code to Micro:bit
+## 4.6 Code downloaden naar micro:bit
 
-⚠️ **Note:** コードをmicro:bitボードにアップロードすると、元の内容が上書きされるため、次回使用する際は再度インポートする必要があります。
+⚠️ **Opmerking:** Nadat je code naar de micro:bit hebt geüpload, wordt de originele inhoud overschreven, dus moet deze de volgende keer opnieuw worden geïmporteerd.
 
-micro:bitボードをUSBケーブルでコンピューターに接続します。
+Verbind de micro:bit met de computer via een USB-kabel.
 
 ![Img](./media/A252.png)
 
-「**Flash**」をクリックしてコードをmicro:bitボードにロードします。
+Klik op “**Flash**” om de code naar de micro:bit te laden.
 
 ![Img](./media/A3728.png)
 
-ダウンロード後、**micro USBケーブルで電源を入れる**と、オンボードの5×5 LEDマトリクスがループで ![Img](./media/A903.png) と ![Img](./media/A910.png) を表示します。
+Na het downloaden, **zet de voeding aan via de micro-USB-kabel**, en de ingebouwde 5×5 LED-matrix toont ![Img](./media/A903.png) en ![Img](./media/A910.png) in een lus.
 
 ![Img](./media/A22.png)
 
-⚠️ **Note:** コードにエラーが含まれていてもmicro:bitにダウンロードすることはできますが、正しく動作しません。
+⚠️ **Opmerking:** Als de code fouten bevat, kan deze wel naar de micro:bit worden gedownload, maar werkt niet goed.
 
-例：sleep() を誤って sleeps() と書いた場合、「**Flash**」をクリックしてボードにコードをダウンロードすると、5×5 LEDマトリクスにエラーメッセージと不正な行番号が表示されることがあります。
+Bijvoorbeeld, wanneer sleep() per ongeluk is geschreven als sleeps(), klik op “**Flash**” om de code naar de board te downloaden, en kan de 5×5 LED-matrix een foutmelding en een onjuist regelnummer tonen.
 
 ![Img](./media/A4003.png)
 
-「**REPL**」をクリックし、リセットボタン（**micro:bitボードの裏面にあるもの、A/Bボタンではありません**）を押すと、REPL にエラーメッセージが表示されます。
+Klik op “**REPL**” en op de resetknop (**aan de achterkant van de micro:bit, niet de A/B-knop**), en de foutmelding wordt weergegeven in de REPL.
 
 ![Img](./media/A029.png)
 
 ![Img](./media/A033.png)
 
-「**REPL**」を再度クリックして閉じます。エラーを修正した後、「**Flash**」をクリックしてコードを再ダウンロードします。
+Klik nogmaals op “**REPL**” om het te sluiten. Nadat je de fout hebt gecorrigeerd, klik je op “**Flash**” om de code opnieuw te downloaden.
 
-コードを書いたら「**Check**」をクリックしてコードが正しいことを確認します。例えば「**Check**」をクリックするとMUがエラーを指摘します。
+Nadat je de code hebt geschreven, klik je op “**Check**” om te controleren of de code correct is. Bijvoorbeeld, klik op “**Check**” en MU zal fouten aangeven.
 
 ![Img](./media/A119.png)
 
-指示に従ってコードを修正し、再度「**Check**」をクリックしてコードが正しくなったことを確認します。
+Pas de code aan volgens de aanwijzingen en klik vervolgens opnieuw op “**Check**” om te controleren of de code nu correct is.
 
 ![Img](./media/A134.png)
 
-MUに関するさらに多くのチュートリアルは次をご覧ください: [https://codewith.mu/en/tutorials/](https://codewith.mu/en/tutorials/)
+Voor meer MU-tutorials, bezoek: [https://codewith.mu/en/tutorials/](https://codewith.mu/en/tutorials/)

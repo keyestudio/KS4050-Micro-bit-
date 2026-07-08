@@ -1,112 +1,112 @@
-## トラブルシューティング
+## Probleemoplossing
 
-コードがMicro:bitにダウンロードできず、MAINTENANCEドライブが表示される。
+Code kan niet naar de Micro:bit worden gedownload en de MAINTENANCE-schijf verschijnt.
 
-#### 1. 問題
+#### 1. Probleem
 
-最近、多くのユーザーがコードをダウンロードしてもMicro:bitボードが反応しないという問題に遭遇しています。
+Onlangs ondervinden veel gebruikers dat de Micro:bit niet reageert wanneer ze code proberen te downloaden.
 
-操作方法が正しい場合でも、誤ってリセットボタンを押してMAINTENANCEモードに入ってしまったり、操作ミスでファームウェアが失われている可能性があります。
+Als je de handelingen correct uitvoert, heb je mogelijk per ongeluk de resetknop ingedrukt en ben je in de MAINTENANCE-modus terechtgekomen, of is de firmware verloren geraakt door een verkeerde handeling.
 
-Micro:bitボードを接続すると「**MAINTENANCE**」ドライブが表示される場合、プログラムをダウンロードできないことを意味します。
+Sluit de Micro:bit aan; de “**MAINTENANCE**” schijf verschijnt, wat betekent dat het programma niet kan worden gedownload. 
 
-MAINTENANCEは以下のように表示されます：
+MAINTENANCE wordt als volgt weergegeven:
 
 ![Img](./media/158.png)
 
-#### 2. 解決方法
+#### 2. Oplossing
 
-(1). このページからコンピュータに **<span style="color: rgb(255, 76, 65);">.hex</span> file** をダウンロードしてください。
+(1). Download het **<span style="color: rgb(255, 76, 65);">.hex</span> bestand** van deze pagina naar je computer.
 
-最新のmicro:bitファームウェア-0255をダウンロード: [https://www.microbit.org/get-started/user-guide/firmware/](https://www.microbit.org/get-started/user-guide/firmware/)
+Download de nieuwste micro:bit firmware-0255: [https://www.microbit.org/get-started/user-guide/firmware/](https://www.microbit.org/get-started/user-guide/firmware/)
 
-**<span style="color: rgb(255, 76, 65);">注意：</span>** このウェブサイトからダウンロードしたくない場合は、当チュートリアル内でも提供しています。
+**<span style="color: rgb(255, 76, 65);">Opmerking:</span>** Als je niet van deze website wilt downloaden, bieden we het ook aan in onze handleiding.
 
-(2). 最新のファームウェア（Firmware for V2.20_V2.21.hex）をダウンロードしたら、それを「<span style="color: rgb(255, 76, 65);">MAINTENANCE</span>」にドラッグしてMicro:bitを通常モードに戻します。<span style="color: rgb(255, 76, 65);">Micro:bitボードのモデルに応じて異なるファームウェアを選択してください。ここでは例として Firmware for V2.20_V2.21 を使用しています。</span>
+(2). Nadat de nieuwste firmware(Firmware for V2.20_V2.21.hex) is gedownload, sleep je deze naar de “<span style="color: rgb(255, 76, 65);">MAINTENANCE</span>” om de Micro:bit terug te zetten in de normale modus. <span style="color: rgb(255, 76, 65);">Selecteer de juiste firmware afhankelijk van het model van de Micro:bit. Hier is Firmware for V2.20_V2.21 als voorbeeld gebruikt.</span>
 
 ![Img](./media/326.png)
 
 ![Img](./media/331.png)
 
-#### 3. 「MAINTENANCE」に入らないようにするには
+#### 3. Voorkom dat je in “MAINTENANCE” komt
 
-(1) USBケーブルでボードを接続する際、リセットボタンを**押さない**ようにしてください。USBケーブルを差し込むときに初心者がリセットボタンを誤って押してしまい、ファームウェア書き換えモードが有効になることがよくあります（**<span style="color: rgb(255, 76, 65);">初心者によくあるミス</span>**）。
+(1) Zorg ervoor dat de resetknop **niet** wordt ingedrukt bij het aansluiten van de kaart met de USB-kabel. Veel beginners drukken per ongeluk op de resetknop bij het aansluiten van de USB-kabel, waardoor de firmware-flashmodus wordt ingeschakeld (**<span style="color: rgb(255, 76, 65);">een veelgemaakte fout door beginners</span>**).
 
 ![Img](./media/228.png)
 
-(2) プログラムをダウンロード中にケーブルを急に抜かないでください。そうするとファームウェアが失われ、micro:bitが「MAINTENANCE」モードに入ることがあります。
+(2) Koppel de kabel niet plotseling los tijdens het downloaden van het programma; anders kan de firmware verloren raken en gaat de micro:bit in de “MAINTENANCE” modus.
 
-(3) 実験中の誤配線もショートやファームウェアの喪失を引き起こすことがあります。
+(3) Foute bedrading tijdens het experiment kan ook kortsluiting veroorzaken of verlies van firmware tot gevolg hebben.
 
-#### 4. WebUSBでのダウンロード
+#### 4. Downloaden met WebUSB
 
-Micro:bitをWebUSB (/ device/usb/webusb) でペアリングする際に問題がありますか？
+Problemen met het koppelen van de Micro:bit met WebUSB (/ device/usb/webusb)?
 
-**Step 1: ケーブルを確認する**
+**Stap 1: Controleer de kabel**
 
-micro:bitがmicro USBケーブルでコンピュータに接続されていることを確認してください。接続されていると、WindowsエクスプローラーにMICROBITドライブが表示されるはずです。
+Zorg ervoor dat je micro:bit met een micro USB-kabel op je computer is aangesloten. Je zou een MICROBIT-schijf in Windows Verkenner moeten zien zodra het is aangesloten.
 
 ![Img](./media/321.png)
 
-MICROBITが見える場合は、Step 2に進んでください。
+Als je de MICROBIT ziet, ga dan naar stap 2. 
 
-見えない場合は：
+Als je deze niet ziet:
 
-- USBケーブルが動作していることを確認してください。別のコンピュータでそのケーブルが動作しますか？動作しない場合は、別のケーブルを使用してください。一部のケーブルは電源のみを供給し、データ転送を行わないものがあります。
-- コンピュータの別のUSBポートを試してください。
-- ケーブルは問題ないのにMICROBITドライブが見えない場合、micro:bitに問題がある可能性があります。microbit.orgの[fault finding](https://support.microbit.org/support/solutions/articles/19000024000-fault-finding-with-a-micro-bit)に記載されている追加手順を試してください。
-- これでも解決しない場合は、問題をMicro:bit Foundationに通知するために[support ticket](https://support.microbit.org/support/tickets/new)を作成できます。その場合は、残りの手順はスキップしてください。
+- Zorg dat de USB-kabel werkt. Werkt de kabel op een andere computer? Zo niet, gebruik dan een andere kabel. Sommige kabels leveren alleen stroom en kunnen geen gegevens overdragen.
+- Probeer een andere USB-poort op je computer.
+- Is de kabel goed maar zie je nog steeds de MICROBIT-schijf niet? Hm, dan kan er een probleem met je micro:bit zijn. Probeer de extra stappen die beschreven staan in de [probleemoplossing](https://support.microbit.org/support/solutions/articles/19000024000-fault-finding-with-a-micro-bit) op microbit.org.
+- Als dit niet helpt, kun je een [support ticket](https://support.microbit.org/support/tickets/new) indienen om de Micro:bit Foundation over het probleem te informeren. Als je dat doet, sla de rest van deze stappen over.
 
-**Step 2: ファームウェアのバージョンを確認する**
+**Stap 2: Controleer de firmwareversie**
 
-micro:bit上のファームウェアのバージョンを更新する必要がある場合があります。確認しましょう：
+Het is mogelijk dat de firmwareversie op de micro:bit een update nodig heeft. Laten we het controleren:
 
-① MICROBITドライブに移動します。
+① Ga naar het MICROBIT-station.
 
 ![Img](./media/A8491.png)
 
-② DETAILS.TXTファイルを開きます。
+② Open het DETAILS.TXT-bestand.
 
 ![Img](./media/0452.png)
 
-③ ファイル内でインターフェースのバージョンやブートローダーに関する情報を検索します。
+③ Zoek in het bestand naar relevante informatie over interfaceversies en de bootloader.
 
 ![Img](./media/501.png)
 
-バージョンが0234、0241、0243の場合は、micro:bitのファームウェアを更新する必要があります。Step 3に進み、アップグレード手順に従ってください。
+Als de versie 0234, 0241 of 0243 is, moet je de firmware op je micro:bit bijwerken. Ga naar stap 3 en volg de upgrade-instructies.
 
-バージョンが0249、0257以上であれば、適切なファームウェアが入っています。Step 4へ進んでください。
+Als de versie 0249, 0257 of hoger is, heb je de juiste firmware; ga door naar stap 4.
 
-**Step 3: ファームウェアを更新する**
+**Stap 3: Firmware bijwerken**
 
-① micro:bitボードからUSBケーブルと外部電源を取り外します。
+① Koppel de USB-kabel en de externe voeding los van de micro:bit.
 
-② リセットボタンを押したままUSBケーブルを再接続します。ケーブルを差し込んだらリセットボタンを離して構いません。すると、MICROBITの代わりにMAINTENANCEドライブが表示されます。また、黄色のLEDインジケーターが点灯したままになります。
+② Sluit de USB-kabel opnieuw aan terwijl je de resetknop ingedrukt houdt. Zodra je de kabel aansluit, kun je de resetknop loslaten. Je zou nu MAINTENANCE (in plaats van de MICROBIT) moeten zien. Ook blijft een gele LED-indicator branden. 
 
 ![Img](./media/551.png)
 
 ![Img](./media/AAC1.webp)
 
-③ .hexファイルのファームウェアをダウンロードしてください: [https://microbit.org/guide/firmware/](https://microbit.org/guide/firmware/)。<span style="color: rgb(255, 76, 65);">Micro:bitボードのモデルに応じて異なるファームウェアを選択してください。ここでは例として Firmware for V2.20_V2.21 を使用しています。</span>
+③. Download het firmware .hex-bestand: [https://microbit.org/guide/firmware/](https://microbit.org/guide/firmware/). <span style="color: rgb(255, 76, 65);">Selecteer de juiste firmware afhankelijk van het model van de Micro:bit. Hier is Firmware for V2.20_V2.21 als voorbeeld gebruikt.</span>
 
 ![Img](./media/0629.png)
 
-④ <span style="color: rgb(255, 76, 65);">.hex</span>ファイルを**MAINTENANCE**ドライブにドラッグします。
+④ Sleep het <span style="color: rgb(255, 76, 65);">.hex</span>-bestand naar de **MAINTENANCE**-schijf.
 
 ![Img](./media/331.png)
 
-⑤ .hexファイルのコピー中、黄色のLEDが点滅します。その後LEDが消灯し、micro:bitがリセットされます。MAINTENANCEドライブはMICROBITに変わります。
+⑤ De gele LED knippert terwijl het <span style="color: rgb(255, 76, 65);">.hex</span>-bestand wordt gekopieerd. Daarna gaat de LED uit en wordt de micro:bit opnieuw gestart. De MAINTENANCE-schijf verandert nu weer in MICROBIT.
 
-⑥ アップグレード完了です！コピーした.hexファイルと一致するファームウェアバージョンを確認するために、<span style="color: rgb(255, 76, 65);">DETAILS.TXT</span>ファイルを開いて確認できます。
+⑥ De upgrade is voltooid! Je kunt het <span style="color: rgb(255, 76, 65);">DETAILS.TXT</span>-bestand openen om de firmwareversie te controleren die overeenkomt met die van het .hex-bestand dat je hebt gekopieerd.
 
-ボードの接続、MAINTENANCEモード、ファームウェアのアップグレードについて詳細を知りたい場合は、[Firmware guide](https://microbit.org/guide/firmware/)を参照してください。
+Als je meer wilt weten over het aansluiten van de kaart, de MAINTENANCE-modus en het upgraden van de firmware, raadpleeg dan de [firmwaregids](https://microbit.org/guide/firmware/).
 
-**Step 4: ブラウザのバージョンを確認する**
+**Stap 4: Controleer de versie van de browser**
 
-WebUSBはブラウザのアップデートを必要とする場合があります。ブラウザのバージョンが次のいずれかに合っていることを確認してください: Android、Chrome OS、Linux、macOS、および Windows 10 の Chrome 65+。
+WebUSB kan vereisen dat je je browser bijwerkt. Controleer of je browserversie overeenkomt met een van de volgende: Android, Chrome OS, Linux, macOS en Windows 10 Chrome 65+.
 
-**Step 5: デバイスをペアリングする**
+**Stap 5: Pair device**
 
-ファームウェアを更新したら、Chromeブラウザを開き、エディタに移動して設定で「Pair Device」をクリックしてください。
+Zodra je de firmware hebt bijgewerkt, open je de Chrome-browser, ga je naar de editor en klik je in de instellingen op Pair Device. 
 
-ペアリング手順については、[WebUSB](https://microbit.org/get-started/user-guide/web-usb/) (/ device / usb / webusb) を参照してください。
+Zie [WebUSB](https://microbit.org/get-started/user-guide/web-usb/) (/ device / usb / webusb) voor instructies voor het koppelen.

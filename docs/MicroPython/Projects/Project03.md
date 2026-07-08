@@ -1,91 +1,91 @@
-### 4.3.3 太陽紫外線検出器
+### 4.3.3 Zonne-ultravioletdetector
 
-#### 4.3.3.1 概要
+#### 4.3.3.1 Overzicht
 
 ![Img](./media/top1.png)
 
-太陽紫外線検出器は、太陽からの紫外線の強度を測定するための精密機器です。人間の目には見えない紫外線（UV）を検出し、その強度を定量化します。照度検出器と同様に光電効果をベースとしていますが、その核心は紫外線を選択的に検出する点にあります。
+De zonne-ultravioletdetector is een precisie-instrument dat gebruikt wordt om de intensiteit van ultraviolette straling van de zon te meten. Het detecteert ultraviolette (UV) straling die onzichtbaar is voor het menselijk oog en kwantificeert de intensiteit ervan. Net als lichtintensiteitsdetectors zijn ze ook gebaseerd op het foto-elektrisch effect, maar de kern ligt in de selectieve detectie van ultraviolette straling.
 
-本プロジェクトでは、OLEDが検出した紫外線強度をリアルタイムに表示します。ある値を超えると、ボード上のスピーカーがアラームを鳴らし、5×5 LEDマトリクスが警告用のパターンを表示します。
+In dit project toont de OLED de gedetecteerde ultraviolette intensiteit in realtime. Wanneer deze een bepaalde waarde overschrijdt, geeft de speaker op de kaart een alarm en toont de 5×5 LED-matrix een patroon als waarschuwing.
 
-紫外線検出器は「紫外線」を定量化する必要のあるほぼすべての場面で広く使用されています。UV硬化ランプや日焼け止め製品のテスト、紫外線光線療法機器、浄水システムや空気清浄システム内の紫外線殺菌ランプの監視などが含まれます。
+De zonne-ultravioletdetector wordt veel gebruikt in vrijwel alle situaties waar de kwantificering van "ultraviolet licht" vereist is, inclusief testen van UV-uithardingslampen en zonnebrandproducten, ultraviolet fototherapie-apparatuur, bewaking van ultraviolet sterilisatielampen in waterzuiverings- en luchtreinigingssystemen, enz.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.3.2 コンポーネント知識
+#### 4.3.3.2 Kennis over componenten
 
 ![Img](./media/2top.png)
 
-**Solar Ultraviolet Sensor**
+**Zonne-ultravioletsensor**
 
 ![Img](./media/UV-sensor.png)
 
-紫外線センサは紫外線を検出するためのもので、主に半導体フォトダイオードに基づく G365S01M で構成されています。環境中の紫外線照度を、マイコン（例：micro:bit ボード）で読み取れるアナログ電圧信号に変換できます。回路図は以下の通りです。
+De ultravioletsensor wordt gebruikt om ultraviolette straling te detecteren en bestaat voornamelijk uit de G365S01M gebaseerd op halfgeleiderfotodiodes. Het kan de UV-stralingsintensiteit in de omgeving omzetten in een analoog spanningssignaal dat uitgelezen kan worden door een single-chip microcomputer (zoals een micro:bit board). Het schema ziet er als volgt uit:
 
 ![Img](./media/UV.png)
 
-フォト電気変換：センサ内部の紫外線フォトダイオードが紫外線にさらされると、非常に微弱な電流が発生します（紫外線強度に比例）。
+Foto-elektrische omzetting: Wanneer de ultraviolette fotodiode in de sensor wordt blootgesteld aan ultraviolet licht, genereert deze een zeer zwakke stroom (evenredig met de UV-intensiteit).
 
-電流増幅：この微弱な電流は内部に統合されたオペアンプで増幅されます。
+Stroomversterking: Deze zwakke stroom wordt versterkt door de intern geïntegreerde operationele versterker.
 
-信号出力：増幅された信号がピンから直接アナログ電圧として出力されます。電圧値は通常0V〜1Vの範囲です（3.3V電源時）。紫外線強度が強いほど電圧は高くなります。
+Signaaluitgang: Het versterkte signaal wordt direct als analoge spanning uit een pen uitgegeven. De spanningswaarde ligt gewoonlijk tussen 0V en 1V (bij een voedingsspanning van 3.3V). Hoe sterker de UV-intensiteit, hoe hoger de spanning.
 
-**仕様:**
+**Parameters:**
 
-- 動作電圧: DC 5V
-- 応答波長ピーク: 355nm (λmax)
-- ピーク感度 (355nm) : 0.18A/W (Rmax)
-- スペクトル応答範囲: 220~370nm
-- 紫外/可視光応答比 (Rmax/R400nm): > ![Img](media/103.png)(VB)
+- Voedingsspanning: DC 5V
+- Piekresponsgolflengte: 355nm (λmax)
+- Piekgevoeligheid (355nm) : 0.18A/W (Rmax)
+- Spectraal responsbereik: 220~370nm
+- UV/zichtbaar licht responsverhouding (Rmax/R400nm): > ![Img](media/103.png)(VB)
 
-**Microbit 5×5LED マトリクス**
+**micro:bit 5×5 LED-matrix**
 
 ![Img](./media/j101.png)
 
-micro:bit ボードのLEDマトリクスは格子状に25個のLEDを含みます。テストコード内で位置値を指定することで特定のLEDを制御できます。理論上は複数のLEDを同時に点灯させてパターン、数字、スクロール文字などを表示できます。
+De LED-matrix van het micro:bit board bevat 25 LED's in een raster. We kunnen een bepaalde LED aansturen door de positie in de testcode op te geven. Theoretisch kunnen we meerdere LED's tegelijkertijd inschakelen om patronen, cijfers en scrollende tekens weer te geven.
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.3.3 必要な部品
+#### 4.3.3.3 Vereiste componenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|   micro:bit V2 メインボード ×1   |        micro:bit シールド ×1         |           OLED ディスプレイ ×1           |
+|   micro:bit V2 hoofdboard ×1   |        micro:bit shield ×1         |           OLED display ×1           |
 |![Img](./media/UV-sensor1.png)|![Img](./media/usb.png) |![Img](./media/4pin.png)|
-|     紫外線センサ ×1      |         micro USB ケーブル ×1          | 4 ピン ワイヤ ×1 |
+|     ultravioletsensor ×1      |         micro USB-kabel ×1          | 4 pin draad ×1 |
 |![Img](./media/3pin.png)|![Img](./media/batterycase.png)|![Img](./media/AAbattery.png)|
-|         3 ピン ワイヤ ×1          |         電池ホルダー ×1          |  AA 電池（**自分で用意**） ×6   |
+|         3 pin draad ×1          |         batterijhouder ×1          |  AA-batterij(**zelf mee te nemen**) ×6   |
 
-#### 4.3.3.4 配線図
+#### 4.3.3.4 Aansluitschema
 
-⚠️ **配線の際はワイヤの色にご注意ください。**
+⚠️ **Let bij het aansluiten op de draadkleuren.**
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| OLED display | draadkleur | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
-|     GND      |   black    |          G           |          G          |
-|     VCC      |    red     |          V2          |          V          |
-|     SDA      |    blue    |          20          |         P20         |
-|     SCL      |   green    |          19          |         P19         |
+|     GND      |   zwart    |          G           |          G          |
+|     VCC      |    rood     |          V2          |          V          |
+|     SDA      |    blauw    |          20          |         P20         |
+|     SCL      |   groen    |          19          |         P19         |
 
-| ultraviolet sensor | wire color | micro:bit shield pin | micro:bit board pin |
+| ultravioletsensor | draadkleur | micro:bit shield pin | micro:bit board pin |
 | :----------------: | :--------: | :------------------: | :-----------------: |
-|         G          |   black    |          G           |          G          |
-|         V          |    red     |          V2          |          V          |
-|         S          |   yellow   |          1           |         P1          |
+|         G          |   zwart    |          G           |          G          |
+|         V          |    rood     |          V2          |          V          |
+|         S          |   geel   |          1           |         P1          |
 
 ![Img](./media/couj3.png)
 
-#### 4.3.3.5 コードフロー
+#### 4.3.3.5 Stroomschema van de code
 
 ![Img](./media/flow-chart-03.png)
 
-#### 4.3.3.6 テストコード
+#### 4.3.3.6 Testcode
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: Microbit ボードにコードをダウンロードする前に、ライブラリファイル “oled_ssd1306\.py” をインポートしてください。参照：</span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: Before downloading the code to the Microbit board, please import the library file “oled_ssd1306\.py” refering to </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Tip 2: if() 文内のしきい値 5 は実際の状況に応じて変更できます。**
+⚠️ **Tip 2: De drempelwaarde 5 in de if()-voorwaarde kan worden aangepast aan de werkelijke situatie.**
 
 **Complete code:**
 
@@ -96,56 +96,56 @@ Function: OLED displays the intensity of ultraviolet rays and the ultraviolet se
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''
-# import related libraries
+# importeer gerelateerde bibliotheken
 from microbit import *
 from oled_ssd1306 import *
 import music
 import math
 
-# initialize and clear oled
-initialize()  # initialize oled
-clear_oled()  # clear oled
+# initialiseer en wis oled
+initialize()  # initialiseer oled
+clear_oled()  # wis oled
 
-# Initialize the ADC pin (the ultraviolet sensor is connected to pin1)
+# Initialiseer de ADC-pin (de ultraviolet sensor is verbonden met pin1)
 uv_sensor = pin1
 
 def read_uv_index():
-    # Read the analog value (0-1023 corresponds to 0-5.0V)
+    # Lees de analoge waarde (0-1023 corresponds to 0-5.0V)
     raw_value = uv_sensor.read_analog()
-    # Make sure the value is within the valid range
+    # Zorg dat de waarde binnen het geldige bereik valt
     if raw_value > 1023:
         raw_value = 1023
     elif raw_value < 0:
         raw_value = 0
-    # Map to the ultraviolet index range of 0 to 15
-    # The mapping range can be adjusted according to the actual characteristics of the sensor
+    # Map naar het ultraviolet-indexbereik van 0 tot 15
+    # Het mappingsbereik kan worden aangepast op basis van de werkelijke karakteristieken van de sensor
     uvi = raw_value * (15.0 / 1023)
 
     return round(uvi, 1)
 
 while True:
-    clear_oled()   # clear OLED
-    uv = read_uv_index() # Read the ultraviolet intensity level detected by the ultraviolet sensor
-    add_text(0, 0, "UV Intensity:")  # Display the character string in the corresponding position of OLED
-    add_text(14, 0, str(int(uv)))  # Display Ultraviolet intensity level in the corresponding position of OLED
-    if uv >= 5:    # when uv level >=5
-       display.show(Image.NO)    # LED matrix displays the no pattern
-       music.play("B5:4")        # speaker plays B5 tone
+    clear_oled()   # wis OLED
+    uv = read_uv_index() # Lees het ultraviolet-intensiteitsniveau dat door de ultravioletsensor is gedetecteerd
+    add_text(0, 0, "UV Intensity:")  # Toon de tekenreeks op de aangegeven positie van het OLED
+    add_text(14, 0, str(int(uv)))  # Toon het ultraviolet-intensiteitsniveau op de aangegeven positie van het OLED
+    if uv >= 5:    # wanneer uv-niveau >=5
+       display.show(Image.NO)    # LED-matrix toont het NO-patroon
+       music.play("B5:4")        # luidspreker speelt toon B5
        sleep(100)
-       music.play("C5:4")        # speaker plays C5 tone
-       display.show(Image.SAD)   # LED matrix displays the sad pattern
+       music.play("C5:4")        # luidspreker speelt toon C5
+       display.show(Image.SAD)   # LED-matrix toont het verdrietige patroon
        sleep(100)
-    else: # or
-       display.show(Image.HAPPY)  # LED matrix displays the happy pattern
-       music.reset()              # no tone
+    else: # anders
+       display.show(Image.HAPPY)  # LED-matrix toont het blije patroon
+       music.reset()              # geen toon
     sleep(1000)
 ```
 
 ![Img](./media/line1.png)
 
-**簡単な説明:**
+**Korte uitleg:**
 
-① microbit、oled_ssd1306、music、math のライブラリをインポートします。
+① Importeer de bibliotheken microbit, oled_ssd1306, music en math.
 
 ```Python
 from microbit import *
@@ -154,88 +154,88 @@ import music
 import math
 ```
 
-② OLED を初期化し、クリアします。
+② Initialiseer OLED-pixels, wis het OLED.
 
 ```Python
-initialize()  # initialize oled
-clear_oled()  # clear oled
+initialize()  # initialiseer OLED
+clear_oled()  # wis OLED
 ```
 
-③ 太陽紫外線センサのピンを初期化します。
+③ Initialiseer de pin van de zonne-ultravioletsensor.
 
 ```Python
 uv_sensor = pin1
 ```
 
-④ センサが検出した紫外線値を返すサブ関数を定義します。
+④ Definieer de subfunctie voor de door de sensor gedetecteerde ultravioletwaarde.
 
 ```Python
 def read_uv_index():
-    # Read the analog value (0-1023 corresponds to 0-3.3V)
+    # Lees de analoge waarde (0-1023 corresponds to 0-3.3V)
     raw_value = uv_sensor.read_analog()
-    # Make sure the value is within the valid range
+    # Zorg dat de waarde binnen het geldige bereik valt
     if raw_value > 1023:
         raw_value = 1023
     elif raw_value < 0:
         raw_value = 0
-    # Map to the ultraviolet index range of 0 to 15
-    # The mapping range can be adjusted according to the actual characteristics of the sensor
+    # Map naar het ultraviolet-indexbereik van 0 tot 15
+    # Het mappingsbereik kan worden aangepast op basis van de werkelijke karakteristieken van de sensor
     uvi = raw_value * (15.0 / 1023)
 
     return round(uvi, 1)
 ```
 
-⑤ センサの紫外線値を読み取りOLEDに表示します。
+⑤ Lees de ultravioletwaarde van de sensor en toon deze op de OLED.
 
 ```Python
-uv = read_uv_index() # Read the ultraviolet intensity level detected by the ultraviolet sensor
-add_text(0, 0, "UV Intensity:")  # Display the character string in the corresponding position of OLED
-add_text(14, 0, str(int(uv)))  # Display Ultraviolet intensity level in the corresponding position of OLED
+uv = read_uv_index() # Lees het ultraviolet-intensiteitsniveau dat door de ultravioletsensor is gedetecteerd
+add_text(0, 0, "UV Intensity:")  # Toon de tekenreeks op de aangegeven positie van het OLED
+add_text(14, 0, str(int(uv)))  # Toon het ultraviolet-intensiteitsniveau op de aangegeven positie van het OLED
 ```
 
-⑥ 判定文: if()...else...
+⑥ Beslissingsstructuur: if()...else...
 
-太陽光の検出された紫外線強度が5以上の場合、5×5 LEDマトリクスは ![Img](./media/ab1.png) と ![Img](./media/ab2.png) を表示し、スピーカーがアラームを鳴らします。そうでない場合、マトリクスは ![Img](./media/ab3.png) を表示し、スピーカーはアラームを鳴らしません。
+Wanneer de gedetecteerde ultravioletintensiteit van zonlicht groter dan of gelijk aan 5 is, toont de 5×5 LED-matrix ![Img](./media/ab1.png) en ![Img](./media/ab2.png), en geeft de speaker alarm. Anders toont de matrix ![Img](./media/ab3.png) en geeft de speaker geen alarm.
 
 ```Python
-if uv >= 5:    # when uv level >=5
-   display.show(Image.NO)    # LED matrix displays the no pattern
-   music.play("B5:4")        # speaker plays B5 tone
+if uv >= 5:    # wanneer uv-niveau >=5
+   display.show(Image.NO)    # LED-matrix toont het NO-patroon
+   music.play("B5:4")        # luidspreker speelt toon B5
    sleep(100)
-   music.play("C5:4")        # speaker plays C5 tone
-   display.show(Image.SAD)   # LED matrix displays the sad pattern
+   music.play("C5:4")        # luidspreker speelt toon C5
+   display.show(Image.SAD)   # LED-matrix toont het verdrietige patroon
    sleep(100)
-else: # or
-   display.show(Image.HAPPY)  # LED matrix displays the happy pattern
-   music.reset()              # no tone
+else: # anders
+   display.show(Image.HAPPY)  # LED-matrix toont het blije patroon
+   music.reset()              # geen toon
 ```
 
-⑦ 1000ms（1秒）待機します。
+⑦ Pauze 1000ms (1s).
 
 ```Python
 sleep(1000)
 ```
 
-#### 4.3.3.7 テスト結果
+#### 4.3.3.7 Testresultaat
 
 ![Img](./media/4top.png)
 
-配線後、micro USB ケーブルで電源を入れ、外部電源（6本のAA電池）を接続して十分な電源供給を確保し、「<span style="color: rgb(255, 76, 65);">Flash</span>」をクリックしてコードをmicro:bitボードにダウンロードします。
+Na het aansluiten en inschakelen via micro USB-kabel, sluit externe voeding aan (6 AA-batterijen) om voldoende stroomvoorziening te garanderen, en klik op “<span style="color: rgb(255, 76, 65);">Flash</span>” om de code naar het micro:bit board te downloaden.
 
 ![Img](./media/A125.png)
 
-テストコードをアップロードしたら、micro:bit の裏面にあるリセットボタンを押してください。
+Na het uploaden van de testcode, druk op de resetknop aan de achterkant van de micro:bit.
 
 ![Img](./media/A455.png)
 
-⚠️ **注意:** 紫外線センサのテスト環境: 正午前後の日光（10:00〜14:00）；影を避ける；センサを直接太陽に向けること。
+⚠️ **Opmerking:** Testomgeving voor de ultravioletsensor: middagzonlicht (10:00-14:00); vermijd schaduw; richt de sensor rechtstreeks naar de zon.
 
-OLEDは検出された紫外線強度をリアルタイムで表示します。太陽光の検出された紫外線強度が5以上の場合、5×5 LEDマトリクスは ![Img](./media/ab1.png) と ![Img](./media/ab2.png) を表示し、スピーカーがアラームを鳴らします。そうでない場合、マトリクスは ![Img](./media/ab3.png) を表示し、スピーカーはアラームを鳴らしません。
+De OLED toont de gedetecteerde ultravioletintensiteit in realtime. Wanneer de gedetecteerde ultravioletintensiteit van zonlicht groter dan of gelijk aan 5 is, toont de 5×5 LED-matrix ![Img](./media/ab1.png) en ![Img](./media/ab2.png), en geeft de speaker alarm. Anders toont de matrix ![Img](./media/ab3.png) en geeft de speaker geen alarm.
 
 ![Img](./media/dongtu-3.gif)
 
-⚠️ **注意: 実験で使用するブロック（building blocks）はこのキットに含まれていません。**
+⚠️ **Opmerking: De bouwstenen in het experiment zijn niet inbegrepen in deze kit.**
 
-<span style="color: rgb(0, 209, 0);">（**Tip:** 結果が観測されない場合は、micro:bit ボードのリセットボタンを押してください。）</span>
+<span style="color: rgb(0, 209, 0);">(**Tip:** Als er geen resultaat wordt waargenomen, druk dan op de resetknop van het micro:bit board.)</span>
 
 ![Img](./media/4bottom.png)

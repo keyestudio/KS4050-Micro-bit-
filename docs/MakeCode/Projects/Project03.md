@@ -1,132 +1,132 @@
-### 3.3.3 太陽紫外線検出器
+### 3.3.3 Solar Ultraviolet Detector
 
-#### 3.3.3.1 概要
+#### 3.3.3.1 Overzicht
 
 ![Img](./media/top1.png)
 
-太陽紫外線検出器は、太陽からの紫外線放射の強度を測定するための精密機器です。人間の目には見えない紫外線（UV）を検出し、その強度を定量化します。光強度検出器と同様に光電効果に基づいていますが、コアとなるのは紫外線を選択的に検出する点にあります。
+De solar ultraviolet detector is een nauwkeurig instrument dat wordt gebruikt om de intensiteit van ultraviolette straling van de zon te meten. Het detecteert ultraviolette (UV) straling die voor het menselijk oog onzichtbaar is en kwantificeert de intensiteit ervan. Net als lichtintensiteitsdetectors zijn ze ook gebaseerd op het foto-elektrische effect, maar de kern ligt in de selectieve detectie van ultravioletstraling.
 
-このプロジェクトでは、OLED に検出した紫外線強度をリアルタイムで表示します。ある値を超えると、基板上のスピーカーが警報を鳴らし、5×5 LED マトリクスがパターンを表示して警告を行います。
+In dit project zal de OLED de gedetecteerde ultraviolette intensiteit in real-time weergeven. Wanneer deze een bepaalde waarde overschrijdt, zal de luidspreker op het bord alarm slaan en zal de 5×5 LED-matrix een patroon tonen als waarschuwing.
 
-太陽紫外線検出器は、UV 硬化ランプや日焼け止め製品のテスト、紫外線光線療法機器、水処理・空気浄化システムの紫外線殺菌ランプの監視など、「紫外線」を定量化する必要があるほぼすべての場面で広く使用されています。
+De solar ultraviolet detector wordt veel gebruikt in vrijwel alle situaties waarin kwantificering van “ultraviolet licht” vereist is, waaronder testen van UV-uithardingslampen en zonnebrandproducten, ultravioletfototherapie-apparatuur, bewaking van ultraviolet-sterilisatielampen in waterzuiveringssystemen en luchtreinigingssystemen, enz.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.3.2 部品の説明
+#### 3.3.3.2 Componentkennis
 
 ![Img](./media/2top.png)
 
-**太陽紫外線センサー**
+**Solar Ultraviolet Sensor**
 
 ![Img](./media/UV-sensor.png)
 
-この紫外線センサーは紫外線を検出するためのもので、主に半導体フォトダイオードに基づく G365S01M で構成されています。周囲の UV 放射強度をマイコン（例えば micro:bit ボード）が読み取れるアナログ電圧信号に変換できます。概略図は次の通りです。
+De ultraviolet-sensor wordt gebruikt om ultravioletstraling te detecteren en bestaat voornamelijk uit de G365S01M gebaseerd op halfgeleiderfotodiodes. Hij kan de UV-stralingsintensiteit in de omgeving omzetten in een analoog spanningssignaal dat kan worden uitgelezen door een microcontroller (zoals een micro:bit-bord). Het schema ziet er als volgt uit:
 
 ![Img](./media/UV.png)
 
-光電変換: センサー内部の紫外線フォトダイオードが紫外線にさらされると、非常に微弱な電流（UV 強度に比例）を発生します。
+Foto-elektrische omzetting: Wanneer de ultraviolette fotodiode in de sensor wordt blootgesteld aan ultraviolet licht, genereert deze een uiterst zwakke stroom (evenredig met de UV-intensiteit).
 
-電流増幅: この微弱な電流は内部に組み込まれたオペアンプによって増幅されます。
+Stroomversterking: Deze zwakke stroom wordt versterkt door de intern geïntegreerde operationele versterker.
 
-信号出力: 増幅された信号はピンからアナログ電圧として直接出力されます。電圧値は通常 0V から 1V の範囲（3.3V 電源時）で、UV 強度が強いほど電圧が高くなります。
+Signaaluitgang: Het versterkte signaal wordt direct als een analoge spanning uitgegeven via een pin. De spanningswaarde ligt gewoonlijk tussen 0V en 1V (bij een voedingsspanning van 3.3V). Hoe sterker de UV-intensiteit, hoe hoger de spanning zal zijn.
 
-**パラメータ:**
+**Parameters:**
 
-- 動作電圧: DC 5V
-- 最大応答波長: 355nm (λmax)
-- 最大感度（355nm）: 0.18A/W (Rmax)
-- スペクトル応答範囲: 220~370nm
-- UV/可視光応答度比 (Rmax/R400nm): > ![Img](./media/103.png)(VB)
+- Betriebs- bzw. Operating voltage: DC 5V
+- Peak response wavelength: 355nm (λmax)
+- Peak responsivity (355nm) : 0.18A/W (Rmax)
+- Spectral response range: 220~370nm
+- UV/visible light responsivity ratio(Rmax/R400nm): > ![Img](./media/103.png)(VB)
 
-**micro:bit の 5×5 LED マトリクス**
+**Micro:bit 5×5 LED Matrix**
 
 ![Img](./media/j101.png)
 
-micro:bit ボードの LED マトリクスは格子状に 25 個の LED を含みます。テストコード内で位置番号を指定することで特定の LED を制御できます。理論上、複数の LED を同時に点灯させてパターン、数字、スクロール文字などを表示できます。
+De LED-matrix van het micro:bit-bord bevat 25 LEDs in een raster. We kunnen een bepaalde LED aansturen door zijn positiewaarde in de testcode op te nemen. Theoretisch kunnen we meerdere LEDs tegelijk inschakelen om patronen, cijfers en scrollende tekens te tonen.
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.3.3 必要部品
+#### 3.3.3.3 Vereiste componenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|   micro:bit V2 メインボード ×1   |        micro:bit シールド ×1         |OLED ディスプレイ ×1 |
+|   micro:bit V2 hoofdbord ×1   |        micro:bit uitbreidingsbord ×1         |OLED display ×1 |
 |![Img](./media/UV-sensor1.png)|![Img](./media/usb.png) |![Img](./media/4pin.png)|
-| 紫外線センサー ×1 |micro USB ケーブル ×1|4ピンケーブル ×1 |
+| ultraviolet-sensor ×1 |micro USB-kabel×1|4-aderige kabel ×1 |
 |![Img](./media/3pin.png)|![Img](./media/batterycase.png)|![Img](./media/AAbattery.png)|
-|3ピンケーブル ×1 |電池ホルダー ×1|単三電池（**自分でご用意ください**） ×6|
+|3-aderige kabel ×1 |batterijhouder ×1|AA-batterijen(**zelf mee te brengen**) ×6|
 
-#### 3.3.3.4 配線図
+#### 3.3.3.4 Aansluitschema
 
-⚠️ **配線する際は、配線の色にご注意ください。**
+⚠️ **Let op de kleur van de draden bij het aansluiten.**
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| OLED display | draadkleur | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| GND | 黒 | G | G |
-| VCC | 赤 | V2 | V |
-| SDA | 青 | 20 | P20 |
-| SCL | 緑 | 19 | P19 |
+| GND | black | G | G |
+| VCC | red | V2 | V |
+| SDA | blue | 20 | P20 |
+| SCL | green | 19 | P19 |
 
-| 紫外線センサー | wire color | micro:bit shield pin | micro:bit board pin |
+|ultraviolet sensor| draadkleur | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| G | 黒 | G | G |
-| V | 赤 | V2 | V |
-| S | 黄 | 1 | P1 |
+| G | black | G | G |
+| V | red | V2 | V |
+| S | yellow | 1 | P1 |
 
 ![Img](./media/couj3.png)
 
-#### 3.3.3.5 コードの流れ
+#### 3.3.3.5 Codeflow
 
 ![Img](./media/flow-chart-3.png)
 
-#### 3.3.3.6 テストコード
+#### 3.3.3.6 Testcode
 
-⚠️ **if() 条件のしきい値 5 は実際の状況に応じて変更できます。**
+⚠️ **Let op: de drempelwaarde 5 in de if()-voorwaarde kan worden aangepast aan de werkelijke situatie.**
 
-**完全なコード:**
+**Volledige code:**
 
 ![Img](./media/couj03.png)
 
 ![Img](./media/line1.png)
 
-**簡単な説明:**
+**Korte uitleg:**
 
-① OLED のピクセルを初期化し、OLED をクリアする。 
+① Initialiseer OLED-pixels, wis de OLED.
 
 ![Img](./media/cou06.png)
 
-② OLED に太陽の紫外線強度を1行で表示する。
+② OLED toont de zonne-ultraviolette intensiteit op één regel.
 
 ![Img](./media/cou11.png)
 
-③ 判定文: if()...else...
+③ Beslissing: if()...else...
 
-検出した太陽の紫外線強度が 5 以上の場合、5×5 LED マトリクスは ![Img](./media/ab1.png) と ![Img](./media/ab2.png) を表示し、スピーカーが警報を鳴らします。そうでなければ、マトリクスは ![Img](./media/ab3.png) を表示し、スピーカーは鳴りません。
+Wanneer de gedetecteerde ultraviolet-intensiteit van zonlicht groter dan of gelijk aan 5 is, toont de 5×5 LED-matrix ![Img](./media/ab1.png) en ![Img](./media/ab2.png), en geeft de luidspreker alarm. Anders toont de matrix ![Img](./media/ab3.png) en geeft de luidspreker geen alarm.
 
 ![Img](./media/cou12.png)
 
-④ 1000ms（1秒）待機する。
+④ Pauze 1000 ms (1 s).
 
 ![Img](./media/cou05.png)
 
-#### 3.3.3.7 テスト結果
+#### 3.3.3.7 Testresultaat
 
 ![Img](./media/4top.png)
 
-配線を行い micro USB ケーブルで電源を入れた後、外部電源（単三電池6本）に接続して十分な電源供給を確保してください。
+Na het aansluiten en inschakelen via de micro USB-kabel, verbind met externe voeding (6 AA-batterijen) om voldoende stroomvoorziening te garanderen.
 
-Windows 10 用アプリでは、ダウンロードをクリックするだけです。ブラウザの場合は「.hex」ファイルを micro:bit ボードに送ってください。
+For Windows 10 App, just click download. For browser, send the “.hex” file to the micro:bit board.
 
-⚠️ **注意:** 紫外線センサーのテスト環境: 正午前後（10:00〜14:00）の日光；日陰を避ける；センサーを直接太陽に向けてください。
+⚠️ **Opmerking:** Testomgeving voor de ultraviolet-sensor: middagzonlicht (10:00–14:00); vermijd schaduw; richt de sensor rechtstreeks naar de zon.
 
-テストコードを micro:bit ボードにアップロードすると、OLED に検出した紫外線強度がリアルタイムで表示されます。
+Na het uploaden van de testcode naar het micro:bit-bord, toont de OLED de gedetecteerde ultraviolette intensiteit in real-time.
 
-検出した太陽の紫外線強度が 5 以上の場合、5×5 LED マトリクスは ![Img](./media/ab1.png) と ![Img](./media/ab2.png) を表示し、スピーカーが警報を鳴らします。そうでなければ、マトリクスは ![Img](./media/ab3.png) を表示し、スピーカーは鳴りません。
+Wanneer de gedetecteerde ultraviolet-intensiteit van zonlicht groter dan of gelijk aan 5 is, toont de 5×5 LED-matrix ![Img](./media/ab1.png) en ![Img](./media/ab2.png), en geeft de luidspreker alarm. Anders toont de matrix ![Img](./media/ab3.png) en geeft de luidspreker geen alarm.
 
 ![Img](./media/dongtu-3.gif)
 
-⚠️ **注意: 実験で使用しているブロックはこのキットには含まれていません。**
+⚠️ **Opmerking: De bouwstenen in het experiment zijn niet inbegrepen in deze kit.**
 
-<span style="color: rgb(0, 209, 0);">(**ヒント:** 結果が表示されない場合は、micro:bit ボードのリセットボタンを押してください。)</span>
+<span style="color: rgb(0, 209, 0);">(**Tip:** Als er geen resultaat wordt waargenomen, druk dan op de resetknop van het micro:bit-bord.)</span>
 
 ![Img](./media/4bottom.png)
