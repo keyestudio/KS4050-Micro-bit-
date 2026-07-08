@@ -1,102 +1,102 @@
-### 3.3.4 Intelligenter Lärmmesser
+### 3.3.4 Probador de Ruido Inteligente
 
-#### 3.3.4.1 Überblick
+#### 3.3.4.1 Descripción general
 
 ![Img](./media/top1.png)
 
-Der intelligente Lärmmesser, auch bekannt als Schallpegelmessgerät oder Dezibelmesser, dient zur Erfassung von Lärm. Lärm wird in verschiedene Stufen eingeteilt, und das Mikrofon des micro:bit erkennt dessen Intensität in der Umgebung in Echtzeit. Je nach Pegel teilt der micro:bit ihn in mehrere Grade ein.
+El probador de ruido inteligente, también conocido como sonómetro o medidor de decibelios, se utiliza para detectar el ruido. El ruido se clasifica en diferentes niveles, y el micrófono del micro:bit detectará su intensidad en el entorno en tiempo real. Según los niveles, el micro:bit lo divide en varios grados.
 
-In diesem Projekt zeigt das OLED-Display den aktuellen Lärmpegel in Echtzeit an, und die 5×5-LED-Matrix schaltet einige LEDs entsprechend dem Lärmpegel ein/aus.
+En este proyecto, la pantalla OLED mostrará el nivel de ruido actual en tiempo real, y la matriz de LED 5×5 encenderá/apagará algunos LED según el nivel de ruido.
 
-Diese Art von Gerät hat die technische Hürde und die Kosten der Lärmüberwachung deutlich gesenkt und wird daher häufig in der Umweltlärmmessung, Arbeitsschutz, auf Baustellen und in Unterhaltungsstätten usw. eingesetzt.
+Este tipo de dispositivo ha reducido significativamente el umbral técnico y el costo del monitoreo de ruido, por lo que se aplica ampliamente al monitoreo de ruido ambiental, salud y seguridad ocupacional, obras de construcción y locales de entretenimiento, etc.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.4.2 Komponentenwissen
+#### 3.3.4.2 Conocimiento de componentes
 
 ![Img](./media/2top.png)
 
-**Micro:bit Microphone**
+**Micrófono del micro:bit**
 
 ![Img](./media/j1101.png)
 
-Das micro:bit V2-Board ist mit einem Mikrofon ausgestattet, das Geräusche und Audiosignale erkennt. Das Mikrofon befindet sich oben auf dem Board (das kleine Loch, das zur Erfassung von Umgebungsgeräuschen dient; eine LED-Anzeige befindet sich neben dem Loch). Der Chip, der das Mikrofon steuert und verarbeitet, befindet sich auf der Rückseite des Boards.
+La placa micro:bit V2 está equipada con un micrófono que detecta sonidos y señales de audio. El micrófono está colocado en la parte superior de la placa (el pequeño orificio, que se usa para captar las señales de sonido ambiental, y un indicador LED está junto al orificio). El chip que controla y procesa el micrófono se encuentra en la parte posterior de la placa.
 
-Beim Gebrauch einfach das micro:bit-Board mit der Vorderseite nach oben legen.
+Al usarlo, simplemente coloque la placa micro:bit con la cara hacia arriba.
 
 ![Img](./media/j1113.png)
 
-Wenn das Board einen Ton erkennt, leuchtet die LED-Anzeige des Mikrofons auf.
+Cuando la placa detecta sonido, se enciende el indicador LED del micrófono.
 
 ![Img](./media/j1112.png)
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.4.3 Benötigte Komponenten
+#### 3.3.4.3 Componentes requeridos
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    micro:bit V2 Hauptplatine ×1    |        micro:bit Shield ×1         |OLED-Anzeige ×1 |
+|    micro:bit V2 placa principal ×1    |        shield para micro:bit ×1         |Pantalla OLED ×1 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-| Micro-USB-Kabel ×1 |4-Pin-Kabel ×1 |Batteriehalter ×1|
+| cable micro USB ×1 | cable de 4 pines ×1 | porta pilas ×1|
 |![Img](./media/AAbattery.png)| | |
-|AA-Batterien (**selbst bereitgestellt**) ×6| | |
+| Pilas AA (**provistas por el usuario**) ×6| | |
 
-#### 3.3.4.4 Schaltplan
+#### 3.3.4.4 Diagrama de cableado
 
-⚠️ **Beim Verdrahten bitte auf die Drahtfarbe achten.**
+⚠️ **Al cablear, preste atención al color del cable.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| GND | black | G | G |
-| VCC | red | V2 | V |
-| SDA | blue | 20 | P20 |
-| SCL | green | 19 | P19 |
+| GND | negro | G | G |
+| VCC | rojo | V2 | V |
+| SDA | azul | 20 | P20 |
+| SCL | verde | 19 | P19 |
 
 ![Img](./media/couj4.png)
 
-#### 3.3.4.5 Programmablauf
+#### 3.3.4.5 Flujo del código
 
 ![Img](./media/flow-chart-4.png)
 
-#### 3.3.4.6 Testcode
+#### 3.3.4.6 Código de prueba
 
-**Vollständiger Code:**
+**Código completo:**
 
 ![Img](./media/couj04.png)
 
 ![Img](./media/line1.png)
 
-**Kurze Erklärung:**
+**Breve explicación:**
 
-① OLED-Pixel initialisieren, das OLED löschen. 
+① Inicializa los píxeles del OLED, limpia la pantalla OLED. 
 
 ![Img](./media/cou06.png)
 
-② Das OLED zeigt „Schallpegel:“, und zeigt die Schallintensität in der nächsten Zeile an.
+② El OLED muestra “Nivel acústico: ”, y muestra la intensidad del sonido en la siguiente línea.
 
 ![Img](./media/cou13.png)
 
-③ Zeichnet ein Balkendiagramm basierend auf den Werten „value“ und „maximum value“. Wenn der „maximum value“ 0 ist, passt sich das Diagramm automatisch an. Die Anzahl der leuchtenden LEDs auf der 5×5-LED-Matrix erhöht sich bei zunehmender Lautstärke wie bei einem Balkendiagramm. Im Gegenzug verringert sie sich wieder.
+③ Dibuja un gráfico de barras basado en el “value” y el “maximum value”. Si el “maximum value” es 0, el gráfico se ajustará automáticamente. El número de LED encendidos en la matriz de LED 5×5 aumentará cuando el sonido se haga más fuerte, como un gráfico de barras. Al contrario, disminuirán.
 
 ![Img](./media/cou14.png)
 
-#### 3.3.4.7 Testergebnis
+#### 3.3.4.7 Resultado de la prueba
 
 ![Img](./media/4top.png)
 
-Nachdem die Verkabelung vorgenommen und das Gerät über das Micro-USB-Kabel eingeschaltet wurde, schließen Sie die externe Stromversorgung (6 AA-Batterien) an, um eine ausreichende Stromversorgung zu gewährleisten.
+Después de conectar el cableado y encender mediante el cable micro USB, conecte la alimentación externa (6 pilas AA) para asegurar un suministro de energía suficiente.
 
-Bei der Windows 10 App einfach auf Download klicken. Im Browser die “.hex” Datei an das micro:bit-Board senden.
+Para la App de Windows 10, simplemente haga clic en Download. Para el navegador, envíe el archivo “.hex” a la placa micro:bit.
 
-Nachdem der Testcode auf das micro:bit-Board hochgeladen wurde, zeigt das OLED die Schallwerte in Echtzeit an.
+Después de subir el código de prueba a la placa micro:bit, el OLED muestra los valores de sonido en tiempo real.
 
-Machen Sie Geräusche in Richtung des Mikrofons auf dem micro:bit-Board; die Anzahl der leuchtenden LEDs auf der 5×5-LED-Matrix erhöht oder verringert sich entsprechend der Lautstärke.
+Haga ruido hacia el micrófono de la placa micro:bit; el número de LED encendidos en la matriz de LED 5×5 aumentará o disminuirá según el volumen del sonido.
 
 ![Img](./media/dongtu-4.gif)
 
-⚠️ **Hinweis: Die Bausteine im Experiment sind nicht in diesem Kit enthalten.**
+⚠️ **Nota: Los bloques de construcción en el experimento no están incluidos en este kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Tipp:** Wenn kein Ergebnis zu sehen ist, drücken Sie bitte die Reset-Taste des micro:bit-Boards.)</span>
+<span style="color: rgb(0, 209, 0);">(**Consejo:** Si no se observa ningún resultado, presione el botón de reinicio de la placa micro:bit.)</span>
 
 ![Img](./media/4bottom.png)

@@ -1,96 +1,96 @@
-## 3.2.1 Über MakeCode
+## 3.2.1 Acerca de MakeCode
 
-⚠️ **Die folgenden Anweisungen gelten für das Windows-System (im Google Chrome- oder Microsoft Edge-Browser), können aber auch als Referenz dienen, wenn Sie ein anderes System verwenden.**
+⚠️ **Las siguientes instrucciones se aplican al sistema Windows (en el navegador Google Chrome o Microsoft Edge) pero también pueden servir como referencia si está utilizando un sistema diferente.**
 
-**MakeCode-Programmierung:**
+**Programación con MakeCode:**
 
-Öffnen Sie die Online-Version von Makecode: [https://makecode.microbit.org/](https://makecode.microbit.org/)
+Abra la versión en línea de Makecode: [https://makecode.microbit.org/](https://makecode.microbit.org/)
 
 MakeCode:
 
 ![Img](./media/A637.png)
 
-Im Code-Editor-Bereich gibt es immer zwei Blöcke, “**on start**” und “**forever**”. **Nach dem Einschalten/Reset läuft der Code in “on start” einmal, während der Code in “forever” in einer Schleife ausgeführt wird.**
+En el área de edición de código, siempre hay dos bloques, “**on start**” y “**forever**”. **Después de encender/restablecer, el código en “on start” se ejecuta una vez, mientras que el de “forever” se ejecuta en bucle.**
 
-Klicken Sie auf “**JS JavaScript**”, um die JavaScript-Sprache zu prüfen.
+Haga clic en “**JS JavaScript**” para ver el lenguaje JavaScript.
 
 ![Img](./media/A754.png)
 
-Klicken Sie auf den Pfeil, um zur Sprache “**Python**” zu wechseln.
+Haga clic en la flecha para cambiar al lenguaje “**Python**”.
 
 ![Img](./media/A814.png)
 
-**Wählen Sie die Sprache der Oberfläche:**
+**Seleccione el idioma de la interfaz:**
 
 ![Img](./media/Animation-3.gif)
 
-Detaillierte Schritte:
+Pasos detallados:
 
-(1) Klicken Sie auf Einstellungen:
+(1) Haga clic en configuración:
 
 ![Img](./media/A301.png)
 
-(2) Klicken Sie auf “Language”:
+(2) Haga clic en “Language”:
 
 ![Img](./media/A302.png)
 
-(3) Wählen Sie eine Ihnen vertraute Sprache. Hier stellen wir sie auf “English”.
+(3) Seleccione un idioma con el que se sienta familiarizado. Aquí lo configuramos en “English”.
 
 ![Img](./media/A303.png)
 
-## 3.2.2 MakeCode-Erweiterungen
+## 3.2.2 Extensiones de MakeCode
 
-### 3.2.2.1 Eine Erweiterung hinzufügen
+### 3.2.2.1 Agregar una Extensión
 
-⚠️ **Wir stellen Ihnen die Hexadezimal-Code-Dateien (.hex) für jedes Projekt zur Verfügung. Sie können eine davon direkt in MakeCode importieren oder die Code-Blöcke manuell erstellen. Bei letzterer Methode müssen Bibliotheksdateien hinzugefügt werden.**
+⚠️ **Le proporcionamos archivos de código hexadecimal (.hex) de cada proyecto. Puede importar uno directamente en MakeCode o construir los bloques de código manualmente. Para este último método, es necesario agregar archivos de la librería.**
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Hinweis:</span>** Suchen Sie diesen Link auf der Erweiterungsseite: `https://github.com/keyestudio/pxt-environment-kit-master`
+⚠️ **<span style="color: rgb(255, 76, 65);">Nota:</span>** Busque este enlace en la página de extensiones: `https://github.com/keyestudio/pxt-environment-kit-master`
 
 ![Img](./media/Animation-4.gif)
 
-Detaillierte Schritte:
+Pasos detallados:
 
-1\. Öffnen Sie MakeCode und klicken Sie auf ![Img](./media/A806.png)(Einstellungen), um zu den “**Extensions**” zu gelangen.
+1\. Abra MakeCode y haga clic ![Img](./media/A806.png)(settings) para entrar en “**Extensions**”.
 
 ![Img](./media/A842.png)
 
-Oder klicken Sie oben unter **Advanced** auf “**Extensions**”.
+O haga clic en “**Extensions**” encima de **Advanced**.
 
 ![Img](./media/A900.png)
 
-2\. Suchen Sie nach Stichwörtern oder dem GitHub-Link der Erweiterung, die Sie laden möchten.
+2\. Busque las palabras clave o el enlace de GitHub de la extensión que desea cargar.
 
 ![Img](./media/A909.png)
 
-3\. Hier suchen wir nach: `https://github.com/keyestudio/pxt-environment-kit-master`. Klicken Sie ![Img](./media/A3257.png) und Sie sehen “**Environment-and-Science**”
+3\. Aquí busque: `https://github.com/keyestudio/pxt-environment-kit-master`. Haga clic ![Img](./media/A3257.png) y verá “**Environment-and-Science**”
 
 ![Img](./media/A306.png)
 
-4\. Laden Sie sie.
+4\. Cárguela.
 
 ![Img](./media/A3316.png)
 
-5\. Geladen:
+5\. Cargada:
 
 ![Img](./media/A335.png)
 
-### 3.2.2.2 Erweiterungen aktualisieren/löschen
+### 3.2.2.2 Actualizar/Eliminar Extensiones
 
-⚠️ **Unter normalen Umständen müssen Erweiterungen, nachdem sie hinzugefügt wurden, nicht gelöscht werden. Der folgende Abschnitt dient nur dazu, zu zeigen, wie man unnötige Erweiterungen entfernt.**
+⚠️ **En circunstancias normales, una vez agregadas las extensiones, no es necesario eliminarlas. La siguiente parte es solo para aprender cómo eliminar extensiones innecesarias.**
 
 ![Img](./media/Animation-4.gif)
 
-Detaillierter Schritt:
+Paso detallado:
 
-1\. Klicken Sie auf “**JavaScript**”, um in den Textcode zu wechseln.
+1\. Haga clic en “**JavaScript**” para cambiar al código en texto.
 
 ![Img](./media/A724.png)
 
-2\. Klicken Sie auf “**Explorer**”.
+2\. Haga clic en “**Explorer**”.
 
 ![Img](./media/A749.png)
 
-3\. Finden Sie “**Environment-and-Science**” und klicken Sie ![Img](./media/A813.png), um es zu löschen.
+3\. Busque “**Environment-and-Science**” y haga clic ![Img](./media/A813.png) para eliminarla.
 
 ![Img](./media/A824.png)
 
@@ -98,27 +98,27 @@ Detaillierter Schritt:
 
 ![Img](./media/A727.png)
 
-## 3.2.3 MakeCode-Code herunterladen
+## 3.2.3 Descarga de Código en MakeCode
 
-### 3.2.3.1 Code importieren
+### 3.2.3.1 Importar Código
 
-Hier nehmen wir das Projekt "**heartbeat**" als Beispiel, um zu zeigen, wie man Code in MakeCode importiert.
+Aquí tomamos el proyecto "**heartbeat**" como ejemplo para introducir cómo importar código a MakeCode.
 
 ![Img](./media/Animation-2.gif)
 
-Detaillierte Schritte:
+Pasos detallados:
 
-1\. Verbinden Sie das Board über ein USB-Kabel mit dem Computer.
+1\. Conecte la placa al ordenador mediante un cable USB.
 
 ![Img](./media/A800.png)
 
-Wenn die rote LED auf der Rückseite des Boards leuchtet, bedeutet das, dass das Board mit Strom versorgt wird. Wenn Ihr Computer über das USB-Kabel mit dem Mainboard kommuniziert, blinkt die gelbe LED.
+Si el LED rojo en la parte posterior de la placa está encendido, eso significa que la placa está alimentada. Cuando su ordenador se comunique con la placa principal a través del cable USB, el LED amarillo de la placa parpadeará.
 
-Dann erscheint das micro:bit-Board auf Ihrem Computer als Laufwerk mit dem Namen “MICROBIT”. Bitte beachten Sie, dass es sich dabei nicht um ein gewöhnliches USB-Laufwerk handelt, wie unten gezeigt.
+Entonces la placa micro:bit aparecerá en su ordenador como un controlador llamado “MICROBIT”. Tenga en cuenta que no es un disco USB ordinario como se muestra a continuación.
 
 ![Img](./media/A849.png)
 
-2\. Öffnen Sie die Web-Version von MakeCode oder die Windows 10 APP zum Programmieren und klicken Sie auf “**Import**”.
+2\. Abra la versión web de MakeCode o la APP de Windows 10 para programar, y haga clic en “**Import**”.
 
 ![Img](./media/A956.png)
 
@@ -130,37 +130,37 @@ Dann erscheint das micro:bit-Board auf Ihrem Computer als Laufwerk mit dem Namen
 
 ![Img](./media/A06.png)
 
-5\. Wählen Sie die Code-Datei, die Sie öffnen möchten. Hier wählen wir “**heartbeat.hex**”.
+5\. Elija el archivo de código que desea abrir. Aquí elegimos “**heartbeat.hex**”.
 
 ![Img](./media/A28.png)
 
-6\. “**Go ahead √**”, um sie in MakeCode zu importieren.
+6\. “**Go ahead √**” para importarlo a MakeCode.
 
 ![Img](./media/A149.png)
 
-Außerdem können Sie die Datei auch direkt in MakeCode ziehen.
+Además, también puede arrastrar directamente el archivo a MakeCode.
 
 ![Img](./media/A202.png)
 
-7\. Importiert:
+7\. Importado:
 
 ![Img](./media/A217.png)
 
-### 3.2.3.2 Code herunterladen (WebUSB)
+### 3.2.3.2 Descargar Código (WebUSB)
 
-Wenn WebUSB von **Google Chrome**/**Microsoft Edge** aktiviert ist, können Sie über die Online-Webseite direkt auf Ihr micro USB-Hardwaregerät zugreifen. Daher können Sie einfach auf “**Download**” klicken, um den Code auf das micro:bit-Board herunterzuladen.
+Si WebUSB de **Google Chrome**/**Microsoft Edge** está habilitado, puede acceder a su dispositivo de hardware micro USB directamente a través de la página web. Por lo tanto, puede simplemente hacer clic en “**Download**” para descargar el código a la placa micro:bit.
 
 ![Img](./media/Animation.gif)
 
-Detaillierte Schritte:
+Pasos detallados:
 
-#### 3.2.3.2.1 Geräte koppeln
+#### 3.2.3.2.1 Emparejamiento de dispositivos
 
-1\. Verbinden Sie das Board über ein USB-Kabel mit dem Computer.
+1\. Conecte la placa al ordenador mediante un cable USB.
 
 ![Img](./media/A951.png)
 
-2\. Klicken Sie auf “**...**” und “**Connect device**”.
+2\. Haga clic en “**...**” y “**Connect device**”.
 
 ![Img](./media/A028.png)
 
@@ -172,7 +172,7 @@ Detaillierte Schritte:
 
 ![Img](./media/A104.png)
 
-5\. Wählen Sie das entsprechende “**device**” und klicken Sie auf “**Connect**”.
+5\. Seleccione el “**device**” correspondiente y “**Connect**”.
 
 ![Img](./media/A127.png)
 
@@ -180,58 +180,58 @@ Detaillierte Schritte:
 
 ![Img](./media/A144.png)
 
-#### 3.2.3.2.2 Programm herunterladen
+#### 3.2.3.2.2 Descargar Programa
 
-Nach der Verbindung klicken Sie auf “**Download**” ![Img](./media/A212.png) und es ändert sich zu ![Img](./media/A220.png).
+Después de la conexión, haga clic en “**Download**”![Img](./media/A212.png) y cambiará a ![Img](./media/A220.png).
 
 ![Img](./media/A232.png)
 
-⚠️ **ACHTUNG:**
+⚠️ **ATENCIÓN:**
 
-Wenn kein Gerät zur Auswahl steht, lesen Sie bitte den folgenden Link zur Fehlerbehebung:
+Si no hay ningún dispositivo para elegir, por favor consulte el siguiente enlace para solucionar problemas:
 
 [https://makecode.microbit.org/device/usb/webusb/troubleshoot](https://makecode.microbit.org/device/usb/webusb/troubleshoot)
 
-Wenn Ihr micro:bit-Board seine Firmware aktualisieren muss, siehe bitte:
+Si su placa micro:bit necesita actualizar su firmware, por favor consulte:
 
 [https://microbit.org/guide/firmware/](https://microbit.org/guide/firmware/)
 
-### 3.2.3.3 Code herunterladen (non-WebUSB)
+### 3.2.3.3 Descargar Código (sin WebUSB)
 
-1\. Verbinden Sie das Board über ein USB-Kabel mit dem Computer.
+1\. Conecte la placa al ordenador mediante un cable USB.
 
 ![Img](./media/A800.png)
 
-Wenn die rote LED auf der Rückseite des Boards leuchtet, bedeutet das, dass das Board mit Strom versorgt wird. Wenn Ihr Computer über das USB-Kabel mit dem Mainboard kommuniziert, blinkt die gelbe LED.
+Si el LED rojo en la parte posterior de la placa está encendido, eso significa que la placa está alimentada. Cuando su ordenador se comunique con la placa principal a través del cable USB, el LED amarillo de la placa parpadeará.
 
-Dann erscheint das micro:bit-Board auf Ihrem Computer als Laufwerk mit dem Namen “MICROBIT”. Bitte beachten Sie, dass es sich dabei nicht um ein gewöhnliches USB-Laufwerk handelt, wie unten gezeigt.
+Entonces la placa micro:bit aparecerá en su ordenador como un controlador llamado “MICROBIT”. Tenga en cuenta que no es un disco USB ordinario como se muestra a continuación.
 
 ![Img](./media/A849.png)
 
-2\. Wenn Sie den Code in einem anderen Browser importiert haben, gehen Sie bitte wie folgt vor:
+2\. Si importó el código en otro navegador, por favor siga:
 
 ![Img](./media/Animations-1.gif)
 
-Detaillierte Schritte:
+Pasos detallados:
 
-① Klicken Sie auf “**Download**”, um eine “**.hex**”-Datei zu speichern (ein Format, das vom micro:bit gelesen werden kann). Kopieren Sie diese anschließend auf das micro:bit-Laufwerk.
+① Haga clic en “**Download**” para guardar un archivo “**.hex**” (un formato que puede ser leído por micro:bit). Después de eso, cópielo y péguelo en la placa micro:bit.
 
-Für Windows können Sie es auch über “**Send to → MICROBIT**” auswählen, um die “**.hex**” auf das micro:bit zu kopieren. Während dieses Vorgangs blinkt die gelbe Anzeige auf der Rückseite des Boards. Wenn der Vorgang abgeschlossen ist, hört die Lampe auf zu blinken und bleibt an.
+Para Windows, también puede seleccionarlo en “**Send to → MICROBIT**” para copiar el “**.hex**” al micro:bit. Durante este proceso, el indicador amarillo en la parte posterior de la placa parpadeará. Cuando termine, la luz deja de parpadear y permanece encendida.
 
 ![Img](./media/A319.png)
 
 ![Img](./media/A449.png)
 
-Oder ziehen Sie die “**.hex**” direkt in MICROBIT.
+O arrastre directamente el “**.hex**” a MICROBIT.
 
 ![Img](./media/A341.png)
 
 ![Img](./media/A345.png)
 
-② Nachdem Sie den Code auf das micro:bit-Board hochgeladen haben, zeigt die eingebaute 5×5-LED-Matrix ![Img](./media/A903.png) und ![Img](./media/A910.png) in einer Schleife an.
+② Después de subir el código a la placa micro:bit, la matriz de LED 5×5 en la placa muestra ![Img](./media/A903.png) y ![Img](./media/A910.png) en bucle.
 
 ![Img](./media/A22.png)
 
-⚠️ **Tipp 1:** Für Windows-10-Systeme können Sie auch die MakeCode Windows 10 App wählen. Klicken Sie auf [Get Windows 10 App](https://apps.microsoft.com/detail/9nmqdq2xzkwk?hl=en-gb&gl=CN) zum Programmieren, und klicken Sie dann einfach auf “**Download**”, um den Code auf dem micro:bit-Board zu speichern.
+⚠️ **Consejo 1:** Para el sistema Windows 10, también puede elegir la App de MakeCode para Windows 10. Haga clic en [Get Windows 10 App](https://apps.microsoft.com/detail/9nmqdq2xzkwk?hl=en-gb&gl=CN) para programar, y luego simplemente haga clic en “**Download**” para guardar el código en la placa micro:bit.
 
-⚠️ **Tipp 2:** Jedes Mal, wenn Sie programmieren, wird das MICROBIT-Laufwerk automatisch eingeblendet und wieder ausgeblendet, aber die hexadezimale (.hex)-Datei, die Sie darauf kopiert haben, wird nicht angezeigt. Das Board empfängt und führt nur die zuletzt hochgeladene Datei (.hex) aus, speichert sie jedoch nicht!
+⚠️ **Consejo 2:** Cada vez que programe, el disco MICROBIT aparecerá automáticamente y luego volverá a desaparecer, pero el archivo hexadecimal(**.hex**) que haya copiado en él no se mostrará. ¡La placa solo recibe y ejecuta el último archivo (**.hex**) cargado pero no lo almacena!

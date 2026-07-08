@@ -1,53 +1,53 @@
-### 4.3.4 Intelligenter Geräuschmesser
+### 4.3.4 Probador de ruido inteligente
 
-#### 4.3.4.1 Überblick
+#### 4.3.4.1 Descripción general
 
 ![Img](./media/top1.png)
 
-Der intelligente Geräuschmesser, auch bekannt als Schallpegelmesser oder Dezibelmesser, wird zur Erfassung von Lärm verwendet. Lärm wird in verschiedene Pegel eingeteilt, und das Mikrofon auf dem micro:bit erkennt dessen Intensität in der Umgebung in Echtzeit. Entsprechend den Pegeln teilt der micro:bit diese in mehrere Stufen ein.
+El probador de ruido inteligente, también conocido como medidor de nivel de sonido o medidor de decibelios, se utiliza para detectar el ruido. El ruido se clasifica en diferentes niveles, y el micrófono del micro:bit detectará su intensidad en el entorno en tiempo real. Según los niveles, micro:bit lo divide en varios grados.
 
-In diesem Projekt zeigt das OLED-Display den aktuellen Geräuschpegel in Echtzeit an, und die 5×5-LED-Matrix schaltet entsprechend dem Geräuschpegel einige LEDs ein/aus.
+En este proyecto, la pantalla OLED mostrará el nivel de ruido actual en tiempo real, y la matriz LED 5×5 encenderá/apagará algunos LED según el nivel de ruido.
 
-Diese Art von Gerät hat die technische Hürde und die Kosten der Lärmüberwachung deutlich gesenkt und wird daher häufig in der Umweltlärmüberwachung, Arbeitssicherheit, auf Baustellen und in Unterhaltungsstätten eingesetzt.
+Este tipo de dispositivo ha reducido significativamente el umbral técnico y el costo del monitoreo de ruido, por lo que se aplica ampliamente al monitoreo de ruido ambiental, salud y seguridad laboral, obras de construcción y locales de entretenimiento, etc.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.4.2 Bauteilwissen
+#### 4.3.4.2 Conocimiento del componente
 
 ![Img](./media/2top.png)
 
-**Microbit-Mikrofon**
+**Micrófono de micro:bit**
 
 ![Img](./media/j1101.png)
 
-Das micro:bit V2 Board ist mit einem Mikrofon ausgestattet, das Geräusche und Audiosignale erkennt. Das Mikrofon befindet sich oben auf der Platine (das kleine Loch, das zur Aufnahme von Umgebungsgeräuschen dient; neben dem Loch befindet sich eine LED-Anzeige). Der Chip, der das Mikrofon steuert und verarbeitet, befindet sich auf der Rückseite der Platine.
+La placa micro:bit V2 está integrada con un micrófono que detecta sonidos y señales de audio. El micrófono está colocado en la parte superior de la placa (el pequeño agujero, que se usa para captar las señales de sonido ambiente, y un indicador LED está junto al agujero). El chip que controla y gestiona el micrófono se encuentra en la parte posterior de la placa.
 
-Bei der Verwendung legen Sie das micro:bit-Board einfach mit der Vorderseite nach oben.
+Al usarlo, simplemente coloque la placa micro:bit con la cara hacia arriba.
 
 ![Img](./media/j1113.png)
 
-Wenn das Board Schall erkennt, leuchtet die Mikrofon-LED-Anzeige auf.
+Cuando la placa detecta sonido, el indicador LED del micrófono se enciende.
 
 ![Img](./media/j1112.png)
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.4.3 Benötigte Komponenten
+#### 4.3.4.3 Componentes requeridos
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    micro:bit V2 Hauptplatine ×1    |         micro:bit shield ×1         |         OLED-Display ×1         |
+|    Placa principal micro:bit V2 ×1    |         Placa de expansión micro:bit ×1         |         Pantalla OLED ×1         |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-|        micro USB-Kabel ×1        | 4-Pin-Kabel ×1 |        Batteriehalter ×1        |
+|        Cable micro USB ×1        | Cable de 4 pines ×1 |        Portapilas ×1        |
 |![Img](./media/AAbattery.png)| | |
-|AA-Batterien(**selbst bereitgestellt**) ×6| | |
+|Pilas AA (**preparadas por el usuario**) ×6| | |
 
-#### 4.3.4.4 Schaltplan
+#### 4.3.4.4 Diagrama de cableado
 
-⚠️ **Achten Sie beim Verdrahten bitte auf die Drahtfarbe.**
+⚠️ **Al cablear, por favor preste atención al color del cable.**
 
-| OLED-Display | Drahtfarbe | Pin auf micro:bit-Shield | Pin des micro:bit-Boards |
-| :----------: | :--------: | :----------------------: | :----------------------: |
+| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| :----------: | :--------: | :------------------: | :-----------------: |
 |     GND      |   black    |          G           |          G          |
 |     VCC      |    red     |          V2          |          V          |
 |     SDA      |    blue    |          20          |         P20         |
@@ -55,35 +55,35 @@ Wenn das Board Schall erkennt, leuchtet die Mikrofon-LED-Anzeige auf.
 
 ![Img](./media/couj4.png)
 
-#### 4.3.4.5 Ablauf des Codes
+#### 4.3.4.5 Flujo de código
 
 ![Img](./media/flow-chart-04.png)
 
-#### 4.3.4.6 Testcode
+#### 4.3.4.6 Código de prueba
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Tipp 1: Bevor Sie den Code auf das micro:bit-Board herunterladen, importieren Sie bitte die Bibliotheksdatei “oled_ssd1306\.py”, siehe </span>** “[Bibliothek in MU importieren](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Consejo 1: Antes de descargar el código en la placa Microbit, por favor importe el archivo de biblioteca “oled_ssd1306\.py” haciendo referencia a </span>** “[Importar biblioteca en MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-**Vollständiger Code:**
+**Código completo:**
 
 ```Python
-# import related libraries
+# importar las bibliotecas relacionadas
 from microbit import *
 from oled_ssd1306 import *
 
-# initialize and clear oled
-initialize()  # OLED initialisieren
-clear_oled()  # OLED löschen
+# inicializar y limpiar oled
+initialize()  # initialize oled
+clear_oled()  # clear oled
 
-# function to map any range of numbers to another range
+# función para mapear cualquier rango de números a otro rango
 def map(value, fromMin, fromMax, toMin, toMax):
     fromRange = fromMax - fromMin
     toRange = toMax - toMin
     valueScaled = float(value - fromMin) / float(fromRange)
     return toMin + (valueScaled * toRange)
 
-# set of images for simple bar chart
+# conjunto de imágenes para gráfico de barras simple
 graph5 = Image("99999:""99999:""99999:""99999:""99999")
 graph4 = Image("00000:""99999:""99999:""99999:""99999")
 graph3 = Image("00000:""00000:""99999:""99999:""99999")
@@ -101,31 +101,31 @@ while True:
     # map sound levels from range 0-255 to range 0-5 for choosing graph image
     soundLevel = int(map(microphone.sound_level(), 0, 255, 0, 5))
     display.show(allGraphs[soundLevel])
-    clear_oled() # OLED löschen
-    add_text(0, 0, "Acoustic Sound Level:")  # Display the character string in the corresponding position of OLED
-    add_text(0, 2, str(microphone.sound_level()))  # Display soundLevel in the corresponding position of OLED
+    clear_oled() # borrar OLED
+    add_text(0, 0, "Acoustic Sound Level:")  # Muestra la cadena de caracteres en la posición correspondiente del OLED
+    add_text(0, 2, str(microphone.sound_level()))  # Muestra el nivel de sonido en la posición correspondiente del OLED
     sleep(200)
 ```
 
 ![Img](./media/line1.png)
 
-**Kurze Erklärung:**
+**Breve explicación:**
 
-① Importieren der Bibliotheken microbit und oled_ssd1306.
+① Importar las bibliotecas de microbit y oled_ssd1306.
 
 ```Python
 from microbit import *
 from oled_ssd1306 import *
 ```
 
-② OLED-Pixel initialisieren, OLED löschen.
+② Inicializar los píxeles del OLED, limpiar el OLED.
 
 ```Python
-initialize()  # OLED initialisieren
-clear_oled()  # OLED löschen
+initialize()  # initialize oled
+clear_oled()  # clear oled
 ```
 
-③ Definieren einer Map-Subfunktion (zum Abbilden eines beliebigen Zahlenbereichs auf einen anderen).
+③ Definir una subfunción map (para mapear cualquier rango de números a otro).
 
 ```Python
 def map(value, fromMin, fromMax, toMin, toMax):
@@ -135,7 +135,7 @@ def map(value, fromMin, fromMax, toMin, toMax):
     return toMin + (valueScaled * toRange)
 ```
 
-④ Definieren eines Satzes einfacher Balkendiagramm-Bilder.
+④ Definir un conjunto de imágenes de gráfico de barras simple.
 
 ```Python
 graph5 = Image("99999:""99999:""99999:""99999:""99999")
@@ -148,40 +148,40 @@ graph0 = Image("00000:""00000:""00000:""00000:""00000")
 allGraphs = [graph0, graph1, graph2, graph3, graph4, graph5]
 ```
 
-⑤ Abbilden des Schallwertbereichs von 0–255 auf 0–5 zur Auswahl des Grafikbildes.
+⑤ Mapear el rango de valores de sonido de 0-255 a 0-5 para la imagen gráfica seleccionada.
 
 ```Python
 soundLevel = int(map(microphone.sound_level(), 0, 255, 0, 5))
 display.show(allGraphs[soundLevel])
 ```
 
-⑥ Den ermittelten Wert auslesen und auf dem OLED anzeigen.
+⑥ Leer el valor detectado y mostrarlo en el OLED.
 
 ```Python
-clear_oled() # OLED löschen
-add_text(0, 0, "Acoustic Sound Level:")  # Zeigt den Zeichenstring an der entsprechenden Position des OLED an
-add_text(0, 2, str(microphone.sound_level()))  # Zeigt den Schallpegel an der entsprechenden Position des OLED an
+clear_oled() # borrar OLED
+add_text(0, 0, "Acoustic Sound Level:")  # Muestra la cadena de caracteres en la posición correspondiente del OLED
+add_text(0, 2, str(microphone.sound_level()))  # Muestra el nivel de sonido en la posición correspondiente del OLED
 sleep(200)
 ```
 
-#### 4.3.4.7 Testergebnis
+#### 4.3.4.7 Resultado de la prueba
 
 ![Img](./media/4top.png)
 
-Nach dem Verdrahten und dem Einschalten über das micro USB-Kabel schließen Sie eine externe Stromversorgung (6 AA-Batterien) an, um eine ausreichende Stromversorgung sicherzustellen, und klicken Sie auf „<span style="color: rgb(255, 76, 65);">Flash</span>“, um den Code auf das micro:bit-Board herunterzuladen.
+Después de cablear y encender con el cable micro USB, conecte la alimentación externa (6 pilas AA) para asegurar un suministro de energía suficiente, y haga clic en “<span style="color: rgb(255, 76, 65);">Flash</span>” para descargar el código a la placa micro:bit.
 
 ![Img](./media/A126.png)
 
-Nach dem Hochladen des Testcodes drücken Sie die Reset-Taste auf der Rückseite des micro:bit.
+Después de cargar el código de prueba, presione el botón de reinicio en la parte posterior del micro:bit.
 
 ![Img](./media/A455.png)
 
-Pusten Sie Luft (oder erzeugen Sie sehr lauten Lärm) in das Mikrofon auf dem micro:bit-Board (⚠️ **<span style="color: rgb(255, 76, 65);">besondere Erinnerung: Luftpusten zeigt den Effekt deutlicher</span>**), und das OLED-Display zeigt in Echtzeit Informationen zur Intensität des Pustens (oder Lärms) an, sodass Benutzer die Stärke intuitiv erfassen können. Gleichzeitig erhöht oder verringert die 5×5-LED-Punktmatrix auf dem micro:bit-Board je nach Intensität des Pustens (oder Lärms) schrittweise die Anzahl der beleuchteten Zeilen und signalisiert so die Stärke.
+Sople aire (o haga un ruido muy fuerte) en el micrófono de la placa Microbit (⚠️ **<span style="color: rgb(255, 76, 65);">recordatorio especial: soplar aire tiene un efecto más evidente</span>**), y la pantalla OLED mostrará información en tiempo real relacionada con la intensidad del soplo de aire (o del ruido), permitiendo a los usuarios entender de forma intuitiva la intensidad del soplo de aire (o ruido). Mientras tanto, la pantalla de matriz de puntos LED 5×5 en la placa Microbit aumentará o reducirá gradualmente el número de filas de LED encendidas en la pantalla según la intensidad del soplo de aire (o ruido), logrando el efecto de advertencia sobre la intensidad del soplo de aire (o ruido).
 
 ![Img](./media/dongtu-4.gif)
 
-⚠️ **Hinweis: Die Bausteine im Experiment sind nicht in diesem Kit enthalten.**
+⚠️ **Nota: Los bloques del experimento no están incluidos en este kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Tipp:** Wenn kein Ergebnis angezeigt wird, drücken Sie bitte die Reset-Taste des micro:bit-Boards.)</span>
+<span style="color: rgb(0, 209, 0);">(**Consejo:** Si no se observa ningún resultado, por favor presione el botón de reinicio de la placa micro:bit.)</span>
 
 ![Img](./media/4bottom.png)

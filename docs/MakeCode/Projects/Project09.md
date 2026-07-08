@@ -1,66 +1,66 @@
-### 3.3.9 Micro:bit Multi-Sensor OLED-Überwachungsplattform
+### 3.3.9 Micro:bit Multi-sensor OLED Monitoring Platform
 
-#### 3.3.9.1 Überblick
+#### 3.3.9.1 Overview
 
 ![Img](./media/top1.png)
 
-In diesem Projekt verwenden wir das micro:bit-Board als zentrale Verarbeitungseinheit, um die Werte seiner eingebauten Sensoren (einschließlich Lichtsensor, Temperatursensor, Mikrofon) sowie externer Sensoren (wie PM2.5-Staubsensor, Dampfsensor und Solar-Ultraviolett-Sensor) auszulesen. Diese Werte werden dann in Echtzeit über die I2C-Schnittstelle auf dem OLED angezeigt.
+En este proyecto, tomamos la placa micro:bit como unidad central de procesamiento para leer los valores de sus sensores integrados (incluyendo sensor de luz, sensor de temperatura, micrófono) así como sensores externos (como el sensor de polvo PM2.5, el sensor de lluvia y el sensor de radiación solar ultravioleta), y luego estos valores se mostrarán en tiempo real en la pantalla OLED a través de la interfaz I2C.
 
-Gleichzeitig kann die Drehung des Lüfters am 130-Motormodul durch Drücken der Taste A auf dem Micro:bit gesteuert werden, und das Zerstäuben von Wassernebel aus dem Atomisierungsmodul kann durch Drücken der Taste B auf dem Micro:bit gesteuert werden.
+Al mismo tiempo, la rotación del ventilador del módulo motor 130 puede controlarse pulsando el botón A en la placa micro:bit, y la pulverización de niebla por el módulo de atomización puede controlarse pulsando el botón B en la placa micro:bit.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.9.2 Benötigte Komponenten
+#### 3.3.9.2 Required Components
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png) |![Img](./media/OLED.png)|
 | :--: | :--: | :--: |
-| micro:bit V2 board ×1 | micro:bit shield ×1 |OLED display ×1 |
+| placa micro:bit V2 ×1 | placa de expansión micro:bit ×1 | pantalla OLED ×1 |
 |![Img](./media/PM2.5-1.png) |![Img](./media/motor.png)|![Img](./media/steam1.png)|
-| PM2.5-Staubsensor ×1 |motor ×1 |Dampfsensor ×1 |
+| sensor de polvo PM2.5 ×1 | motor ×1 | sensor de lluvia ×1 |
 |![Img](./media/UV-sensor1.png)|![Img](./media/batterycase.png)| ![Img](./media/AAbattery.png)|
-|Ultraviolett-Sensor ×1|Batteriefach ×1|AA-Batterie(**selbst bereitgestellt**) ×6|
+| sensor ultravioleta ×1 | portapilas ×1 | Baterías AA (**provistas por el usuario**) ×6 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/3pin.png)|
-| Micro-USB-Kabel ×1|4-poliges Kabel ×3 |3-poliges Kabel ×3 |
+| cable micro USB ×1 | cable de 4 pines ×3 | cable de 3 pines ×3 |
 |![Img](./media/Atomization1.png) | ![Img](./media/fan.png) |  | 
-|Zerstäubungsmodul ×1|Lüfter ×1|  |
+| módulo de atomización ×1 | ventilador ×1 |  |
 
-#### 3.3.9.3 Anschlussdiagramm
+#### 3.3.9.3 Wiring Diagram
 
-⚠️ **Achten Sie beim Verdrahten bitte auf die Kabelfarben.**
+⚠️ **When wiring, please pay attention to the wire color.**
 
-|Ultraviolett-Sensor| Kabelfarbe | Pin auf micro:bit Shield |Pin auf dem micro:bit-Board |
+|ultraviolet sensor| wire color | micro:bit shield pin |micro:bit board pin |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V2 | V |
 | S | yellow | 0 | P0 |
 
-|Dampfsensor| Kabelfarbe | Pin auf micro:bit Shield |Pin auf dem micro:bit-Board |
+|steam sensor| wire color | micro:bit shield pin |micro:bit board pin |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V1 | V |
 | S | yellow | 1 | P1 |
 
-| PM2.5-Staubsensor | Kabelfarbe | Pin auf micro:bit Shield |Pin auf dem micro:bit-Board |
+| PM2.5 dust sensor | wire color | micro:bit shield pin |micro:bit board pin |
 | :--: | :--: | :--: | :--: |
 | GND | black | G | G |
 | VCC | red | V2 | V |
 | LED | blue | 9 | P9 |
 | OUT | green | 2 | P2 |
 
-| Zerstäubungsmodul | Kabelfarbe | Pin auf micro:bit Shield |Pin auf dem micro:bit-Board |
+| atomization module | wire color | micro:bit shield pin |micro:bit board pin |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V2 | V |
 | S | yellow | 16 | P16 |
 
-| Motor | Kabelfarbe | Pin auf micro:bit Shield |Pin auf dem micro:bit-Board |
+| motor | wire color | micro:bit shield pin |micro:bit board pin |
 | :--: | :--: | :--: | :--: |
 |  G  | black | G | G |
 |  V  | red | V2 | V |
 | IN+ | blue | 13 | P13 |
 | IN- | green | 15 | P15 |
 
-| OLED display | Kabelfarbe | Pin auf micro:bit Shield |Pin auf dem micro:bit-Board |
+| OLED display | wire color | micro:bit shield pin |micro:bit board pin |
 | :--: | :--: | :--: | :--: |
 | GND | black | G | G |
 | VCC | red | V2 | V |
@@ -69,70 +69,70 @@ Gleichzeitig kann die Drehung des Lüfters am 130-Motormodul durch Drücken der 
 
 ![Img](./media/couj11.png)
 
-#### 3.3.9.4 Programmablauf
+#### 3.3.9.4 Code Flow
 
 ![Img](./media/flow-chart-11.png)
 
-#### 3.3.9.5 Testcode
+#### 3.3.9.5 Test Code
 
-**Vollständiger Code:**
+**Complete code:**
 
 ![Img](./media/couj011.png)
 
 ![Img](./media/line1.png)
 
-**Kurze Erklärung:**
+**Brief explanation:**
 
-① Initialisiert die OLED-Pixel und löscht das OLED. Die 5×5-LED-Matrix zeigt ![Img](./media/ab3.png). Definiert die Anfangswerte der Variablen Total_Sound, Sample_Num, Threshold_Value, Final_Volume, UV, Rain, Temperature, Light、Sound und pm2.5_dust auf 0.
+① Inicializar los píxeles del OLED, borrar el OLED. La matriz LED 5×5 muestra ![Img](./media/ab3.png). Definir los valores iniciales de las variables Total_Sound, Sample_Num, Threshold_Value, Final_Volume, UV, Rain, Temperature, Light、Sound, y pm2.5_dust a 0.
 
 ![Img](./media/cou42.png)
 
-② Die Intensität des Schalls nach der Filterung.
+② La intensidad del sonido después del filtrado.
 
 ![Img](./media/cou43-1.png)
 
-③ Liest die Werte der Lichtintensität, Lautstärke, Temperatur, Ultraviolett, Niederschlagsmenge und PM2.5-Staubkonzentration.
+③ Leer los valores de intensidad de luz, volumen de sonido, temperatura, ultravioleta, volumen de lluvia y concentración de polvo PM2.5.
 
 ![Img](./media/cou43.png)
 
-④ Entscheidungsanweisung: if()...else...
+④ Instrucción condicional: if()...else...
 
-Drücken Sie die Taste A auf dem micro:bit-Board, und der Motor treibt den Lüfter an. Andernfalls dreht sich der Lüfter nicht.
+Al pulsar el botón A en la placa micro:bit, el motor hará girar el ventilador. De lo contrario, el ventilador no girará.
 
 ![Img](./media/cou44.png)
 
-⑤ Entscheidungsanweisung: if()...else...
+⑤ Instrucción condicional: if()...else...
 
-Drücken Sie die Taste B auf dem micro:bit-Board, und das Zerstäubungsmodul sprüht Wassernebel. Andernfalls arbeitet es nicht.
+Al pulsar el botón B en la placa micro:bit, el módulo de atomización pulverizará niebla de agua. De lo contrario, no funcionará.
 
 ![Img](./media/cou440.png)
 
-⑥ Zeigt die Werte für Ultraviolett, Temperatur, Niederschlagsmenge, Lichtintensität, Lautstärke und PM2.5-Staubkonzentration auf dem OLED an.
+⑥ Mostrar los valores de radiación ultravioleta, temperatura, volumen de lluvia, intensidad de luz, volumen de sonido y concentración de polvo PM2.5 en el OLED.
 
 ![Img](./media/cou45.png)
 
-#### 3.3.9.6 Testergebnis
+#### 3.3.9.6 Test Result
 
 ![Img](./media/4top.png)
 
-Nach dem Verdrahten und Einschalten über das Micro-USB-Kabel schließen Sie die externe Stromversorgung (6 AA-Batterien) an, um eine ausreichende Stromversorgung sicherzustellen.
+Después de conectar el cableado y encender mediante el cable micro USB, conecte la alimentación externa (6 baterías AA) para asegurar un suministro de energía suficiente.
 
-Für die Windows 10 App einfach auf Download klicken. Bei Verwendung des Browsers senden Sie die “.hex”-Datei an das micro:bit-Board.
+Para la App de Windows 10, simplemente haga clic en Download. Para el navegador, envíe el archivo “.hex” a la placa micro:bit.
 
-Nachdem der Testcode auf das micro:bit-Board hochgeladen wurde, liest es die Werte seiner eingebauten Sensoren (einschließlich Lichtsensor, Temperatursensor, Mikrofon) sowie externer Sensoren (wie PM2.5-Staubsensor, Dampfsensor und Solar-Ultraviolett-Sensor) und kann dann Lichtintensität, Temperatur, Geräuschintensität, Niederschlagsintensität, UV-Intensität der Sonne und PM2.5-Staubkonzentration in Echtzeit und anschaulich über das OLED-Display mit I2C-Schnittstelle anzeigen.
+Después de cargar el código de prueba en la placa micro:bit, lea los valores de sus sensores integrados (incluyendo sensor de luz, sensor de temperatura, micrófono) así como sensores externos (como el sensor de polvo PM2.5, sensor de lluvia y sensor ultravioleta solar), y luego podrá mostrar la intensidad de luz, la temperatura, la intensidad de ruido, la intensidad de lluvia, la intensidad de radiación ultravioleta solar y la concentración de polvo PM2.5 en tiempo real e intuitivamente a través de la pantalla OLED con interfaz I2C.
 
-Blasen Sie Luft (oder erzeugen Sie ein sehr lautes Geräusch) in das Mikrofon auf dem Micro:bit-Board (⚠️ **<span style="color: rgb(255, 76, 65);">Besonderer Hinweis: Luftanblasen hat eine deutlichere Wirkung</span>**), und das OLED-Display zeigt die Intensität des Lufthauchs (oder Geräusches) an.
+Sople aire (o produzca un ruido muy fuerte) hacia el micrófono en la placa Microbit (⚠️ **<span style="color: rgb(255, 76, 65);">recordatorio especial: soplar aire tiene un efecto más evidente</span>**), y la pantalla OLED mostrará la intensidad del soplo de aire (o del ruido).
 
-Wenn Taste A auf dem micro:bit-Board gedrückt wird, dreht sich der Lüfter auf dem Motormodul. Wenn Taste B auf dem Board gedrückt wird, sprüht das Zerstäubungsmodul Wassernebel.
+Al pulsar el botón A en la placa micro:bit, el ventilador del módulo motor gira. Al pulsar el botón B en la placa, el módulo de atomización pulveriza niebla de agua.
 
-⚠️ <span style="color: rgb(255, 76, 65);">**Besonderer Hinweis:**</span> Manchmal kann die Versorgungsspannung der externen Stromquelle unzureichend sein. In solchen Fällen kann es nötig sein, die Taste am micro:bit-Board zweimal zu drücken, bevor der Lüfter zu drehen beginnt oder das Zerstäubungsmodul zu sprühen beginnt.
+⚠️ <span style="color: rgb(255, 76, 65);">**Recordatorio especial:**</span> A veces el voltaje de la fuente de alimentación externa puede ser insuficiente. En tales casos, puede ser necesario pulsar el botón dos veces en la placa micro:bit antes de que el ventilador comience a girar o el módulo de atomización empiece a pulverizar niebla.
 
 ![Img](./media/dongtu-9.gif)
 
-⚠️ <span style="color: rgb(255, 76, 65);">**Wichtiger Hinweis: Wenn die auf dem OLED-Bildschirm angezeigten Daten zeitweise einfrieren, liegt das daran, dass mehrere Sensormodule gleichzeitig arbeiten und die Spannung und Stromstärke nicht ausreichen. Bitte drücken Sie den Reset-Knopf auf der Rückseite der Micro:bit-Hauptplatine.**</span>
+⚠️ <span style="color: rgb(255, 76, 65);">**Nota especial: Si los datos mostrados en la pantalla OLED experimentan congelamientos intermitentes, esto se debe a que varios módulos de sensores están funcionando simultáneamente, ocasionando insuficiencia de voltaje y corriente. Por favor, pulse el botón de reinicio en la parte trasera de la placa Micro:bit.**</span>
 
-⚠️ **Hinweis: Die Bausteine im Experiment sind in diesem Kit nicht enthalten.**
+⚠️ **Nota: Los bloques de construcción del experimento no están incluidos en este kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Tipp:** Falls kein Ergebnis angezeigt wird, drücken Sie bitte die Reset-Taste des micro:bit-Boards.)</span>
+<span style="color: rgb(0, 209, 0);">(**Consejo:** Si no se observa ningún resultado, por favor pulse el botón de reinicio de la placa micro:bit.)</span>
 
 ![Img](./media/4bottom.png)

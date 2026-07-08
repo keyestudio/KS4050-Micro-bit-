@@ -1,52 +1,52 @@
-### 4.3.5 Erdbeben-Erkennungsalarm
+### 4.3.5 Earthquake Detection Alarm
 
-#### 4.3.5.1 Überblick
+#### 4.3.5.1 Overview
 
 ![Img](./media/top1.png)
 
-Ein Erdbeben-Erkennungsalarm ist ein Gerät, das durch Erkennen von Erdbebenwellen oder mechanischen Vibrationen einen akustischen und visuellen Alarm auslöst. Er wird hauptsächlich zur Frühwarnung vor Erdbebenrisiken eingesetzt.
+Un detector de terremotos con alarma es un dispositivo que activa una alarma audible y visual al detectar ondas sísmicas o vibraciones mecánicas. Se utiliza principalmente para la alerta temprana de riesgos sísmicos.
 
-In diesem Projekt zeigt das OLED-Display die vom micro:bit-Beschleunigungssensor in Echtzeit erfassten Werte an. Bei Kippen oder leichtem Schütteln ertönt der Lautsprecher und die 5×5-LED-Matrix zeigt ein Alarmsymbol zur Warnung und Erinnerung.
+En este proyecto, la pantalla OLED mostrará en tiempo real los valores detectados por el acelerómetro del micro:bit. Cuando se detecte una inclinación o un ligero movimiento, el altavoz emitirá un sonido y la matriz de 5×5 LED mostrará un patrón de alarma para advertir y recordar.
 
-Solche Geräte (konkret bezogen auf Empfänger für Erdbebenfrühwarnungen) werden häufig in Schulen, Haushalten, öffentlichen Plätzen und Gebieten zur Überwachung geologischer Gefahren eingesetzt. Ihr zentraler Wert liegt im „Kampf gegen die Zeit“.
+Estos dispositivos (refiriéndose específicamente a terminales receptores de alerta temprana de terremotos) se utilizan ampliamente en escuelas, hogares, lugares públicos y áreas de monitoreo de desastres geológicos. Su valor central radica en "correr contra el tiempo".
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.5.2 Komponentenkunde
+#### 4.3.5.2 Component Knowledge
 
 ![Img](./media/2top.png)
 
-**micro:bit-Beschleunigungssensor**
+**Microbit Accelerometer**
 
 ![Img](./media/j701.png)
 
-Der LSM303AGR ist ein extrem energiearmer, leistungsfähiger Beschleunigungssensor, der in der micro:bit-Platine integriert ist und hauptsächlich zur dreidimensionalen (X-, Y-, Z-Achse) Bewegungserkennung verwendet wird. Er integriert einen digitalen linearen Beschleunigungssensor und ein Magnetometer, um eine präzise Lagebestimmung zu ermöglichen. Zu den Kernmerkmalen dieses Sensors gehören:
+El LSM303AGR es un acelerómetro de muy bajo consumo y alto rendimiento integrado en la placa micro:bit, y se utiliza principalmente para la detección de movimientos en tres dimensiones (eje X, eje Y, eje Z). Integra un acelerómetro lineal digital y un magnetómetro para lograr una medición de actitud precisa. Las características principales de este sensor incluyen:
 
-Kommunikationsschnittstelle: Er unterstützt die I2C-Serienbus-Schnittstelle (kompatibel mit Standard-, Fast-Mode, Fast-Mode-Plus und High-Speed-Mode, mit maximalen Raten bis zu 100kHz, 400kHz, 1MHz und 3.4MHz) und die SPI-Serienschnittstelle, was die Verbindung mit Mikrocontrollern oder anderen Peripheriegeräten erleichtert.
+Interfaz de comunicación: Soporta la interfaz de bus serie I2C (compatible con modo estándar, fast mode, fast mode plus y high-speed mode, con tasas máximas hasta 100kHz, 400kHz, 1MHz y 3.4MHz) y la interfaz serie estándar SPI, facilitando la conexión con microcontroladores u otros periféricos.
 
-Auflösung: Sie kann je nach Betriebsmodus als 8-Bit-, 10-Bit- oder 12-Bit-Ausgabe konfiguriert werden (z. B. 8-Bit im Energiesparmodus und 12-Bit im Hochauflösungsmodus).
+Resolución: Puede configurarse con salida de 8 bits, 10 bits o 12 bits, dependiendo del modo de funcionamiento (por ejemplo: 8 bits en modo de bajo consumo y 12 bits en modo de alta resolución).
 
-Einstellbarer Messbereich: Der Beschleunigungsbereich kann als ±2g, ±4g, ±8g oder ±16g programmiert werden, um die Empfindlichkeitsanforderungen verschiedener Anwendungsszenarien zu erfüllen.
+Ajuste de rango: El rango de aceleración puede programarse como ±2g, ±4g, ±8g o ±16g, satisfaciendo los requisitos de sensibilidad de diferentes escenarios de aplicación.
 
-Die den Beschleunigungssensor betreffenden X-, Y- und Z-Richtungen sind unten dargestellt:
+Las direcciones X, Y y Z correspondientes al acelerómetro se muestran a continuación:
 
 ![Img](./media/j701-1.png)
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.5.3 Benötigte Komponenten
+#### 4.3.5.3 Required Components
 
 | ![Img](./media/microbitV2.png)|![Img](./media/ExpansionBoard.png)|![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    micro:bit V2 Hauptplatine ×1    |         micro:bit Shield ×1         |         OLED-Display ×1         |
+|    micro:bit V2 main board ×1    |         micro:bit shield ×1         |         OLED display ×1         |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-|        micro USB-Kabel ×1        | 4-poliges Kabel ×1 |        Batteriehalter ×1        |
+|        micro USB cable ×1        | 4 pin wire ×1 |        battery holder ×1        |
 |![Img](./media/AAbattery.png)| | |
-|AA-Batterien (**selbst bereitgestellt**) ×6| | |
+|AA battery(**self-prepared**) ×6| | |
 
-#### 4.3.5.4 Anschlussdiagramm
+#### 4.3.5.4 Wiring Diagram
 
-⚠️ **Beim Anschließen bitte auf die Kabel­farbe achten.**
+⚠️ **When wiring, please pay attention to the wire color.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
@@ -57,19 +57,19 @@ Die den Beschleunigungssensor betreffenden X-, Y- und Z-Richtungen sind unten da
 
 ![Img](./media/couj5.png)
 
-#### 4.3.5.5 Codeablauf
+#### 4.3.5.5 Code Flow
 
 ![Img](./media/flow-chart-05.png)
 
-#### 4.3.5.6 Testcode
+#### 4.3.5.6 Test Code
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Tipp 1: Bevor Sie den Code auf das micro:bit-Board herunterladen, importieren Sie bitte die Bibliotheksdatei “oled_ssd1306\.py” siehe </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Consejo 1: Antes de descargar el código a la Microbit board, por favor importe el archivo de la biblioteca “oled_ssd1306\.py” refiriéndose a </span>** “[Importar biblioteca en MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Tipp 2: Die Schwellenwerte 900 und 1200 in der if()-Bedingung können entsprechend der tatsächlichen Situation geändert werden.**
+⚠️ **Consejo 2: El umbral 900 y 1200 en la condición if() puede modificarse según la situación real.**
 
-**Vollständiger Code:**
+**Complete code:**
 
 ```Python
 '''
@@ -78,51 +78,51 @@ Function: OLED displays information related to earthquake intensity and the micr
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''
-# import related libraries
+# importar bibliotecas relacionadas
 from microbit import *
 from oled_ssd1306 import *
 import music
 
-# initialize and clear oled
-initialize()  # initialize oled
-clear_oled()  # clear oled
+# inicializar y limpiar oled
+initialize()  # inicializar oled
+clear_oled()  # limpiar oled
 
 def get_acceleration_strength():
     """
     Read the combined acceleration intensity of the accelerometer
     Return the magnitude of the total acceleration rate (unit: mg, milli-g)
     """
-    # Read the three-axis acceleration values
+    # Leer los valores de aceleración en tres ejes
     x = accelerometer.get_x()
     y = accelerometer.get_y()
     z = accelerometer.get_z()
 
-    # Calculate the synthetic acceleration (vector modulus)
+    # Calcular la aceleración sintética (módulo del vector)
     strength = (x**2 + y**2 + z**2) ** 0.5
 
     return strength
 
 while True:
-    strenght = get_acceleration_strength()  # Read the intensity detected by the accelerometer on the microbit board
-    if strenght < 900 or strenght > 1200:    # When the intensity detected by the accelerometer is less than 900 or greater than 1200
-       clear_oled()   # clear OLED
+    strenght = get_acceleration_strength()  # Leer la intensidad detectada por el acelerómetro en la placa Microbit
+    if strenght < 900 or strenght > 1200:    # Cuando la intensidad detectada por el acelerómetro es menor que 900 o mayor que 1200
+       clear_oled()   # limpiar OLED
        add_text(0, 0, 'Earthquake Warning')  # Display the character string in the corresponding position of OLED
        add_text(0, 2, 'Earthquake Level: ')  # Display the character string in the corresponding position of OLED
        add_text(0, 4, str(int(strenght)))  # Display the value of strength in the corresponding position of OLED
-       music.play("C4:1")   # speaker plays C4 tone
-       display.show(Image.GHOST) # LED matrix displays a ghost pattern
-    else: # or
-       clear_oled()  # clear OLED
+       music.play("C4:1")   # el altavoz reproduce la nota C4
+       display.show(Image.GHOST) # la matriz LED muestra un patrón de fantasma
+    else: # o
+       clear_oled()  # limpiar OLED
        display.clear() # Set the brightness of all LEDs to 0 (off)
-       music.reset()  # no tone
+       music.reset()  # sin tono
     sleep(500)
 ```
 
 ![Img](./media/line1.png)
 
-**Kurze Erklärung:**
+**Brief explanation:**
 
-① Importieren der Bibliotheken microbit, oled_ssd1306 und music.
+① Import libraries of microbit, oled_ssd1306 and music.
 
 ```Python
 from microbit import *
@@ -130,14 +130,14 @@ from oled_ssd1306 import *
 import music
 ```
 
-② OLED initialisieren und löschen.
+② Initialize OLED pixels, clear the OLED.
 
 ```Python
-initialize()  # initialize oled
-clear_oled()  # clear oled
+initialize()  # inicializar oled
+clear_oled()  # limpiar oled
 ```
 
-③ Definieren der Unterfunktion zur Ermittlung des Beschleunigungswertes, der vom micro:bit-Beschleunigungssensor erkannt wird.
+③ Define the sub-function of the acceleration value detected by the micro:bit accelerometer.
 
 ```Python
 def get_acceleration_strength():
@@ -145,59 +145,59 @@ def get_acceleration_strength():
     Read the combined acceleration intensity of the accelerometer
     Return the magnitude of the total acceleration rate (unit: mg, milli-g)
     """
-    # Read the three-axis acceleration values
+    # Leer los valores de aceleración en tres ejes
     x = accelerometer.get_x()
     y = accelerometer.get_y()
     z = accelerometer.get_z()
 
-    # Calculate the synthetic acceleration (vector modulus)
+    # Calcular la aceleración sintética (módulo del vector)
     strength = (x**2 + y**2 + z**2) ** 0.5
 
     return strength
 ```
 
-④ Den gelesenen Beschleunigungswert der Variablen strenght zuweisen.
+④ Assign the read acceleration value to the variable strength.
 
 ```Python
-strenght = get_acceleration_strength()  # Read the intensity detected by the accelerometer on the microbit board
+strenght = get_acceleration_strength()  # Leer la intensidad detectada por el acelerómetro en la placa Microbit
 ```
 
-⑤ Bedingungsanweisung: if()...else...
+⑤ Judgement statement: if()...else...
 
-Wenn der erkannte Beschleunigungswert kleiner als 900 oder größer als 1200 ist, zeigt das OLED die Zeichenkette und den Beschleunigungswert an, die 5×5-LED-Matrix zeigt ![Img](./media/ab4.png) und der Lautsprecher gibt Alarmtöne von sich. Andernfalls zeigen das OLED und die 5×5-LED-Matrix nichts an und der Lautsprecher bleibt stumm.
+When the detected acceleration value is less than 900 or greater than 1200, the OLED displays the string and the acceleration value, and the 5×5LED matrix shows ![Img](./media/ab4.png), and the speaker alarms. Or else, the OLED and 5×5LED matrix shows nothing and the speaker does not sound.
 
 ```Python
-if strenght < 900 or strenght > 1200:    # When the intensity detected by the accelerometer is less than 900 or greater than 1200
-   clear_oled()   # clear OLED
+if strenght < 900 or strenght > 1200:    # Cuando la intensidad detectada por el acelerómetro es menor que 900 o mayor que 1200
+   clear_oled()   # limpiar OLED
    add_text(0, 0, 'Earthquake Warning')  # Display the character string in the corresponding position of OLED
    add_text(0, 2, 'Earthquake Level: ')  # Display the character string in the corresponding position of OLED
    add_text(0, 4, str(int(strenght)))  # Display the value of strength in the corresponding position of OLED
-   music.play("C4:1")   # speaker plays C4 tone
-   display.show(Image.GHOST) # LED matrix displays a ghost pattern
-else: # or
-   clear_oled()  # clear OLED
+   music.play("C4:1")   # el altavoz reproduce la nota C4
+   display.show(Image.GHOST) # la matriz LED muestra un patrón de fantasma
+else: # o
+   clear_oled()  # limpiar OLED
    display.clear() # Set the brightness of all LEDs to 0 (off)
-   music.reset()  # no tone
+   music.reset()  # sin tono
 ```
 
-#### 4.3.5.7 Testergebnis
+#### 4.3.5.7 Test Result
 
 ![Img](./media/4top.png)
 
-Nach dem Anschließen und Einschalten per micro USB-Kabel verbinden Sie die externe Stromversorgung (6 AA-Batterien), um eine ausreichende Stromversorgung sicherzustellen, und klicken Sie „<span style="color: rgb(255, 76, 65);">Flash</span>“, um den Code auf das micro:bit-Board herunterzuladen.
+Después de realizar las conexiones y alimentar mediante el cable micro USB, conecte la alimentación externa (6 pilas AA) para asegurar un suministro de energía suficiente, y haga clic “<span style="color: rgb(255, 76, 65);">Flash</span>” para descargar el código a la placa micro:bit.
 
 ![Img](./media/A127.png)
 
-Nach dem Hochladen des Testcodes drücken Sie die Reset-Taste auf der Rückseite des micro:bit.
+Después de subir el código de prueba, presione el botón de reinicio en la parte trasera de la micro:bit.
 
 ![Img](./media/A455.png)
 
-Kippen oder schütteln Sie das micro:bit-Board leicht. Wenn der erkannte Beschleunigungswert kleiner als 900 oder größer als 1200 ist, zeigt das OLED die Zeichenkette und den Wert an, die 5×5-LED-Matrix zeigt ![Img](./media/ab4.png), und der Lautsprecher gibt Alarmtöne von sich. Andernfalls zeigen das OLED und die 5×5-LED-Matrix nichts an und der Lautsprecher bleibt stumm.
+Incline o agite ligeramente la placa micro:bit. Cuando el valor de aceleración detectado sea menor que 900 o mayor que 1200, la OLED mostrará la cadena y el valor, la matriz de 5×5 LED mostrará ![Img](./media/ab4.png), y el altavoz emitirá la alarma. De lo contrario, la OLED y la matriz de 5×5 LED no mostrarán nada y el altavoz no sonará.
 
 ![Img](./media/dongtu-5.gif)
 
-⚠️ **Hinweis: Die Bausteine im Experiment sind nicht in diesem Kit enthalten.**
+⚠️ **Note: The building blocks in the experiment are not included in this kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Tipp:** Wenn kein Ergebnis sichtbar ist, drücken Sie bitte die Reset-Taste des micro:bit-Boards.)</span>
+<span style="color: rgb(0, 209, 0);">(**Consejo:** Si no se observa ningún resultado, por favor presione el botón de reinicio de la placa micro:bit.)</span>
 
 ![Img](./media/4bottom.png)

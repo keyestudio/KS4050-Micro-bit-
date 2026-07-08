@@ -1,11 +1,11 @@
-## Fehlerbehebung
+## Solución de problemas
 
-1\. Nachdem Sie den Code hochgeladen haben, zeigt die integrierte Punktmatrix des micro:bit ein weinendes Gesicht und scrollt dann, um die Fehlermeldungen anzuzeigen.
+1\. Después de subir el código, la matriz de puntos integrada en el micro:bit muestra una cara llorando y, a continuación, desplaza texto para mostrar los mensajes de error.
 
-2\. Wenn Sie den Code von Micro:bit-Basisprojekten hochladen, klicken Sie bitte auf ![Img](./media/5457.png), um zu prüfen, ob versehentlich Zeichen hinzugefügt oder gelöscht wurden. Es kann jedoch vorkommen, dass nach der Prüfung einige Warnungen angezeigt werden, die keine Fehler sind.
+2\. Si subes el código de proyectos básicos de Micro:bit, por favor haz clic en ![Img](./media/5457.png) para comprobar si se han añadido o eliminado caracteres o signos por accidente. Sin embargo, pueden aparecer algunas advertencias tras la comprobación, que no son errores.
 
-3\. Wenn Sie den Code von Smart-Car-Projekten hochladen, prüfen Sie bitte, ob die micro:bit-Bibliothek importiert wurde. Wie das geht, siehe "**Bibliothek in Micro:bit mit MU importieren**".
+3\. Si subes el código de proyectos de coche inteligente, por favor comprueba si se ha importado la librería de micro:bit. Para saber cómo, consulta "**Importar biblioteca a Micro:bit en MU**".
 
-4\. Nachdem Sie den Code hochgeladen haben, erscheint nach einem Klick auf ![Img](./media/5530.png) keine Meldung im seriellen Monitor. Bitte denken Sie daran, den Reset-Knopf auf der Rückseite des Micro:bit zu drücken, wie unten gezeigt:
+4\. Después de subir el código, no aparece ningún mensaje en el monitor serie después de que hagas clic en ![Img](./media/5530.png). Por favor, recuerda pulsar el botón de reinicio integrado en la parte posterior de Micro:bit, como se muestra a continuación:
 
 ![Img](./media/455.png)
