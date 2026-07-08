@@ -1,108 +1,108 @@
-## 4.2.1 MU on Windows
+## 4.2.1 MU sur Windows
 
-Haga clic en “**Este equipo**” y seleccione “**Propiedades**” para saber si su sistema es de 32 bits o 64 bits.
+Cliquez sur “**This PC**” puis sur “**Properties**” pour savoir si votre système est 32 bits ou 64 bits.
 
 ![Img](./media/A225.png)
 
-Se puede ver el tipo de sistema: 64-bit
+Le type de système affiché : 64 bits
 
 ![Img](./media/A253.png)
 
-⚠️ **Nota:** MU ya no es compatible con Windows de 32 bits. La versión actualmente recomendada es MU 1.2.0. Por favor actualice a esta versión en su equipo.
+⚠️ **Note :** MU ne prend plus en charge Windows 32 bits. La version actuellement recommandée est MU 1.2.0. Veuillez donc mettre à jour vers cette version sur votre ordinateur.
 
-### 4.2.1.1 Download MU
+### 4.2.1.1 Télécharger MU
 
 [Click to download the MU on Windows](https://codewith.mu/en/download).
 
 ![Img](./media/A422.png)
 
-### 4.2.1.2 Install MU
+### 4.2.1.2 Installer MU
 
-**Paso 1 - Ejecutar el programa de instalación:**
+**Étape 1 - Exécuter le programme d'installation :**
 
-Busque el instalador que acaba de descargar (puede estar en su carpeta de descargas) y haga clic para abrirlo.
+Trouvez l'installateur que vous venez de télécharger (il peut se trouver dans votre dossier de téléchargements) et cliquez pour l'ouvrir.
 
 ![Img](./media/A440.png)
 
-Aparecerá un mensaje de advertencia en Windows Defender. Haga clic en “**Más información**”.
+Un message d'avertissement s'affichera dans Windows Defender. Cliquez sur “**More info**”.
 
 ![Img](./media/A615.png)
 
-El mensaje cambiará para proporcionar más información sobre el instalador y mostrará un botón “**Ejecutar de todos modos**”. Haga clic en ese botón.
+Le message changera pour fournir plus d'informations sur l'installateur, et affichera un bouton “**Run anyway**”. Cliquez sur le bouton.
 
 ![Img](./media/A626.png)
 
-**Paso 2 - Acuerdo de licencia:**
+**Étape 2 - Contrat de licence :**
 
-Revise la licencia, marque la casilla de aceptación y haga clic en “**Install**”.
+Lisez la licence, cochez la case d'acceptation, puis cliquez sur “**Install**”.
 
 ![Img](./media/A1716.png)
 
-**Paso 3 - Instalación:**
+**Étape 3 - Installation :**
 
-Cuando MU se instala en su equipo, tardará unos segundos.
+L'installation de MU sur votre ordinateur prend quelques secondes.
 
 ![Img](./media/A1740.png)
 
-**Paso 4 - Completado:**
+**Étape 4 - Terminé :**
 
-Después de la instalación, haga clic en “**Finish**”.
+Après l'installation, cliquez sur “**Finish**”.
 
 ![Img](./media/A817.png)
 
-**Paso 5 - Iniciar MU:**
+**Étape 5 - Démarrer MU :**
 
-Haga clic directamente en MU para abrirlo, o búsquelo para abrirlo. En el primer inicio, puede tardar unos segundos.
+Cliquez directement sur MU pour l'ouvrir, ou recherchez-le pour l'ouvrir. Au premier lancement, cela peut prendre quelques secondes.
 
 ![Img](./media/A852.png)
 
-Interfaz principal de MU:
+Interface principale de MU :
 
 ![Img](./media/A909.png)
 
 [How to install MU on windows?](https://codewith.mu/en/howto/1.2/install_windows) 
 
-## 4.2.2 MU on MacOSX
+## 4.2.2 MU sur MacOSX
 
-### 4.2.2.1 Download MU
+### 4.2.2.1 Télécharger MU
 
 [Click to download the MU on MacOS](https://codewith.mu/en/download).
 
 ![Img](./media/A77.png)
 
-### 4.2.2.2 Install MU
+### 4.2.2.2 Installer MU
 
 [How to install MU on MacOS?](https://codewith.mu/en/howto/1.2/install_macos) 
 
-## 4.2.3 MU on Linux
+## 4.2.3 MU sur Linux
 
-### 4.2.3.1 Download MU
+### 4.2.3.1 Télécharger MU
 
 [Click to download the MU on Linux](https://codewith.mu/en/download).
 
 ![Img](./media/A78.png)
 
-### 4.2.3.2 Install MU
+### 4.2.3.2 Installer MU
 
 [How to install MU on Linux?](https://codewith.mu/en/howto/1.2/install_linux) 
 
-## 4.3 Settings and Toolbar
+## 4.3 Paramètres et barre d'outils
 
-⚠️ **Nota:** Aquí demostramos cómo usarlo en un sistema Windows (como referencia para MacOSX y Linux).
+⚠️ **Note :** Ici, nous montrons comment l'utiliser sur un système Windows (à titre de référence pour MacOSX et Linux).
 
-Abra MU, haga clic en "**Mode**" para seleccionar "**BBC micro:bit**", y luego haga clic en "**Aceptar**".
+Ouvrez MU, cliquez sur “**Mode**” pour sélectionner “**BBC micro:bit**”, puis cliquez sur “**OK**”.
 
 ![Img](./media/A022.png)
 
-Consulte la [introducción y los tutoriales oficiales para las operaciones de MU](https://codewith.mu/en/tutorials/1.1/start).
+Veuillez consulter [l'introduction officielle et les tutoriels pour les opérations de MU](https://codewith.mu/en/tutorials/1.1/start).
 
-Para más tutoriales sobre MU, visite: [https://codewith.mu/en/tutorials/](https://codewith.mu/en/tutorials/)
+Pour plus de tutoriels sur MU, veuillez visiter : [https://codewith.mu/en/tutorials/](https://codewith.mu/en/tutorials/)
 
-## 4.4 Import Library on MU
+## 4.4 Importer des bibliothèques dans MU
 
-⚠️ **Nota:** Antes de importar un archivo de biblioteca, necesita subir un código .py (un código vacío también es aceptable) a la placa micro:bit. Aquí, importamos un código vacío.
+⚠️ **Note :** Avant d'importer un fichier de bibliothèque, vous devez télécharger un code .py (un code vide est également acceptable) sur la carte micro:bit. Ici, nous importons un code vide.
 
-1\. Conecte la placa micro:bit al ordenador mediante un cable micro USB, abra el editor Mu, haga clic en “**Nuevo**” para crear un código .py (vacío), y luego haga clic en “**Flash**” para subir el código vacío a la placa.
+1\. Connectez la carte micro:bit à l'ordinateur via un câble micro USB, ouvrez l'éditeur MU, cliquez sur “**New**” pour créer un fichier .py (vide), puis cliquez sur “**Flash**” pour téléverser le code vide sur la carte.
 
 ![Img](./media/A252.png)
 
@@ -110,120 +110,120 @@ Para más tutoriales sobre MU, visite: [https://codewith.mu/en/tutorials/](https
 
 ![Img](./media/A4315.png)
 
-En este tutorial, la pantalla OLED y el sensor de temperatura y humedad XHT11 requieren bibliotecas. Por lo tanto, necesitamos importar “**oled_ssd1306\.py**” y “**DHT11\.py**”.
+Dans ce tutoriel, l'écran OLED et le capteur de température et d'humidité XHT11 nécessitent des bibliothèques. Nous devons donc importer “**oled_ssd1306\.py**” et “**DHT11\.py**”.
 
-El directorio predeterminado para guardar archivos en MU es “**mu_code**”, que se encuentra en el directorio raíz del directorio de usuario. 
+Le répertoire par défaut pour enregistrer les fichiers dans MU est “**mu_code**”, qui se trouve dans le répertoire racine du dossier utilisateur.
 
-Referencia: [https://codewith.mu/en/tutorials/1.0/files](https://codewith.mu/en/tutorials/1.0/files).
+Référence : [https://codewith.mu/en/tutorials/1.0/files](https://codewith.mu/en/tutorials/1.0/files).
 
-**<span style="color: rgb(255, 76, 65);">2\. Import libraries:</span>**
+**<span style="color: rgb(255, 76, 65);">2\. Importer des bibliothèques :</span>**
 
-2.1\. Haga doble clic para abrir la unidad C de su ordenador. Busque "**mu_code**” en la unidad C de su equipo y encuentre la carpeta "**mu_code**”.
+2.1\. Double-cliquez pour ouvrir le lecteur C de votre ordinateur. Recherchez “**mu_code**” sur le lecteur C de votre ordinateur et trouvez le dossier “**mu_code**”.
 
 ![Img](./media/A543.png)
 
 ![Img](./media/A550.png)
 
-2.2\. Abra “**mu_code**”.
+2.2\. Ouvrez “**mu_code**”.
 
 ![Img](./media/A628.png)
 
-2.3\. Copie y pegue los archivos de biblioteca “**oled_ssd1306\.py**” y “**DHT11\.py**” desde la carpeta “**Libraries**” al directorio “**mu_code**” en la ruta indicada.
+2.3\. Copiez et collez les fichiers de bibliothèque “**oled_ssd1306\.py**” et “**DHT11\.py**” depuis le dossier “**Libraries**” vers le répertoire “**mu_code**” au chemin suivant.
 
 ![Img](./media/A4716.png)
 
-2.4\. En “**mu_code**”, podrá ver “**oled_ssd1306\.py**” y “**DHT11\.py**”:
+2.4\. Dans “**mu_code**”, vous verrez alors “**oled_ssd1306\.py**” et “**DHT11\.py**” :
 
 ![Img](./media/A735.png)
 
-2.5\. Abra MU y haga clic en “**Files**”. Arrastre “**DHT11\.py**” hacia el micro:bit.
+2.5\. Ouvrez MU et cliquez sur “**Files**”. Faites glisser “**DHT11\.py**” vers la micro:bit.
 
 ![Img](./media/A816.png)
 
 ![Img](./media/A820.png)
 
-2.6\. Y podrá ver “**DHT11\.py**” en el cuadro izquierdo:
+2.6\. Et vous pouvez voir “**DHT11\.py**” dans la zone de gauche :
 
 ![Img](./media/A841.png)
 
-2.7\. De manera similar, importe “**oled_ssd1306\.py**”.
+2.7\. De même, importez “**oled_ssd1306\.py**”.
 
 ![Img](./media/A916.png)
 
 ![Img](./media/A4920.png)
 
-2.8\. Después de añadir los archivos de biblioteca “**oled_ssd1306\.py**” y “**DHT11\.py**”, haga clic de nuevo en el botón “**Files**”.
+2.8\. Après avoir ajouté les fichiers de bibliothèque “**oled_ssd1306\.py**” et “**DHT11\.py**”, cliquez de nouveau sur le bouton “**Files**”.
 
 ![Img](./media/AB12.png)
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Nota:</span> Después de importar las bibliotecas, haga clic en “**Flash**” para descargar el archivo .py a la placa micro:bit. Si la matriz LED 5×5 a bordo muestra un error, necesitará volver a cargar estas bibliotecas.**
+⚠️ **<span style="color: rgb(255, 76, 65);">Note :</span> Après l'importation des bibliothèques, cliquez sur “**Flash**” pour télécharger le fichier de code .py sur la carte micro:bit. Si la matrice LED 5×5 embarquée affiche une erreur, vous devrez recharger ces bibliothèques.**
 
-## 4.5 Load Code to MU
+## 4.5 Charger du code dans MU
 
-Aquí tomamos “**heartbeat\.py**” en la carpeta “**Heart beat**” como ejemplo.
+Ici, nous prenons “**heartbeat\.py**” dans le dossier “**Heart beat**” comme exemple.
 
 ![Img](./media/A200.png)
 
-**Método uno:**
+**Méthode un :**
 
-Abra MU y haga clic en “**Load**” para abrir el archivo que necesita.
+Ouvrez MU et cliquez sur “**Load**” pour ouvrir le fichier dont vous avez besoin.
 
 ![Img](./media/A341.png)
 
 ![Img](./media/A345.png)
 
-Cargado:
+Chargé :
 
 ![Img](./media/A354.png)
 
-**Método dos:**
+**Méthode deux :**
 
-Hay una forma mucho más sencilla de cargar el código.
+Il existe une méthode beaucoup plus simple pour charger le code.
 
-Abra MU y haga clic ![Img](./media/A503.png) , seleccione “**heartbeat\.py**” y arrástrelo a MU:
+Ouvrez MU et cliquez sur ![Img](./media/A503.png), sélectionnez “**heartbeat\.py**” et faites-le glisser dans MU :
 
 ![Img](./media/A521.png)
 
-Cargado:
+Chargé :
 
 ![Img](./media/A354.png)
 
-## 4.6 Download Code to Micro:bit
+## 4.6 Télécharger le code sur la micro:bit
 
-⚠️ **Nota:** Después de subir un código a la placa micro:bit, el contenido original se sobrescribirá, por lo que deberá volver a importarse la próxima vez que la use.
+⚠️ **Note :** Après avoir téléversé un code sur la carte micro:bit, le contenu original sera écrasé, il faudra donc le réimporter la prochaine fois que vous l'utiliserez.
 
-Conecte la placa micro:bit al ordenador mediante el cable USB.
+Connectez la carte micro:bit à l'ordinateur via un câble USB.
 
 ![Img](./media/A252.png)
 
-Haga clic en “**Flash**” para cargar el código en la placa micro:bit.
+Cliquez sur “**Flash**” pour charger le code sur la carte micro:bit.
 
 ![Img](./media/A3728.png)
 
-Después de la descarga, **enciéndalo mediante el cable micro USB**, y la matriz LED 5×5 a bordo mostrará ![Img](./media/A903.png) y ![Img](./media/A910.png) en bucle.
+Après le téléchargement, **alimentez via le câble micro USB**, et la matrice LED 5×5 embarquée affiche ![Img](./media/A903.png) et ![Img](./media/A910.png) en boucle.
 
 ![Img](./media/A22.png)
 
-⚠️ **Nota:** Si el código contiene errores, también puede descargarse a micro:bit, pero no funcionará correctamente.
+⚠️ **Note :** Si le code contient des erreurs, il peut quand même être téléchargé sur la micro:bit, mais il ne fonctionnera pas correctement.
 
-Por ejemplo, cuando sleep() está mal escrito como sleeps(), haga clic en “**Flash**” para descargar el código a la placa, y la matriz LED 5×5 puede mostrar un mensaje de error y un número de línea incorrecto.
+Par exemple, si sleep() est mal écrit en sleeps(), cliquez sur “**Flash**” pour télécharger le code sur la carte, et la matrice LED 5×5 peut afficher un message d'erreur et un numéro de ligne incorrect.
 
 ![Img](./media/A4003.png)
 
-Haga clic en “**REPL**” y el botón de reinicio (**en la parte posterior de la placa micro:bit, no el botón A/B**), y el mensaje de error se mostrará en el REPL.
+Cliquez sur “**REPL**” et sur le bouton de réinitialisation (**à l'arrière de la carte micro:bit, pas sur les boutons A/B**), et le message d'erreur s'affichera dans le REPL.
 
 ![Img](./media/A029.png)
 
 ![Img](./media/A033.png)
 
-Haga clic en “**REPL**” nuevamente para cerrarlo. Después de corregir el error, haga clic en “**Flash**” para volver a descargar el código.
+Cliquez de nouveau sur “**REPL**” pour le fermer. Après avoir corrigé l'erreur, cliquez sur “**Flash**” pour re-télécharger le code.
 
-Después de escribir el código, haga clic en “**Check**” para asegurarse de que el código es correcto. Por ejemplo, haga clic en “**Check**” y MU señalará los errores.
+Après avoir écrit le code, cliquez sur “**Check**” pour vérifier que le code est correct. Par exemple, cliquez sur “**Check**” et MU indiquera les erreurs.
 
 ![Img](./media/A119.png)
 
-Modifique el código según las indicaciones y luego haga clic en “**Check**” para asegurarse de que el código es ahora correcto.
+Modifiez le code selon les indications, puis cliquez sur “**Check**” pour vous assurer que le code est maintenant correct.
 
 ![Img](./media/A134.png)
 
-Para más tutoriales de MU, visite: [https://codewith.mu/en/tutorials/](https://codewith.mu/en/tutorials/)
+Pour plus de tutoriels sur MU, veuillez visiter : [https://codewith.mu/en/tutorials/](https://codewith.mu/en/tutorials/)

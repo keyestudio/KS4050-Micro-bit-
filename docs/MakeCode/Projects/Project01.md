@@ -1,87 +1,87 @@
-### 3.3.1 Ventilador inteligente de control de temperatura
+### 3.3.1 Ventilateur intelligent de régulation de température
 
-#### 3.3.1.1 Descripción general
+#### 3.3.1.1 Vue d'ensemble
 
 ![Img](./media/top1.png)
 
-Cuando la temperatura interior supera el valor estándar preestablecido, el ventilador inteligente se encenderá para enfriar la habitación hasta una temperatura confortable. Además, la pantalla OLED mostrará la temperatura interior actual y el estado de funcionamiento del ventilador en tiempo real, proporcionando a los usuarios una retroalimentación de control de temperatura intuitiva.
+Lorsque la température intérieure dépasse la valeur standard préconfigurée, le ventilateur intelligent s'allume pour refroidir la pièce jusqu'à une température confortable. De plus, l'OLED affiche en temps réel la température intérieure actuelle et l'état de fonctionnement du ventilateur, fournissant aux utilisateurs un retour de contrôle de température intuitif.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.1.2 Conocimientos de componentes
+#### 3.3.1.2 Connaissances sur les composants
 
 ![Img](./media/2top.png)
 
-**Microbit Temperature Sensor**
+**Capteur de température micro:bit**
 
 ![Img](./media/j501.png)
 
-La placa principal micro:bit en realidad no está equipada con un sensor de temperatura dedicado, sino que utiliza el chip nRF52833 para la detección de temperatura. Por lo tanto, el valor detectado está mucho más cercano a la temperatura del procesador, por lo que puede haber cierta desviación respecto al valor ambiental.
+La carte principale micro:bit n'est en réalité pas équipée d'un capteur de température dédié, mais utilise la puce nRF52833 pour la détection de température. Par conséquent, la valeur détectée se rapproche davantage de la température du processeur, et peut donc présenter un certain écart par rapport à la température ambiante.
 
-Su rango de detección es -40 ~ 105℃.
+Sa plage de détection est de -40 ~ 105℃.
 
-**OLED Display**
+**Affichage OLED**
 
 ![Img](./media/A636.png)
 
-La tecnología OLED presenta importantes ventajas como una rica reproducción de color, alto contraste y un amplio ángulo de visión, ofreciendo imágenes claras y vívidas, especialmente destacadas en negro.
+La technologie OLED présente des avantages significatifs : rendu colorimétrique riche, fort contraste et large angle de vue, offrant des images nettes et vivantes, avec un rendu particulièrement remarquable pour le noir.
 
-Cada píxel de la pantalla OLED emite luz por sí mismo sin necesidad de retroiluminación, por lo que consume relativamente poca energía. Con su tamaño pequeño (0.96 inches), alta resolución (128×64 pixels) y bajo consumo, es muy adecuada para dispositivos wearables.
+Chaque pixel de l'écran OLED émet sa propre lumière sans rétroéclairage, ce qui entraîne une consommation d'énergie relativement faible. Avec sa petite taille (0,96 pouces), sa haute résolution (128×64 pixels) et sa faible consommation d'énergie, il est très adapté aux dispositifs portables.
 
-⚠️ **Nota:** En este proyecto, el módulo de pantalla OLED conecta la interfaz SDA al pin P20 y SCL al pin P19.
+⚠️ **Remarque :** Dans ce projet, le module d'affichage OLED connecte l'interface SDA à la broche P20 et SCL à la broche P19.
 
-**Parámetros:**
+**Paramètres :**
 
-- Voltaje de funcionamiento: DC 3.3V-5V
-- Corriente de trabajo: 30mA
-- Interfaz: pines de cabecera con separación 2.54mm
-- Modo de comunicación: comunicación I2C
-- Chip de controlador interno: SSD1306
-- Resolución: 128×64
-- Ángulo de visión: mayor de 150°
+- Tension de fonctionnement : DC 3.3V-5V
+- Courant de fonctionnement : 30mA
+- Interface : broches à pas 2.54mm
+- Mode de communication : I2C communication
+- Puce de pilotage interne : SSD1306
+- Résolution : 128×64
+- Angle de vue : supérieur à 150°
 
-**130 Motor**
+**Moteur 130**
 
 ![Img](./media/cou710.png)
 
-En el módulo del motor 130 hay un motor de corriente continua que funciona en base a la inducción electromagnética y la fuerza de Lorentz. Está compuesto principalmente por un estator, un rotor (armadura) y un conmutador. El estator genera un campo magnético fijo, mientras que el rotor, compuesto por bobinados, genera un campo magnético al ser energizado. Cuando la corriente pasa por las escobillas y el conmutador y entra en la bobina del rotor, el campo magnético del rotor interactúa con el del estator, generando una fuerza de Lorentz que impulsa la rotación del rotor. Durante esta rotación, el conmutador cambia la dirección de la corriente, asegurando que el rotor esté continuamente sometido a una fuerza en la misma dirección, manteniendo así la rotación. Mediante la inducción electromagnética y la fuerza de Lorentz, el motor de corriente continua convierte la energía eléctrica en mecánica.
+Un moteur DC est présent sur le module moteur 130 ; il fonctionne selon les principes de l'induction électromagnétique et de la force de Lorentz. Il se compose principalement d'un stator, d'un rotor (armature) et d'un collecteur. Le stator génère un champ magnétique fixe, tandis que le rotor, constitué d'enroulements de bobine, génère un champ magnétique lorsqu'il est alimenté. Lorsque le courant passe par les balais et le collecteur puis entre dans la bobine du rotor, le champ magnétique du rotor interagit avec celui du stator, générant une force de Lorentz qui entraîne la rotation du rotor. Pendant cette rotation, le collecteur inverse la direction du courant, ce qui garantit que le rotor est continuellement soumis à une force dans la même direction, maintenant ainsi la rotation. Grâce à l'induction électromagnétique et à la force de Lorentz, le moteur DC convertit l'énergie électrique en énergie mécanique.
 
-Debido a su excelente capacidad de regulación de velocidad y gran par de arranque, los motores de CC se usan ampliamente en herramientas eléctricas, vehículos y electrodomésticos.
+En raison de ses excellentes performances de régulation de la vitesse et de son couple de démarrage élevé, les moteurs DC sont largement utilisés dans les outils électriques, les véhicules et les appareils ménagers.
 
 ![j124](./media/j124.png)
 
-El motor 130 puede regular su velocidad mediante PWM. Para su uso es necesario conectar dos pines para el control. Es adecuado para escenarios donde se necesita ajustar la velocidad del ventilador, como la refrigeración de ordenadores y la producción industrial. Es pequeño, ligero y fácil de instalar, lo que lo hace muy práctico.
+Le moteur 130 peut être réglé en vitesse par PWM. Lors de son utilisation, deux broches doivent être connectées pour le contrôle. Il convient aux scénarios d'application où la vitesse du ventilateur doit être ajustée, tels que le refroidissement d'ordinateur et la production industrielle. Il est petit, léger et facile à installer, ce qui le rend très pratique.
 
-**Diagrama esquemático:**
+**Schéma :**
 
 ![Img](./media/cou712.png)
 
-El chip HR1124S asiste en el accionamiento del motor. Sin embargo, el motor requiere una corriente grande y no puede ser accionado por un transistor, y mucho menos directamente por un puerto IO. Mientras se aplique voltaje a ambos extremos del motor, este puede hacerse girar. La dirección de rotación varía según la polaridad del voltaje. Dentro del rango de tensión nominal, cuanto mayor sea el voltaje, más rápido girará el motor. Por el contrario, cuanto menor sea el voltaje, más lento girará el motor, o en algunos casos, puede que no gire en absoluto.
+La puce HR1124S aide à driver le moteur. Cependant, le moteur nécessite un courant important et ne peut pas être piloté par un transistor, encore moins directement par un port IO. Il suffit d'appliquer une tension aux deux bornes du moteur pour le faire tourner. Le sens de rotation du moteur varie selon la direction de la tension. Dans la plage de tension nominale, plus la tension est élevée, plus la rotation du moteur sera rapide. À l'inverse, plus la tension est faible, plus la rotation sera lente, ou dans certains cas, il se peut qu'il ne tourne pas du tout.
 
-Hay dos modos de control: por nivel alto y bajo (control de giro y parada), y por PWM (control de la velocidad de rotación).
+Il existe deux modes de contrôle : par niveau haut/bas (contrôle marche/arrêt), et par PWM (contrôle de la vitesse de rotation).
 
-**Parámetros:**
+**Paramètres :**
 
-- Voltaje de funcionamiento: DC 5V
-- Corriente de funcionamiento: (Máx.)400mA@5V
-- Potencia máxima: 2W
-- Velocidad de rotación: (16000+10%) r/min@5V
+- Tension de fonctionnement : DC 5V
+- Courant de fonctionnement : (Max)400mA@5V
+- Puissance maximale : 2W
+- Vitesse de rotation : (16000+10%) tour/min@5V
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.1.3 Componentes necesarios
+#### 3.3.1.3 Composants requis
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-| micro:bit V2 placa principal ×1 | micro:bit shield ×1 |Pantalla OLED ×1 |
+| micro:bit V2 main board ×1 | micro:bit shield ×1 |OLED display ×1 |
 |![Img](./media/motor.png) |![Img](./media/usb.png) |![Img](./media/4pin.png)|
-|Motor 130 ×1| cable micro USB ×1 |cable de 4 pines ×2 |
+|130 motor ×1| micro USB cable ×1 |4 pin wire ×2 |
 |![Img](./media/fan.png) |![Img](./media/batterycase.png)| ![Img](./media/AAbattery.png)|
-|ventilador ×1|porta baterías ×1|Pilas AA (**preparadas por el usuario**) ×6|
+|fan ×1|battery holder ×1|AA battery(**self-prepared**) ×6|
 
-#### 3.3.1.4 Diagrama de conexión
+#### 3.3.1.4 Schéma de câblage
 
-⚠️ **Al cablear, por favor preste atención al color de los cables.**
+⚠️ **Lors du câblage, veuillez faire attention à la couleur des fils.**
 
 | 130 motor | wire color | micro:bit shield pin |micro:bit board pin |
 | :--: | :--: | :--: | :--: |
@@ -99,62 +99,62 @@ Hay dos modos de control: por nivel alto y bajo (control de giro y parada), y po
 
 ![Img](./media/couj1.png)
 
-#### 3.3.1.5 Flujo del código
+#### 3.3.1.5 Flux du code
 
 ![Img](./media/flow-chart-1.png)
 
-#### 3.3.1.6 Código de prueba
+#### 3.3.1.6 Code de test
 
-⚠️ **Tenga en cuenta que el umbral 28 en la condición if() puede modificarse según la situación real.**
+⚠️ **Notez que le seuil 28 dans la condition if() peut être modifié selon la situation réelle.**
 
-**Código completo:**
+**Code complet :**
 
 ![Img](./media/couj01.png)
 
-⚠️ **Tenga en cuenta que el código usa C en lugar de ℃, porque ℃ se mostrará con caracteres extraños en la OLED.**
+⚠️ **Remarque : le code utilise C au lieu de ℃, car ℃ s'afficherait mal sur l'OLED.**
 
 ![Img](./media/line1.png)
 
-**Breve explicación:**
+**Brève explication :**
 
-① Inicializa los píxeles del OLED, limpia el OLED, y la matriz de LED 5×5 de la Micro:bit muestra ![Img](./media/ab3.png).
+① Initialiser les pixels OLED, effacer l'OLED, et la matrice de LED 5×5 du Micro:bit affiche ![Img](./media/ab3.png).
 
 ![Img](./media/cou00.png)
 
-② OLED muestra el valor de la temperatura en una línea.
+② L'OLED affiche la valeur de la température sur une ligne.
 
 ![Img](./media/cou01.png)
 
-③ Inserta una nueva línea.
+③ Insérer une nouvelle ligne.
 
 ![Img](./media/cou02.png)
 
-④ Sentencia de juicio: if()...else...
+④ Instruction de jugement : if()...else...
 
-Cuando la temperatura detectada por el sensor es mayor o igual a 28℃, el OLED muestra “Ventilador encendido”, y el ventilador gira. En caso contrario, el OLED muestra “Ventilador apagado” y el ventilador no funciona.
+Lorsque la température détectée par le capteur est supérieure ou égale à 28℃, l'OLED affiche “Fan on”, et le ventilateur tourne. Sinon, l'OLED affiche “Fan off” et le ventilateur ne fonctionne pas.
 
 ![Img](./media/cou04.png)
 
-⑤ Retardo de 1000ms(1s).
+⑤ Pause de 1000ms (1 s).
 
 ![Img](./media/cou05.png)
 
-#### 3.3.1.7 Resultado de la prueba
+#### 3.3.1.7 Résultat du test
 
 ![Img](./media/4top.png)
 
-Tras realizar las conexiones y alimentar mediante el cable micro USB, conecte la alimentación externa (6 pilas AA) para asegurar un suministro de energía suficiente.
+Après le câblage et l'alimentation via le câble micro USB, connectez une alimentation externe (6 piles AA) pour assurer une alimentation suffisante.
 
-Para la App de Windows 10, simplemente haga clic en Download. Para el navegador, envíe el archivo “.hex” a la placa micro:bit.
+Pour l'application Windows 10, cliquez simplement sur Download. Pour le navigateur, envoyez le fichier ".hex" à la carte micro:bit.
 
-Después de cargar el código de prueba en la placa micro:bit, la matriz de LED 5×5 incorporada muestra ![Img](./media/ab3.png), y la pantalla OLED muestra en tiempo real la temperatura y el estado del ventilador.
+Après avoir téléversé le code de test sur la carte micro:bit, la matrice de LED 5×5 embarquée affiche ![Img](./media/ab3.png), et l'affichage OLED révèle la température et l'état du ventilateur en temps réel.
 
-Cuando la temperatura está por encima de 28℃, el ventilador gira. De lo contrario, el ventilador no funciona.
+Lorsque la température est supérieure à 28℃, le ventilateur tourne. Sinon, le ventilateur ne fonctionne pas.
 
 ![Img](./media/dongtu-1.gif)
 
-⚠️ **Nota: Los bloques de construcción en el experimento no están incluidos en este kit.**
+⚠️ **Remarque : Les blocs (building blocks) utilisés dans l'expérience ne sont pas inclus dans ce kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Consejo:** Si no se observa ningún resultado, por favor presione el botón de reinicio de la placa micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Astuce :** Si aucun résultat n'est observé, appuyez sur le bouton de réinitialisation de la carte micro:bit.)</span>
 
 ![Img](./media/4bottom.png)

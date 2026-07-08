@@ -1,5 +1,5 @@
-## Descarga de código y firmware
+## Téléchargement du code et du firmware
 
-Por favor, descargue primero los recursos de MakeCode de este tutorial (incluidos los códigos y el firmware).
+Veuillez d'abord télécharger les ressources MakeCode de ce tutoriel (y compris les codes et le firmware). 
 
-Haga clic en [MakeCode_Resource](./MakeCode_Resource.7z) para descargarlo y guardarlo en una ruta que le resulte conveniente.
+Cliquez sur [MakeCode_Resource](./MakeCode_Resource.7z) pour le télécharger et l'enregistrer dans un emplacement qui vous convient.

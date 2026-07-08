@@ -1,53 +1,53 @@
-### 4.3.8 Detección de polvo PM2.5
+### 4.3.8 Détection de poussière PM2.5
 
-#### 4.3.8.1 Descripción general
+#### 4.3.8.1 Vue d'ensemble
 
 ![Img](./media/top1.png)
 
-En la detección de polvo PM2.5 se utiliza un medidor láser de polvo para medir la concentración de PM2.5 en el aire. Puede monitorizar continuamente la concentración de polvo mientras recoge materia particulada y analiza sus componentes. La materia particulada con un diámetro aerodinámico inferior a 2.5 micrómetros es lo que denominamos PM2.5. Si su tamaño de partícula se reduce, la tasa de absorción del sistema respiratorio aumentará.
+Dans la détection de poussière PM2.5, un compteur de poussière laser est utilisé pour mesurer la concentration de PM2.5 dans l'air. Il peut surveiller en continu la concentration de poussière tout en collectant les particules et en analysant leurs composants. Les particules dont le diamètre aérodynamique est inférieur à 2,5 micromètres sont ce que nous appelons PM2.5. Si la taille des particules diminue, le taux d'absorption par le système respiratoire augmentera.
 
-En este proyecto construiremos un sistema de detección de polvo PM2.5 con una placa micro:bit, un sensor de polvo PM2.5, una pantalla OLED, un módulo de atomización y el altavoz integrado. El sensor de polvo PM2.5 detecta las partículas PM2.5 en el aire, y la OLED muestra el valor detectado de PM2.5 en tiempo real. Cuando el valor alcanza un umbral, el altavoz emite alarma y el módulo de atomización pulveriza niebla de agua para reducir el polvo.
+Dans ce projet, nous allons construire un système de détection de PM2.5 avec une carte micro:bit, un capteur de poussière PM2.5, un affichage OLED, un module d'atomisation et le haut-parleur embarqué. Le capteur de poussière PM2.5 détecte les particules PM2.5 dans l'air, et l'OLED affiche la valeur PM2.5 détectée en temps réel. Lorsque la valeur atteint un seuil, le haut-parleur déclenche une alarme, et le module d'atomisation pulvérise une brume d'eau pour réduire la poussière.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.8.2 Conocimientos sobre los componentes
+#### 4.3.8.2 Connaissances sur les composants
 
 ![Img](./media/2top.png)
 
-**Sensor de polvo PM2.5**
+**Capteur de poussière PM2.5**
 
 ![Img](./media/PM2.5.png)
 
-El sensor de polvo PM2.5 incorpora un chip GP2Y1014AU0F para detectar eficazmente partículas extremadamente finas con un diámetro superior a 0.8μm, como el humo de cigarrillo. También está equipado con un LED infrarrojo y un fototransistor dispuestos en diagonal para detectar la luz reflejada por el polvo en el aire. Presenta un consumo de energía ultra bajo (máximo 20mA, típico 11mA), y su salida de voltaje analógico varía linealmente con la densidad de polvo, por lo que se aplica ampliamente en purificadores de aire, monitores de aire de aire acondicionado, detectores PM2.5, etc.
+Le capteur de poussière PM2.5 est équipé d'une puce GP2Y1014AU0F pour détecter efficacement des particules extrêmement fines d'un diamètre supérieur à 0,8μm, comme la fumée de cigarette. Il est également équipé d'une LED infrarouge et d'un phototransistor disposés en diagonale pour détecter la lumière réfléchie par la poussière dans l'air. Il présente une très faible consommation d'énergie (maximum 20mA, typique 11mA), et sa sortie de tension analogique varie linéairement avec la densité de poussière, il est donc largement utilisé dans les purificateurs d'air, les moniteurs d'air conditionné, les détecteurs PM2.5, etc.
 
-⚠️ **Nota: El sensor de polvo PM2.5 con chip GP2Y1014AU0F requiere al menos de 30 segundos a 2 minutos de precalentamiento tras encenderse para obtener lecturas relativamente precisas.**
+⚠️ **Remarque : le capteur de poussière PM2.5 avec la puce GP2Y1014AU0F nécessite au moins 30 secondes à 2 minutes de préchauffage sous tension pour obtenir des lectures relativement précises.**
 
-**Parámetros:**
+**Paramètres :**
 
-- Tensión de alimentación: DC 5 ~ 7V
-- Corriente de funcionamiento: 20mA (Máx)
-- Valor mínimo de detección de partículas: 0.8μm
-- Sensibilidad: 0.5V/(0.1mg/m³)
-- Voltaje en aire limpio: 0.9V (típico)
-- Temperatura de funcionamiento: -10℃~65℃
+- Tension d'alimentation : DC 5 ~ 7V
+- Courant de fonctionnement : 20mA(Max)
+- Valeur minimale de détection des particules : 0.8μm
+- Sensibilité : 0.5V/(0.1mg/m³)
+- Tension en air propre : 0.9V (typique)
+- Température de fonctionnement : -10℃~65℃
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.8.3 Componentes requeridos
+#### 4.3.8.3 Composants requis
 
 | ![Img](./media/microbitV2.png)|![Img](./media/ExpansionBoard.png)|![Img](./media/Atomization1.png)|
 | :--: | :--: | :--: |
-|   placa principal micro:bit V2 ×1    |        shield para micro:bit ×1         |módulo de atomización ×1|
+|   carte principale micro:bit V2 ×1    |        carte d'extension micro:bit ×1         |module d'atomisation ×1|
 |![Img](./media/PM2.5-1.png)|![Img](./media/OLED.png)| ![Img](./media/AAbattery.png)|
-|sensor de polvo PM2.5 ×1|OLED display ×1 |Baterías AA(**suministradas por el usuario**) ×6|
+|capteur de poussière PM2.5 ×1|afficheur OLED ×1 |piles AA(**préparées par vos soins**) ×6|
 |![Img](./media/batterycase.png) |![Img](./media/4pin.png)|![Img](./media/3pin.png)|
-|porta baterías ×1|cable de 4 pines ×2 |cable de 3 pines ×1 |
+|porte-piles ×1|câble 4 broches ×2 |câble 3 broches ×1 |
 |![Img](./media/usb.png) |  |    |
-| cable micro USB ×1 |  |  |
+| câble micro USB ×1 |  |  |
 
-#### 4.3.8.4 Diagrama de cableado
+#### 4.3.8.4 Schéma de câblage
 
-⚠️ **Al cablear, por favor preste atención al color de los cables.**
+⚠️ **Lors du câblage, veuillez faire attention à la couleur des fils.**
 
 | PM2.5 dust sensor | wire color | micro:bit shield pin | micro:bit board pin |
 | :---------------: | :--------: | :------------------: | :-----------------: |
@@ -71,19 +71,19 @@ El sensor de polvo PM2.5 incorpora un chip GP2Y1014AU0F para detectar eficazment
 
 ![Img](./media/couj8.png)
 
-#### 4.3.8.5 Flujo del código
+#### 4.3.8.5 Flux du code
 
 ![Img](./media/flow-chart-08.png)
 
-#### 4.3.8.6 Código de prueba
+#### 4.3.8.6 Code de test
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Consejo 1: Antes de descargar el código a la placa micro:bit, por favor importe el archivo de biblioteca “oled_ssd1306\.py” refiriéndose a </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Astuce 1 : Avant de télécharger le code sur la carte Microbit, veuillez importer le fichier de bibliothèque “oled_ssd1306\.py” en vous référant à </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Consejo 2: El umbral 500 en la condición if() se puede modificar según la situación real.**
+⚠️ **Astuce 2 : Le seuil 500 dans la condition if() peut être modifié en fonction de la situation réelle.**
 
-**Código completo:**
+**Code complet :**
 
 ```Python
 '''
@@ -92,23 +92,23 @@ Function: OLED displays the amount of PM2.5 dust and the PM2.5 dust sensor contr
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''
-# importar librerías relacionadas
+# importer les bibliothèques associées
 from microbit import *
 from oled_ssd1306 import *
 import music
 import time
 
-# inicializar y limpiar oled
+# initialiser et effacer l'oled
 initialize()
 clear_oled()
 
-# Configuración de pines
+# Configuration des broches
 led_Pin = pin1
 out_Pin = pin2
 
-pin16.write_digital(1) # establecer P16 en nivel alto
+pin16.write_digital(1) # définir la broche P16 à l'état haut
 
-# Parámetros de tiempo
+# Paramètres de temps
 delayTime = 280
 delayTime2 = 40
 offTime = 9680
@@ -120,57 +120,57 @@ def microsecond_delay(us):
         pass
 
 while True:
-    # Secuencia de medición
-    led_Pin.write_digital(0)      # LED APAGADO
+    # Séquence de mesure
+    led_Pin.write_digital(0)      # LED ÉTEINTE
     microsecond_delay(delayTime)   # 280μs
 
-    dustVal = out_Pin.read_analog()  # Leer el sensor
+    dustVal = out_Pin.read_analog()  # Lire le capteur
 
     microsecond_delay(delayTime2)  # 40μs
-    led_Pin.write_digital(1)      # LED ENCENDIDO
+    led_Pin.write_digital(1)      # LED ALLUMÉE
     microsecond_delay(offTime)     # 9680μs
 
-    # Cálculo y visualización
+    # Calcul et affichage
     if dustVal > 36.455:
-        # Misma fórmula de cálculo
+        # Formule de calcul exacte
         voltage = dustVal / 1024.0
         pm25 = (voltage - 0.0356) * 120000 * 0.035
 
-        # OLED muestra información detallada
-        add_text(0, 0, "PM2.5 dust: ") # Muestra el valor de PM2.5 en la posición correspondiente del OLED
-        add_text(0, 2, str(round(pm25)) + " ug/m3") # Muestra el valor de PM2.5 en la posición correspondiente del OLED
+        # OLED affiche les informations détaillées
+        add_text(0, 0, "PM2.5 dust: ") # Afficher la valeur de PM2.5 à la position correspondante de l'OLED
+        add_text(0, 2, str(round(pm25)) + " ug/m3") # Afficher la valeur de PM2.5 à la position correspondante de l'OLED
 
-        # Indicación de calidad
-        if pm25  > 500 :    # valor de PM2.5 > 500
-            display.show(Image.SAD) # La matriz LED muestra un patrón triste
-            music.play("E5:4")       # el altavoz reproduce el tono E5
+        # Indication de la qualité
+        if pm25  > 500 :    # Valeur PM2.5 > 500
+            display.show(Image.SAD) # la matrice LED affiche un motif triste
+            music.play("E5:4")       # le haut-parleur joue la note E5
             sleep(1000)
-            pin16.write_digital(0) # establecer P16 en nivel bajo
+            pin16.write_digital(0) # définir la broche P16 à l'état bas
             sleep(200)
-            pin16.write_digital(1) # establecer P16 en nivel alto
+            pin16.write_digital(1) # définir la broche P16 à l'état haut
             sleep(3000)
-            pin16.write_digital(0) # establecer P16 en nivel bajo
+            pin16.write_digital(0) # définir la broche P16 à l'état bas
             sleep(200)
-            pin16.write_digital(1) # establecer P16 en nivel alto
+            pin16.write_digital(1) # définir la broche P16 à l'état haut
             sleep(1000)
-        else: # de lo contrario
-            display.show(Image.HAPPY) # La matriz LED muestra un patrón feliz
-            music.reset()             # sin tono
-            pin16.write_digital(1) # establecer P16 en nivel alto
+        else: # ou
+            display.show(Image.HAPPY) # la matrice LED affiche un motif heureux
+            music.reset()             # aucun son
+            pin16.write_digital(1) # définir la broche P16 à l'état haut
     else:
         print("Low value:", dustVal)
         display.show(Image.NO)
 
-    # espera 0.2s
+    # délai 0.2s
     sleep(200)
-    clear_oled()   # limpiar OLED
+    clear_oled()   # effacer l'OLED
 ```
 
 ![Img](./media/line1.png)
 
-**Breve explicación:**
+**Brève explication :**
 
-① Importar las librerías microbit, oled_ssd1306, music y time.
+① Importer les bibliothèques microbit, oled_ssd1306, music et time.
 
 ```Python
 from microbit import *
@@ -179,26 +179,26 @@ import music
 import time
 ```
 
-② Inicializar los píxeles de la OLED, limpiar la OLED.
+② Initialiser les pixels de l'OLED, effacer l'OLED.
 
 ```Python
 initialize()
 clear_oled()
 ```
 
-③ Inicializar los pines del sensor de polvo PM2.5.
+③ Initialiser les broches du capteur de poussière PM2.5.
 
 ```Python
 led_Pin = pin1
 out_Pin = pin2
 ```
 
-④ Conectar el módulo de atomización al pin P16 y configurarlo inicialmente apagado.
+④ Connecter le module d'atomisation à la broche P16, et le mettre hors tension initialement.
 
 ```Python
 pin16.write_digital(1)
 ```
-⑤ Establecer el valor inicial de la variable de tiempo.
+⑤ Définir la valeur initiale des variables temporelles.
 
 ```Python
 delayTime = 280
@@ -206,7 +206,7 @@ delayTime2 = 40
 offTime = 9680
 ```
 
-⑥ Definir una sub-función de retardo en microsegundos.
+⑥ Définir une sous-fonction de délai en microsecondes.
 
 ```Python
 def microsecond_delay(us):
@@ -216,94 +216,94 @@ def microsecond_delay(us):
         pass
 ```
 
-⑦ Establecer el control del tiempo de medición del sensor de polvo PM2.5, que se utiliza principalmente para detectar la concentración de polvo en el aire.
+⑦ Définir le contrôle du timing de mesure du capteur de poussière PM2.5, utilisé principalement pour détecter la concentration de poussière dans l'air.
 
 ```Python
-led_Pin.write_digital(0)      # LED APAGADO
+led_Pin.write_digital(0)      # LED ÉTEINTE
 microsecond_delay(delayTime)   # 280μs
 
-dustVal = out_Pin.read_analog()  # Leer el sensor
+dustVal = out_Pin.read_analog()  # Lire le capteur
 
 microsecond_delay(delayTime2)  # 40μs
-led_Pin.write_digital(1)      # LED ENCENDIDO
+led_Pin.write_digital(1)      # LED ALLUMÉE
 microsecond_delay(offTime)     # 9680μs
 ```
 
-⑧ Sentencia de decisión: if()...else...
+⑧ Instruction de jugement : if()...else...
 
-Cuando el valor analógico de las partículas de polvo PM2.5 supera 36.455, su valor de concentración puede calcularse y mostrarse en la OLED.
+Lorsque la valeur analogique des particules de poussière PM2.5 dépasse 36.455, sa valeur de concentration peut être calculée et affichée sur l'OLED.
 
-De lo contrario, el monitor serie imprime los valores analógicos correspondientes del polvo.
+Sinon, le moniteur série affiche les valeurs analogiques de poussière correspondantes.
 
 ```Python
 if dustVal > 36.455:
-    # Misma fórmula de cálculo
+    # The exact same calculation formula
     voltage = dustVal / 1024.0
     pm25 = (voltage - 0.0356) * 120000 * 0.035
 
-    # OLED muestra información detallada
-    add_text(0, 0, "PM2.5 dust: ") # Muestra el valor de PM2.5 en la posición correspondiente del OLED
-    add_text(0, 2, str(round(pm25)) + " ug/m3") # Muestra el valor de PM2.5 en la posición correspondiente del OLED
+    # OLED displays detailed information
+    add_text(0, 0, "PM2.5 dust: ") # Display the value of PM2.5 in the corresponding position of OLED
+    add_text(0, 2, str(round(pm25)) + " ug/m3") # Display the value of PM2.5 in the corresponding position of OLED
 
 else:
     print("Low value:", dustVal)
     display.show(Image.NO)
 ```
 
-⑨ Sentencia de decisión: if()...else...
+⑨ Instruction de jugement : if()...else...
 
-Cuando la concentración detectada de partículas de polvo PM2.5 supera 500 ug/m³, la matriz LED 5×5 muestra ![Img](./media/ab2.png), y el altavoz emite alarma. Tras 1 segundo, el módulo de atomización pulveriza niebla de agua.
+Lorsque la concentration détectée de particules de poussière PM2.5 dépasse 500ug/m³, la matrice 5×5 LED affiche ![Img](./media/ab2.png), et le haut-parleur déclenche l'alarme. Après 1 seconde, le module d'atomisation pulvérise une brume d'eau.
 
-De lo contrario, la matriz 5×5 muestra ![Img](./media/ab3.png), el altavoz no emite alarma y el módulo de atomización no funciona.
+Sinon, la matrice 5×5 LED affiche ![Img](./media/ab3.png), le haut-parleur ne sonne pas, et le module d'atomisation ne fonctionne pas.
 
 ```Python
-if pm25  > 500 :    # valor de PM2.5 > 500
-    display.show(Image.SAD) # La matriz LED muestra un patrón triste
-    music.play("E5:4")       # el altavoz reproduce el tono E5
+if pm25  > 500 :    # PM2.5 value > 500
+    display.show(Image.SAD) # LED matrix displays a sad pattern
+    music.play("E5:4")       # speaker plays E5 tone
     sleep(1000)
-    pin16.write_digital(0) # establecer P16 en nivel bajo
+    pin16.write_digital(0) # set P16 pin to low level
     sleep(200)
-    pin16.write_digital(1) # establecer P16 en nivel alto
+    pin16.write_digital(1) # set P16 pin to high level
     sleep(3000)
-    pin16.write_digital(0) # establecer P16 en nivel bajo
+    pin16.write_digital(0) # set P16 pin to low level
     sleep(200)
-    pin16.write_digital(1) # establecer P16 en nivel alto
+    pin16.write_digital(1) # set P16 pin to high level
     sleep(1000)
-else: # de lo contrario
-    display.show(Image.HAPPY) # La matriz LED muestra un patrón feliz
-    music.reset()             # sin tono
-    pin16.write_digital(1) # establecer P16 en nivel alto
+else: # or
+    display.show(Image.HAPPY) # LED matrix displays a happy pattern
+    music.reset()             # no tone
+    pin16.write_digital(1) # set P16 pin to high level
 ```
 
-#### 4.3.8.7 Resultado de la prueba
+#### 4.3.8.7 Résultat du test
 
 ![Img](./media/4top.png)
 
-Después de cablear y encender mediante el cable micro USB, conecte la alimentación externa (6 pilas AA) para asegurar un suministro eléctrico suficiente, y haga clic “<span style="color: rgb(255, 76, 65);">Flash</span>” para descargar el código a la placa micro:bit.
+Après le câblage et l'alimentation via le câble micro USB, connectez une alimentation externe (6 piles AA) pour garantir une alimentation suffisante, puis cliquez sur “<span style="color: rgb(255, 76, 65);">Flash</span>” pour télécharger le code sur la carte micro:bit.
 
 ![Img](./media/A130.png)
 
-Tras subir el código de prueba, presione el botón de reinicio en la parte trasera de la micro:bit.
+Après avoir téléchargé le code de test, appuyez sur le bouton reset au dos de la micro:bit.
 
 ![Img](./media/A455.png)
 
-Barra el suelo en interiores / encienda cerillas / queme una pequeña cantidad de papel de forma segura para producir partículas PM2.5 evidentes; serán detectadas por el sensor de polvo PM2.5 y su concentración se mostrará en la OLED en tiempo real.
+Balayez le sol à l'intérieur / allumez des allumettes / brûlez une petite quantité de papier en toute sécurité pour produire des particules PM2.5 évidentes, elles seront détectées par le capteur de poussière PM2.5 et leur concentration sera affichée en temps réel sur l'OLED.
 
-Cuando la concentración detectada de partículas de polvo PM2.5 supera 500 ug/m³, la matriz LED 5×5 muestra ![Img](./media/ab2.png), y el altavoz emite alarma. Tras 1 segundo, el módulo de atomización pulveriza niebla de agua. De lo contrario, la matriz 5×5 muestra ![Img](./media/ab3.png), el altavoz no emite alarma y el módulo de atomización no funciona.
+Lorsque la concentration détectée de particules de poussière PM2.5 dépasse 500ug/m³, la matrice 5×5 LED affiche ![Img](./media/ab2.png), et le haut-parleur déclenche l'alarme. Après 1 seconde, le module d'atomisation pulvérise une brume d'eau. Sinon, la matrice 5×5 LED affiche ![Img](./media/ab3.png), le haut-parleur ne sonne pas, et le module d'atomisation ne fonctionne pas.
 
-| Detected values on OLED | Calidad del aire |
-| :---------------------: | :--------------: |
-|          0-75           |     Excelente    |
-|         75-150          |   Muy buena      |
-|         150-300         |      Buena       |
-|        300-1050         |     Normal       |
-|        1050-3000        |      Pobre       |
-|         3000 +          |    Muy pobre     |
+| Valeurs détectées sur l'OLED | Qualité de l'air |
+| :--------------------------: | :--------------: |
+|          0-75                |     Excellent    |
+|         75-150               |     Très bon     |
+|         150-300              |       Bon        |
+|        300-1050              |      Normal      |
+|        1050-3000             |      Mauvais     |
+|         3000 +               |    Très mauvais  |
 
 ![Img](./media/dongtu-8.gif)
 
-⚠️ **Nota: Los bloques de construcción utilizados en el experimento no están incluidos en este kit.**
+⚠️ **Remarque : Les blocs de construction dans l'expérience ne sont pas inclus dans ce kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Consejo:** Si no se observa ningún resultado, por favor presione el botón de reinicio de la placa micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Astuce :** Si aucun résultat n'est observé, veuillez appuyer sur le bouton reset de la carte micro:bit.)</span>
 
 ![Img](./media/4bottom.png)

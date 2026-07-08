@@ -1,36 +1,36 @@
-### 4.3.2 Detector de intensidad de luz
+### 4.3.2 Détecteur d'intensité lumineuse
 
-#### 4.3.2.1 Visión general
+#### 4.3.2.1 Présentation
 
 ![Img](./media/top1.png)
 
-El detector de intensidad de luz, también conocido como luxímetro o medidor de iluminancia, es un instrumento especializado utilizado para medir la cantidad total de luz (es decir, la iluminancia) que incide sobre una superficie. Funciona principalmente basándose en el efecto fotoeléctrico.
+Le détecteur d'intensité lumineuse, également appelé luxmètre ou mesureur d'éclairement, est un instrument spécialisé utilisé pour mesurer la quantité totale de lumière (c.-à-d. l'éclairement) qui frappe une surface. Il fonctionne principalement sur le principe de l'effet photoélectrique.
 
-En este proyecto, la luminosidad detectada por el sensor de luz se mostrará en tiempo real en el OLED. Cuando supere un cierto valor, el altavoz de la placa emitirá una alarma como advertencia y recordatorio.
+Dans ce projet, la luminosité détectée par le capteur de lumière sera affichée en temps réel sur l'OLED. Lorsqu'elle dépasse une certaine valeur, le haut-parleur sur la carte émettra une alarme pour servir d'avertissement et de rappel.
 
-Los detectores de intensidad de luz se utilizan ampliamente en casi todas las situaciones que requieren la cuantificación de la “luz”, como alumbrado exterior y vial, diseño y aceptación de iluminación interior, fotografía y producción de vídeo, arquitectura y salud, etc.
+Les détecteurs d'intensité lumineuse sont largement utilisés dans presque toutes les situations nécessitant la quantification de la « lumière », telles que l'éclairage extérieur et routier, la conception et la réception de l'éclairage intérieur, la photographie et la production vidéo, l'architecture et la santé, etc.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.2.2 Conocimiento de los componentes
+#### 4.3.2.2 Connaissances sur les composants
 
 ![Img](./media/2top.png)
 
-**Microbit Light Sensor**
+**Capteur de lumière du Microbit**
 
 ![Img](./media/j101.png)
 
-Dado que la placa micro:bit no contiene su propia fotorresistencia, la matriz de LED asumirá esta función. La señal de luz se convertirá en entrada, y se muestrea el tiempo de decaimiento del voltaje de forma que la intensidad de luz detectada sea un valor relativo. (**Nota**: el brillo de la luz se envía al puerto serial y es un valor relativo.)
+Comme la carte micro:bit ne contient pas de photorésistance propre, la matrice LED assume ce rôle. Le signal lumineux est converti en entrée, et le temps de décroissance de la tension est échantillonné de sorte que l'intensité lumineuse détectée est une valeur relative. (**Remarque** : la luminosité est envoyée sur le port série, et il s'agit d'une valeur relative.)
 
-**Microbit Speaker**
+**Haut-parleur du Microbit**
 
 ![Img](./media/j901.png)
 
-La placa Micro: Bit cuenta con un altavoz integrado, lo que facilita que los programas reproduzcan sonido. También es capaz de emitir sonidos como risitas, saludos y bostezos, así como todo tipo de tonos, notas y ritmos. Por ejemplo, puede reproducir la canción Ode to Joy.
+La carte Micro: Bit est dotée d'un haut-parleur intégré, ce qui facilite la production de sons par les programmes. Il est également capable de produire des sons tels que des rires, des salutations et des bâillements ainsi que toutes sortes de tons, notes et rythmes. Par exemple, il peut jouer la chanson Ode to Joy.
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.2.3 Componentes requeridos
+#### 4.3.2.3 Composants requis
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
@@ -40,9 +40,9 @@ La placa Micro: Bit cuenta con un altavoz integrado, lo que facilita que los pro
 |![Img](./media/AAbattery.png)| | |
 |AA battery(**self-prepared**) ×6| | |
 
-#### 4.3.2.4 Diagrama de conexiones
+#### 4.3.2.4 Schéma de câblage
 
-⚠️ **Al cablear, por favor preste atención al color del cable.**
+⚠️ **Lors du câblage, veuillez prêter attention à la couleur des fils.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
@@ -53,19 +53,19 @@ La placa Micro: Bit cuenta con un altavoz integrado, lo que facilita que los pro
 
 ![Img](./media/couj2.png)
 
-#### 4.3.2.5 Flujo de código
+#### 4.3.2.5 Flux du code
 
 ![Img](./media/flow-chart-02.png)
 
-#### 4.3.2.6 Código de prueba
+#### 4.3.2.6 Code de test
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Consejo 1: Antes de descargar el código a la placa Microbit, por favor importe el archivo de la librería “oled_ssd1306\.py” refiriéndose a </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Astuce 1 : Avant de télécharger le code sur la carte Microbit, veuillez importer le fichier de bibliothèque “oled_ssd1306\.py” en vous référant à </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Consejo 2: El umbral en la condición “if()...elif()...” se puede modificar según la situación real.**
+⚠️ **Astuce 2 : Le seuil dans la condition “if()...elif()...” peut être modifié en fonction de la situation réelle.**
 
-**Código completo:**
+**Code complet :**
 
 ```Python
 '''
@@ -74,130 +74,130 @@ Function: OLED displays the light intensity and the microbit light sensor contro
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''
-# importar librerías relacionadas
+# import related libraries
 from microbit import *
 from oled_ssd1306 import *
 import music
 
-val1 = Image("90909:""09990:""99999:""09990:""90909")  # Establecer patrón
-val2 = Image("00000:""00900:""09990:""00900:""00000")  # Establecer patrón
+val1 = Image("90909:""09990:""99999:""09990:""90909")  # Set pattern
+val2 = Image("00000:""00900:""09990:""00900:""00000")  # Set pattern
 
-# inicializar y borrar oled
-initialize()  # inicializar oled
-clear_oled()  # borrar oled
+# initialize and clear oled
+initialize()  # initialize oled
+clear_oled()  # clear oled
 
 while True:
-    clear_oled()  # borrar OLED
-    Lightintensity = display.read_light_level() # Leer la intensidad de luz detectada por el sensor de luz micro:bit y asignarla a la variable Lightintensity
-    add_text(0, 0, 'Lightintensity:')  # Mostrar la cadena de caracteres en la posición correspondiente del OLED
-    add_text(16, 0, str(Lightintensity))  # Mostrar Lightintensity en la posición correspondiente del OLED
-    if Lightintensity >= 100: # cuando la intensidad de luz > 100
-       display.show(val1)   # la matriz LED muestra el patrón1 establecido
-       music.play("C5:1")   # el altavoz reproduce el tono C5
+    clear_oled()  # clear OLED
+    Lightintensity = display.read_light_level() # Read the light intensity detected by the microbit light sensor and assign it to the variable Lightintensity
+    add_text(0, 0, 'Lightintensity:')  # Display the character string in the corresponding position of OLED
+    add_text(16, 0, str(Lightintensity))  # Display Lightintensity in the corresponding position of OLED
+    if Lightintensity >= 100: # when Light intensity > 100
+       display.show(val1)   # LED matrix displays the set pattern1
+       music.play("C5:1")   # speaker plays C5 tone
        sleep(50)
-       music.play("D5:2")   # el altavoz reproduce el tono D5
+       music.play("D5:2")   # speaker plays D5 tone
        sleep(50)
-       music.play("B5:4")   # el altavoz reproduce el tono B5
+       music.play("B5:4")   # speaker plays B5 tone
        sleep(50)
-    elif Lightintensity > 0 and Lightintensity < 100:  # cuando 0 < intensidad de luz < 100
-       display.show(val2)   # la matriz LED muestra el patrón2 establecido
-       music.play("C3:1")   # el altavoz reproduce el tono C3
-    else: # o
-       display.clear()   # Establecer el brillo de todos los LEDs a 0 (apagado)
-       music.reset()     # sin tono
+    elif Lightintensity > 0 and Lightintensity < 100:  # when 0 < Light intensity < 100
+       display.show(val2)   # LED matrix displays the set pattern2
+       music.play("C3:1")   # speaker plays C3 tone
+    else: # or
+       display.clear()   # Set the brightness of all LEDs to 0 (off)
+       music.reset()     # no tone
     sleep(1000)
 ```
 
 ![Img](./media/line1.png)
 
-**Explicación breve:**
+**Brève explication :**
 
-① Importar las librerías microbit, oled_ssd1306 y music.
+① Importer les bibliothèques microbit, oled_ssd1306 et music.
 
 ```Python
-# importar librerías relacionadas
+# import related libraries
 from microbit import *
 from oled_ssd1306 import *
 import music
 ```
 
-② Definir dos patrones.
+② Définir deux motifs.
 
 ```Python
-val1 = Image("90909:""09990:""99999:""09990:""90909")  # Establecer patrón
-val2 = Image("00000:""00900:""09990:""00900:""00000")  # Establecer patrón
+val1 = Image("90909:""09990:""99999:""09990:""90909")  # Set pattern
+val2 = Image("00000:""00900:""09990:""00900:""00000")  # Set pattern
 ```
 
-③ Inicializar los píxeles del OLED, borrar el OLED. 
+③ Initialiser les pixels de l'OLED, effacer l'OLED.
 
 ```Python
-initialize()  # inicializar oled
-clear_oled()  # borrar oled
+initialize()  # initialize oled
+clear_oled()  # clear oled
 ```
 
-④ Leer el valor de brillo con el micro:bit y mostrarlo en el OLED.
+④ Lire la valeur de luminosité par le micro:bit et l'afficher sur l'OLED.
 
 ```Python
-Lightintensity = display.read_light_level() # Leer la intensidad de luz detectada por el sensor de luz micro:bit y asignarla a la variable Lightintensity
-add_text(0, 0, 'Lightintensity:')  # Mostrar la cadena de caracteres en la posición correspondiente del OLED
-add_text(16, 0, str(Lightintensity))  # Mostrar Lightintensity en la posición correspondiente del OLED
+Lightintensity = display.read_light_level() # Read the light intensity detected by the microbit light sensor and assign it to the variable Lightintensity
+add_text(0, 0, 'Lightintensity:')  # Display the character string in the corresponding position of OLED
+add_text(16, 0, str(Lightintensity))  # Display Lightintensity in the corresponding position of OLED
 ```
 
-⑤ Sentencia de juicio: if()...elif()...else...
+⑤ Instruction conditionnelle : if()...elif()...else...
 
-Cuando la luminosidad detectada es mayor o igual a 100, la matriz de 5×5 LED muestra ![Img](./media/AAB2.png), y el altavoz emite el sonido de alarma 1.
+Lorsque la luminosité détectée est supérieure ou égale à 100, la matrice 5×5 LED affiche ![Img](./media/AAB2.png), et le haut-parleur émet le son d'alarme 1.
 
 ```Python
-if Lightintensity >= 100: # cuando la intensidad de luz > 100
-   display.show(val1)   # la matriz LED muestra el patrón1 establecido
-   music.play("C5:1")   # el altavoz reproduce el tono C5
+if Lightintensity >= 100: # when Light intensity > 100
+   display.show(val1)   # LED matrix displays the set pattern1
+   music.play("C5:1")   # speaker plays C5 tone
    sleep(50)
-   music.play("D5:2")   # el altavoz reproduce el tono D5
+   music.play("D5:2")   # speaker plays D5 tone
    sleep(50)
-   music.play("B5:4")   # el altavoz reproduce el tono B5
+   music.play("B5:4")   # speaker plays B5 tone
    sleep(50)
 ```
 
-Si la luminosidad detectada está entre 0 y 100, la matriz de 5×5 LED muestra ![Img](./media/AAB1.png), y el altavoz emite el sonido de alarma 2.
+Si la luminosité détectée est comprise entre 0 et 100, la matrice 5×5 LED affiche ![Img](./media/AAB1.png), et le haut-parleur émet le son d'alarme 2.
 
 ```Python
-elif Lightintensity > 0 and Lightintensity < 100:  # cuando 0 < intensidad de luz < 100
-   display.show(val2)   # la matriz LED muestra el patrón2 establecido
-   music.play("C3:1")   # el altavoz reproduce el tono C3
+elif Lightintensity > 0 and Lightintensity < 100:  # when 0 < Light intensity < 100
+   display.show(val2)   # LED matrix displays the set pattern2
+   music.play("C3:1")   # speaker plays C3 tone
 ```
 
-De lo contrario, la matriz de 5×5 LED no muestra nada y el altavoz no suena.
+Sinon, la matrice 5×5 LED n'affiche rien et le haut-parleur ne sonne pas.
 
 ```Python
-else: # o
-   display.clear()  # Establecer el brillo de todos los LEDs a 0 (apagado)
-   music.reset()    # sin tono
+else: # or
+   display.clear()  # Set the brightness of all LEDs to 0 (off)
+   music.reset()    # no tone
 ```
 
-⑥ Retardo de 1000 ms (1 s).
+⑥ Délai de 1000 ms (1 s).
 
 ```Python
 sleep(1000)
 ```
 
-#### 4.3.2.7 Resultado de la prueba
+#### 4.3.2.7 Résultat du test
 
 ![Img](./media/4top.png)
 
-Después de cablear y encender con el cable micro USB, conecte la alimentación externa (6 pilas AA) para asegurar un suministro de energía suficiente, y haga clic en “<span style="color: rgb(255, 76, 65);">Flash</span>” para descargar el código a la placa micro:bit.
+Après le câblage et l'alimentation via le câble micro USB, connectez une alimentation externe (6 piles AA) pour assurer une alimentation suffisante, puis cliquez sur “<span style="color: rgb(255, 76, 65);">Flash</span>” pour télécharger le code sur la carte micro:bit.
 
 ![Img](./media/A124.png)
 
-Después de subir el código de prueba, presione el botón de reinicio en la parte posterior del micro:bit.
+Après avoir téléversé le code de test, appuyez sur le bouton reset à l'arrière du micro:bit.
 
 ![Img](./media/A455.png)
 
-El OLED muestra el valor de brillo detectado por el sensor de luz en tiempo real. Cuando el brillo detectado es mayor que 100, la matriz de 5×5 LED muestra ![Img](./media/AAB2.png), y el altavoz emite el sonido de alarma 1 como advertencia de alto nivel. Si el brillo detectado está entre 0 y 100, la matriz de 5×5 LED muestra ![Img](./media/AAB1.png), y el altavoz emite el sonido de alarma 2 como advertencia de bajo nivel. De lo contrario, la matriz de 5×5 LED no muestra nada y el altavoz no suena.
+L'OLED affiche en temps réel la valeur de luminosité détectée par le capteur de lumière. Lorsque la luminosité détectée est supérieure à 100, la matrice 5×5 LED affiche ![Img](./media/AAB2.png), et le haut-parleur émet le son d'alarme 1 comme avertissement de niveau élevé. Si la luminosité détectée est comprise entre 0 et 100, la matrice 5×5 LED affiche ![Img](./media/AAB1.png), et le haut-parleur émet le son d'alarme 2 comme avertissement de niveau faible. Sinon, la matrice 5×5 LED n'affiche rien et le haut-parleur ne sonne pas.
 
 ![Img](./media/dongtu-2.gif)
 
-⚠️ **Nota: Los bloques de construcción del experimento no están incluidos en este kit.**
+⚠️ **Remarque : Les briques de construction utilisées dans l'expérience ne sont pas incluses dans ce kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Consejo:** Si no se observa ningún resultado, por favor presione el botón de reinicio de la placa micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Astuce :**) Si aucun résultat n'est observé, veuillez appuyer sur le bouton reset de la carte micro:bit.</span>
 
 ![Img](./media/4bottom.png)

@@ -1,55 +1,55 @@
-### 3.3.6 Monitoreo de agua de lluvia
+### 3.3.6 Surveillance des eaux de pluie
 
-#### 3.3.6.1 Visión general
+#### 3.3.6.1 Aperçu
 
 ![Img](./media/top1.png)
 
-Cuando el sensor de agua detecta lluvia, envía una señal a la placa micro:bit para activar diversas acciones. Por ejemplo, el altavoz del micro:bit puede emitir una alarma para avisar a los usuarios de que está lloviendo, y la cantidad actual de lluvia se mostrará en tiempo real en la pantalla OLED. Esto es especialmente útil en entornos y condiciones meteorológicas exteriores, permitiendo a los usuarios tomar las medidas preventivas necesarias. Además, un sistema de monitoreo de agua de lluvia, que incluye sensor de agua, pantalla OLED y placa micro:bit, puede detectar filtraciones en techos o edificios para prevenir daños causados por la entrada de agua.
+Lorsque le capteur de vapeur détecte de la pluie, il envoie un signal à la carte micro:bit pour déclencher diverses actions. Par exemple, le haut-parleur de la micro:bit peut émettre une alarme pour avertir les utilisateurs qu'il pleut, et la quantité actuelle de pluie sera affichée en temps réel sur l'OLED. Ceci est particulièrement utile en extérieur pour la météo ou l'environnement, permettant aux utilisateurs de prendre les mesures préventives nécessaires. De plus, un système de surveillance des eaux de pluie, comprenant le capteur de vapeur, l'écran OLED et la carte micro:bit, peut détecter des fuites dans les toits ou les bâtiments afin de prévenir les dégâts causés par l'infiltration d'eau.
 
-En general, es una herramienta multifuncional y eficaz que puede detectar la presencia de agua de lluvia en diversas aplicaciones.
+Dans l'ensemble, il s'agit d'un outil multifonctionnel et efficace qui peut détecter la présence d'eau de pluie dans diverses applications.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.6.2 Conocimiento de los componentes
+#### 3.3.6.2 Connaissance des composants
 
 ![Img](./media/2top.png)
 
-**Sensor de agua**
+**Capteur d'eau**
 
 ![Img](./media/steam.png)
 
-El sensor de agua puede detectar la presencia de agua, por lo que se emplea típicamente en sistemas de detección de agua de lluvia. Cuando el agua de lluvia entra en contacto con la almohadilla conductora (área de detección) del sensor, enviará una señal a la placa de desarrollo (micro:bit, etc.) para activar diversas acciones. Cuanta más agua haya en el área de detección, mayor será el valor analógico.
+Le capteur d'eau peut détecter la présence d'eau et est donc généralement utilisé dans les systèmes de détection des eaux de pluie. Lorsque l'eau de pluie entre en contact avec la pastille conductrice (zone de détection) du capteur, il envoie un signal à la carte de développement (micro:bit, etc.) pour déclencher diverses actions. Plus il y a d'eau sur la zone de détection, plus la valeur analogique sera élevée.
 
 ![Img](./media/cou41.png)
 
-**Diagrama esquemático:**
+**Schéma :**
 
 ![Img](./media/couy41.png)
 
-Detecta la cantidad de agua mediante las líneas paralelas expuestas en la placa de circuito. Cuanta más agua haya, más hilos quedarán conectados. A medida que aumenta el área de contacto para la conducción, la tensión de salida en el pin 2 del área de detección aumentará gradualmente, y mayor será el valor analógico detectado en el terminal de señal S. Además del agua, también puede detectar vapor de agua en el aire.
+Il détecte la quantité d'eau par les lignes parallèles exposées sur le circuit imprimé. Plus il y a d'eau, plus de fils seront connectés. À mesure que la zone de contact pour la conduction augmente, la tension de sortie au point 2 de la zone de détection augmente progressivement, et plus la valeur analogique détectée à la borne de signal S sera élevée. En plus de l'eau, il peut également détecter la vapeur d'eau dans l'air.
 
-**Parámetros:**
+**Paramètres :**
 
-- Tensión de funcionamiento: DC 3.3V~5V
-- Corriente de funcionamiento: (Máx.) 1.5mA@5V
-- Potencia máxima: 0.075W
-- Tipo de señal: Señal analógica
+- Tension de fonctionnement : DC 3.3V~5V
+- Courant de fonctionnement : (Max)1.5mA@5V
+- Puissance maximale : 0.075W
+- Type de signal : Signal analogique
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.6.3 Componentes requeridos
+#### 3.3.6.3 Composants requis
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|   Placa principal micro:bit V2 ×1   |        shield para micro:bit ×1         |Pantalla OLED ×1 |
+|   micro:bit V2 main board ×1   |        micro:bit shield ×1         |OLED display ×1 |
 |![Img](./media/steam1.png)|![Img](./media/usb.png) |![Img](./media/4pin.png)|
-| sensor de agua ×1 |cable micro USB ×1|cable de 4 pines ×1 |
+| steam sensor ×1 |micro USB cable ×1|4 pin wire ×1 |
 |![Img](./media/3pin.png)|![Img](./media/batterycase.png)|![Img](./media/AAbattery.png)|
-|cable de 3 pines ×1 |portapilas ×1|Pila AA(**preparadas por el usuario**) ×6|
+|3 pin wire ×1 |battery holder ×1|AA battery(**self-prepared**) ×6|
 
-#### 3.3.6.4 Diagrama de conexión
+#### 3.3.6.4 Schéma de câblage
 
-⚠️ **Cuando realice las conexiones, preste atención al color de los cables.**
+⚠️ **Lors du câblage, veuillez faire attention à la couleur des fils.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
@@ -58,7 +58,7 @@ Detecta la cantidad de agua mediante las líneas paralelas expuestas en la placa
 | SDA | blue | 20 | P20 |
 | SCL | green | 19 | P19 |
 
-|sensor de agua| wire color | micro:bit shield pin | micro:bit board pin |
+|steam sensor| wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V1 | V |
@@ -66,64 +66,64 @@ Detecta la cantidad de agua mediante las líneas paralelas expuestas en la placa
 
 ![Img](./media/couj6.png)
 
-#### 3.3.6.5 Flujo de código
+#### 3.3.6.5 Flux du code
 
 ![Img](./media/flow-chart-6.png)
 
-#### 3.3.6.6 Código de prueba
+#### 3.3.6.6 Code de test
 
-⚠️ **Tenga en cuenta que el umbral en la condición “if()...else if()...” puede modificarse según la situación real.**
+⚠️ **Notez que le seuil dans la condition “if()...else if()...” peut être modifié en fonction de la situation réelle.**
 
-**Código completo:**
+**Code complet :**
 
 ![Img](./media/couj06.png)
 
 ![Img](./media/line1.png)
 
-**Breve explicación:**
+**Brève explication :**
 
-① Inicializa los píxeles del OLED y borra el OLED. Establece el valor inicial de la variable rain a 0, y la matriz de LEDs 5×5 muestra ![Img](./media/ab3.png).
+① Initialiser les pixels de l'OLED, effacer l'OLED. Définir la valeur initiale de la variable rain à 0, et la matrice LED 5×5 affiche ![Img](./media/ab3.png).
 
 ![Img](./media/cou18.png)
 
-② Asigna el volumen de lluvia leído por el sensor de agua a la variable rain, y el OLED muestra el volumen de lluvia en una línea.
+② Affecter à rain le volume de pluie lu par le capteur d'eau, et l'OLED affiche le volume de pluie sur une ligne.
 
 ![Img](./media/cou19.png)
 
-③ Sentencia de decisión: if()...else if()...else...
+③ Instruction de jugement : if()...else if()...else...
 
-Cuando el volumen de lluvia detectado es mayor que 15% pero menor que 60%, la matriz de LEDs 5×5 muestra ![Img](./media/ab2.png) y el altavoz reproduce un tono C3 bemol como advertencia.
+Lorsque le volume de pluie détecté est supérieur à 15% mais inférieur à 60%, la matrice LED 5×5 affiche ![Img](./media/ab2.png) et le haut-parleur joue un ton C3 bémol en guise d'avertissement.
 
 ![Img](./media/cou20.png)
 
-Si el volumen de lluvia detectado es mayor o igual a 60%, la matriz de LEDs 5×5 muestra ![Img](./media/ab5.png), y el altavoz reproduce un tono B5 sostenido como advertencia.
+Si le volume de pluie détecté est supérieur ou égal à 60%, la matrice LED 5×5 affiche ![Img](./media/ab5.png), et le haut-parleur joue un ton B5 dièse en guise d'avertissement.
 
 ![Img](./media/cou21.png)
 
-De lo contrario, la matriz de LEDs 5×5 muestra ![Img](./media/ab3.png) y el altavoz permanece en silencio.
+Sinon, la matrice LED 5×5 affiche ![Img](./media/ab3.png) et le haut-parleur reste silencieux.
 
 ![Img](./media/cou22.png)
 
-④ Retardo de 1000ms (1s).
+④ Délai de 1000 ms (1 s).
 
 ![Img](./media/cou05.png)
 
-#### 3.3.6.7 Resultado de la prueba
+#### 3.3.6.7 Résultat du test
 
 ![Img](./media/4top.png)
 
-Después de realizar el cableado y encender mediante el cable micro USB, conecte la alimentación externa (6 pilas AA) para asegurar un suministro de energía suficiente.
+Après le câblage et l'alimentation via le câble micro USB, connectez une alimentation externe (6 piles AA) pour assurer une alimentation suffisante.
 
-Para la App de Windows 10, simplemente haga clic en Download. Para el navegador, envíe el archivo “.hex” a la placa micro:bit.
+Pour l'application Windows 10, il suffit de cliquer sur Download. Pour le navigateur, envoyez le fichier “.hex” vers la carte micro:bit.
 
-Después de subir el código de prueba a la placa micro:bit, el OLED muestra el volumen de lluvia detectado en tiempo real.(**<span style="color: rgb(255, 76, 65);">Por ejemplo: Use una mano húmeda para tocar el área de detección del sensor de agua para simular la caída de lluvia</span>**)
+Après avoir téléversé le code de test sur la carte micro:bit, l'OLED affiche en temps réel le volume de pluie détecté.(**<span style="color: rgb(255, 76, 65);">Par exemple : utilisez une main humide pour toucher la zone de détection du capteur d'eau afin de simuler la chute de pluie</span>**)
 
-Cuando el volumen de lluvia detectado es mayor que 15% pero menor que 60%, la matriz de LEDs 5×5 muestra ![Img](./media/ab2.png) y el altavoz reproduce un tono C3 bemol como advertencia. Si el volumen de lluvia detectado es mayor o igual a 60%, la matriz de LEDs 5×5 muestra ![Img](./media/ab5.png), y el altavoz reproduce un tono B5 sostenido como advertencia. De lo contrario, cuando el volumen de lluvia detectado es menor que 15%, la matriz de LEDs 5×5 muestra ![Img](./media/ab3.png) y el altavoz permanece en silencio.
+Lorsque le volume de pluie détecté est supérieur à 15% mais inférieur à 60%, la matrice LED 5×5 affiche ![Img](./media/ab2.png) et le haut-parleur joue un ton C3 bémol en guise d'avertissement. Si le volume de pluie détecté est supérieur ou égal à 60%, la matrice LED 5×5 affiche ![Img](./media/ab5.png), et le haut-parleur joue un ton B5 dièse en guise d'avertissement. Sinon, lorsque le volume de pluie détecté est inférieur à 15%, la matrice LED 5×5 affiche ![Img](./media/ab3.png) et le haut-parleur reste silencieux.
 
 ![Img](./media/dongtu-6.gif)
 
-⚠️ **Nota: Los bloques de construcción en el experimento no están incluidos en este kit.**
+⚠️ **Remarque : Les blocs de construction utilisés dans l'expérience ne sont pas inclus dans ce kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Consejo:** Si no se observa ningún resultado, por favor presione el botón de reinicio de la placa micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Astuce :**) Si aucun résultat n'est observé, veuillez appuyer sur le bouton de réinitialisation de la carte micro:bit.</span>
 
 ![Img](./media/4bottom.png)

@@ -1,54 +1,54 @@
-### 3.3.5 Alarma de detección de terremotos
+### 3.3.5 Alarme de détection de tremblement de terre
 
-#### 3.3.5.1 Descripción general
+#### 3.3.5.1 Présentation
 
 ![Img](./media/top1.png)
 
-Una alarma de detección de terremotos es un dispositivo que activa una alarma audible y visual al detectar ondas sísmicas o vibraciones mecánicas. Se utiliza principalmente para la advertencia temprana de riesgos sísmicos.
+Une alarme de détection de tremblement de terre est un dispositif qui déclenche une alarme sonore et visuelle en détectant des ondes sismiques ou des vibrations mécaniques. Elle est principalement utilisée pour l'alerte précoce des risques sismiques.
 
-En este proyecto, la pantalla OLED mostrará en tiempo real los valores detectados por el acelerómetro del micro:bit. Cuando se detecte inclinación o una ligera sacudida, el altavoz emitirá sonido y la matriz LED 5×5 mostrará un patrón de alarma para advertir y recordar.
+Dans ce projet, l'affichage OLED montrera en temps réel les valeurs détectées par l'accéléromètre du micro:bit. Lorsqu'une inclinaison ou une légère secousse est détectée, le haut-parleur sonnera et la matrice LED 5×5 affichera un motif d'alarme pour avertir et rappeler.
 
-Estos dispositivos (refiriéndose específicamente a los terminales receptores de alerta temprana de terremotos) se utilizan ampliamente en escuelas, hogares, lugares públicos y áreas de monitoreo de desastres geológicos. Su valor central radica en "correr contra el tiempo".
+Ces dispositifs (en faisant spécifiquement référence aux terminaux de réception d'alerte précoce sismique) sont largement utilisés dans les écoles, les familles, les lieux publics et les zones de surveillance des catastrophes géologiques. Leur valeur fondamentale réside dans le « race contre la montre ».
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.5.2 Conocimientos del componente
+#### 3.3.5.2 Connaissances sur les composants
 
 ![Img](./media/2top.png)
 
-**Acelerómetro del micro:bit**
+**Microbit Accelerometer**
 
 ![Img](./media/j701.png)
 
-El LSM303AGR es un acelerómetro de alto rendimiento y ultra bajo consumo integrado en la placa micro:bit, y se utiliza principalmente para la detección de movimiento tridimensional (ejes X, Y y Z). Integra un acelerómetro lineal digital y un magnetómetro para lograr una medición precisa de la orientación. Las características principales de este sensor incluyen:
+Le LSM303AGR est un accéléromètre haute performance à très faible consommation intégré sur la carte micro:bit, et il est principalement utilisé pour la détection de mouvements tridimensionnels (axe X, axe Y, axe Z). Il intègre un accéléromètre linéaire numérique et un magnétomètre pour obtenir une mesure d'attitude précise. Les caractéristiques principales de ce capteur incluent :
 
-Interfaz de comunicación: admite la interfaz de bus serie I2C (compatible con los modos Standard, Fast, Fast Mode Plus y High-Speed, con tasas máximas de hasta 100kHz, 400kHz, 1MHz y 3.4MHz) y la interfaz serial estándar SPI, facilitando la conexión con microcontroladores u otros periféricos.
+Interface de communication : Il prend en charge l'interface de bus série I2C (compatible avec standard, fast mode, fast mode plus et high-speed mode, avec des débits maximums jusqu'à 100kHz, 400kHz, 1MHz et 3.4MHz) et l'interface série standard SPI, facilitant la connexion avec des microcontrôleurs ou d'autres périphériques.
 
-Resolución: puede configurarse con salidas de 8-bit, 10-bit o 12-bit, dependiendo del modo de funcionamiento (por ejemplo: 8-bit en modo de bajo consumo y 12-bit en modo de alta resolución).
+Résolution : Elle peut être configurée en sortie 8 bits, 10 bits ou 12 bits, selon le mode de fonctionnement (par exemple : 8 bits en mode basse consommation et 12 bits en mode haute résolution).
 
-Ajuste de rango: el rango de aceleración puede programarse como ±2g, ±4g, ±8g o ±16g, satisfaciendo los requisitos de sensibilidad de diferentes escenarios de aplicación.
+Réglage de la plage : La plage d'accélération peut être programmée en ±2g, ±4g, ±8g ou ±16g, répondant aux exigences de sensibilité de différents scénarios d'application.
 
-Las direcciones X, Y y Z correspondientes al acelerómetro se muestran a continuación:
+Les directions X, Y et Z correspondant à l'accéléromètre sont montrées ci-dessous :
 
 ![Img](./media/j701-1.png)
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.5.3 Componentes requeridos
+#### 3.3.5.3 Composants nécessaires
 
 | ![Img](./media/microbitV2.png)|![Img](./media/ExpansionBoard.png)|![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    Placa principal micro:bit V2 ×1    |        Shield micro:bit ×1         |Pantalla OLED ×1 |
+|    micro:bit V2 main board ×1    |        micro:bit shield ×1         |OLED display ×1 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-| Cable micro USB ×1 | Cable de 4 pines ×1 | Portapilas ×1|
+| micro USB cable ×1 |4 pin wire ×1 |battery holder ×1|
 |![Img](./media/AAbattery.png)| | |
-| Baterías AA (**suministradas por el usuario**) ×6| | |
+|Piles AA (**à fournir**) ×6| | |
 
-#### 3.3.5.4 Diagrama de conexión
+#### 3.3.5.4 Schéma de câblage
 
-⚠️ **When wiring, please pay attention to the wire color.**
+⚠️ **Lors du câblage, veuillez prêter attention à la couleur des fils.**
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| OLED display | couleur du fil | broche micro:bit shield | broche micro:bit board |
 | :--: | :--: | :--: | :--: |
 | GND | black | G | G |
 | VCC | red | V2 | V |
@@ -57,50 +57,50 @@ Las direcciones X, Y y Z correspondientes al acelerómetro se muestran a continu
 
 ![Img](./media/couj5.png)
 
-#### 3.3.5.5 Flujo del código
+#### 3.3.5.5 Flux du code
 
 ![Img](./media/flow-chart-5.png)
 
-#### 3.3.5.6 Código de prueba
+#### 3.3.5.6 Code de test
 
-⚠️ **Note the threshold 900 and 1200 in the if() condition can be modified according to the actual situation.**
+⚠️ **Notez que les seuils 900 et 1200 dans la condition if() peuvent être modifiés selon la situation réelle.**
 
-**Complete code:**
+**Code complet :**
 
 ![Img](./media/couj05.png)
 
 ![Img](./media/line1.png)
 
-**Breve explicación:**
+**Brève explication :**
 
-① Inicializar los píxeles OLED, limpiar el OLED. Establecer el valor inicial de la variable strength en 0.
+① Initialiser les pixels OLED, effacer l'OLED. Définir la valeur initiale de la variable strength à 0.
 
 ![Img](./media/cou15.png)
 
-② Asignar la aceleración leída por el micro:bit a la variable strength.
+② Assigner l'accélération lue par le micro:bit à la variable strength.
 
 ![Img](./media/cou16.png)
 
-③ Sentencia condicional: if()...else...
+③ Instruction de jugement : if()...else...
 
-Cuando el valor de aceleración detectado sea menor que 900 o mayor que 1200, el OLED mostrará la cadena y el valor, y la matriz LED 5×5 mostrará ![Img](./media/ab4.png), y el altavoz emitirá alarma. De lo contrario, el OLED y la matriz LED 5×5 no mostrarán nada y el altavoz no sonará.
+Lorsque la valeur d'accélération détectée est inférieure à 900 ou supérieure à 1200, l'OLED affiche la chaîne et la valeur, et la matrice LED 5×5 affiche ![Img](./media/ab4.png), et le haut-parleur se déclenche. Sinon, l'OLED et la matrice LED 5×5 n'affichent rien et le haut-parleur ne sonne pas.
 
 ![Img](./media/cou17.png)
 
-#### 3.3.5.7 Resultado de la prueba
+#### 3.3.5.7 Résultat du test
 
 ![Img](./media/4top.png)
 
-Después de realizar las conexiones y encender con el cable micro USB, conecte la alimentación externa (6 baterías AA) para asegurar un suministro de energía suficiente.
+Après avoir réalisé le câblage et alimenté via le câble micro USB, connectez une alimentation externe (6 piles AA) pour assurer une alimentation suffisante.
 
-Para la aplicación de Windows 10, solo haga clic en Download. Para el navegador, envíe el archivo ".hex" a la placa micro:bit.
+Pour l'application Windows 10, il suffit de cliquer sur download. Pour le navigateur, envoyez le fichier “.hex” vers la carte micro:bit.
 
-Después de subir el código de prueba a la placa micro:bit. Incline o sacuda ligeramente la placa micro:bit. Cuando el valor de aceleración detectado sea menor que 900 o mayor que 1200, el OLED mostrará la cadena y el valor, y la matriz LED 5×5 mostrará ![Img](./media/ab4.png), y el altavoz emitirá alarma. De lo contrario, el OLED y la matriz LED 5×5 no mostrarán nada y el altavoz no sonará.
+Après avoir téléversé le code de test sur la carte micro:bit. Inclinez ou secouez légèrement la carte micro:bit. Lorsque la valeur d'accélération détectée est inférieure à 900 ou supérieure à 1200, l'OLED affiche la chaîne et la valeur, la matrice LED 5×5 affiche ![Img](./media/ab4.png), et le haut-parleur se déclenche. Sinon, l'OLED et la matrice LED 5×5 n'affichent rien et le haut-parleur ne sonne pas.
 
 ![Img](./media/dongtu-5.gif)
 
-⚠️ **Nota: Los bloques de construcción en el experimento no están incluidos en este kit.**
+⚠️ **Remarque : Les blocs de construction utilisés dans l'expérience ne sont pas inclus dans ce kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Consejo:** Si no se observa ningún resultado, por favor presione el botón de reinicio de la placa micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Astuce :**) Si aucun résultat n'est observé, veuillez appuyer sur le bouton de réinitialisation de la carte micro:bit.</span>
 
 ![Img](./media/4bottom.png)

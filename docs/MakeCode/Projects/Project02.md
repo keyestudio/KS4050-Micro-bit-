@@ -1,48 +1,48 @@
-### 3.3.2 Detector de intensidad de luz
+### 3.3.2 Détecteur d'intensité lumineuse
 
-#### 3.3.2.1 Visión general
+#### 3.3.2.1 Aperçu
 
 ![Img](./media/top1.png)
 
-El detector de intensidad de luz, también conocido como luxómetro o medidor de iluminancia, es un instrumento especializado utilizado para medir la cantidad total de luz (es decir, la iluminancia) que incide sobre una superficie. Funciona principalmente en base al efecto fotoeléctrico.
+Le détecteur d'intensité lumineuse, également appelé luxmètre ou photomètre, est un instrument spécialisé utilisé pour mesurer la quantité totale de lumière (c.-à-d. l'illuminance) qui éclaire une surface. Il fonctionne principalement sur la base de l'effet photoélectrique.
 
-En este proyecto, el brillo detectado por el sensor de luz se mostrará en tiempo real en el OLED. Cuando supere un cierto valor, el altavoz de la placa activará una alarma a modo de advertencia y recordatorio.
+Dans ce projet, la luminosité détectée par le capteur de lumière sera affichée en temps réel sur l'OLED. Lorsqu'elle dépasse une certaine valeur, le haut-parleur de la carte émettra une alarme pour servir d'avertissement et de rappel.
 
-Los detectores de intensidad de luz se utilizan ampliamente en casi todas las situaciones que requieren la cuantificación de la “luz”, como el alumbrado exterior y vial, el diseño y la aceptación de iluminación interior, la fotografía y producción de vídeo, la arquitectura y la salud, etc.
+Les détecteurs d'intensité lumineuse sont largement utilisés dans presque toutes les situations nécessitant la quantification de la « lumière », comme l'éclairage extérieur et routier, la conception et la réception d'éclairages intérieurs, la photographie et la production vidéo, l'architecture et la santé, etc.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.2.2 Conocimiento de componentes
+#### 3.3.2.2 Connaissances des composants
 
 ![Img](./media/2top.png)
 
-**Sensor de luz de micro:bit**
+**Microbit Capteur de lumière**
 
 ![Img](./media/j101.png)
 
-Dado que la placa micro:bit no contiene su propia fotorresistencia, la matriz de LED asumirá esta función. La señal de luz se convierte en entrada y se muestrea el tiempo de decaimiento de voltaje para que la intensidad luminosa detectada sea un valor relativo. (**Nota**: el brillo de la luz se envía al puerto serie y es un valor relativo.)
+Puisque la carte micro:bit ne contient pas sa propre photo-résistance, la matrice LED se charge de cette fonction. Le signal lumineux est converti en entrée, et le temps de décroissance de la tension est échantillonné de sorte que l'intensité lumineuse détectée soit une valeur relative. (**Remarque** : la luminosité est sortie sur le port série, et il s'agit d'une valeur relative.)
 
-**Altavoz de Micro:bit**
+**Microbit Haut-parleur**
 
 ![Img](./media/j901.png)
 
-La placa Micro:bit cuenta con un altavoz integrado, lo que facilita que los programas generen sonido. También puede emitir sonidos como risitas, saludos y bostezos, así como todo tipo de tonos, notas y ritmos. Por ejemplo, puede reproducir la canción *Oda a la Alegría*.
+La carte micro:bit dispose d'un haut-parleur intégré, ce qui facilite la génération de sons dans les programmes. Il est également capable de produire des sons tels que des rires, des salutations, des bâillements ainsi que toutes sortes de tonalités, notes et rythmes. Par exemple, il peut jouer la chanson Ode to Joy.
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.2.3 Componentes necesarios
+#### 3.3.2.3 Composants requis
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    micro:bit V2 main board ×1    |        micro:bit shield ×1         |OLED display ×1 |
+|    carte principale micro:bit V2 ×1    |        shield micro:bit ×1         |écran OLED ×1 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-| micro USB cable ×1 |4 pin wire ×1 |battery holder ×1|
+| câble micro USB ×1 | câble 4 broches ×1 | porte-piles ×1|
 |![Img](./media/AAbattery.png)| | |
-|Pilas AA (**preparadas por el usuario**) ×6| | |
+| Piles AA (**à fournir par vos soins**) ×6| | |
 
-#### 3.3.2.4 Diagrama de conexiones
+#### 3.3.2.4 Schéma de câblage
 
-⚠️ **When wiring, please pay attention to the wire color.**
+⚠️ **Lors du câblage, veuillez faire attention à la couleur des fils.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
@@ -53,64 +53,64 @@ La placa Micro:bit cuenta con un altavoz integrado, lo que facilita que los prog
 
 ![Img](./media/couj2.png)
 
-#### 3.3.2.5 Flujo de código
+#### 3.3.2.5 Flux du code
 
 ![Img](./media/flow-chart-2.png)
 
-#### 3.3.2.6 Código de prueba
+#### 3.3.2.6 Code de test
 
-⚠️ **Note the threshold in the “if()...else if()...” condition can be modified according to the actual situation.**
+⚠️ **Notez que le seuil dans la condition “if()...else if()...” peut être modifié selon la situation réelle.**
 
-**Complete code:**
+**Code complet :**
 
 ![Img](./media/couj02.png)
 
 ![Img](./media/line1.png)
 
-**Breve explicación:**
+**Brève explication :**
 
-① Inicializar los píxeles del OLED, limpiar el OLED. 
+① Initialiser les pixels de l'OLED, effacer l'OLED. 
 
 ![Img](./media/cou06.png)
 
-② El OLED muestra el valor de brillo en una línea.
+② L'OLED affiche la valeur de luminosité sur une ligne.
 
 ![Img](./media/cou07.png)
 
-③ Sentencia de juicio: if()...else if()...else...
+③ Instruction conditionnelle : if()...else if()...else...
 
-Cuando el brillo detectado es mayor o igual a 100, la matriz de 5×5 LED muestra ![Img](./media/AAB2.png), y el altavoz emite el sonido de alarma 1.
+Lorsque la luminosité détectée est supérieure ou égale à 100, la matrice LED 5×5 affiche ![Img](./media/AAB2.png), et le haut-parleur émet le son d'alerte 1.
 
 ![Img](./media/cou08.png)
 
-Si el brillo detectado está entre 0 y 100, la matriz de 5×5 LED muestra ![Img](./media/AAB1.png), y el altavoz emite el sonido de alarma 2.
+Si la luminosité détectée est comprise entre 0 et 100, la matrice LED 5×5 affiche ![Img](./media/AAB1.png), et le haut-parleur émet le son d'alerte 2.
 
 ![Img](./media/cou09.png)
 
-De lo contrario, la matriz de 5×5 LED no muestra nada y el altavoz no suena.
+Sinon, la matrice LED 5×5 n'affiche rien et le haut-parleur ne sonne pas.
 
 ![Img](./media/cou10.png)
 
-④ Retardo 1000 ms (1 s).
+④ Délai 1000 ms (1 s).
 
 ![Img](./media/cou05.png)
 
-#### 3.3.2.7 Resultado de la prueba
+#### 3.3.2.7 Résultat du test
 
 ![Img](./media/4top.png)
 
-Tras realizar las conexiones y alimentar mediante el cable micro USB, conecte la alimentación externa (6 pilas AA) para asegurar un suministro suficiente.
+Après le câblage et l'alimentation via le câble micro USB, connectez une alimentation externe (6 piles AA) pour assurer une alimentation suffisante.
 
-Para la aplicación de Windows 10, simplemente haga clic en Download. Para el navegador, envíe el archivo “.hex” a la placa micro:bit.
+Pour l'application Windows 10, cliquez simplement sur Download. Pour le navigateur, envoyez le fichier “.hex” sur la carte micro:bit.
 
-Después de subir el código de prueba a la placa micro:bit, el OLED muestra en tiempo real el valor de brillo detectado por el sensor de luz.
+Après avoir téléversé le code de test sur la carte micro:bit, l'écran OLED affiche en temps réel la valeur de luminosité détectée par le capteur de lumière.
 
-Cuando el brillo detectado es mayor que 100, la matriz de 5×5 LED muestra ![Img](./media/AAB2.png), y el altavoz emite el sonido de alarma 1 como advertencia de alto nivel. Si el brillo detectado está entre 0 y 100, la matriz de 5×5 LED muestra ![Img](./media/AAB1.png), y el altavoz emite el sonido de alarma 2 como advertencia de bajo nivel. De lo contrario, la matriz de 5×5 LED no muestra nada y el altavoz no suena.
+Lorsque la luminosité détectée est supérieure à 100, la matrice LED 5×5 affiche ![Img](./media/AAB2.png), et le haut-parleur émet le son d'alerte 1 comme avertissement de niveau élevé. Si la luminosité détectée est comprise entre 0 et 100, la matrice LED 5×5 affiche ![Img](./media/AAB1.png), et le haut-parleur émet le son d'alerte 2 comme avertissement de faible niveau. Sinon, la matrice LED 5×5 n'affiche rien et le haut-parleur ne sonne pas.
 
 ![Img](./media/dongtu-2.gif)
 
-⚠️ **Nota: Los bloques de construcción del experimento no están incluidos en este kit.**
+⚠️ **Remarque : Les blocs de construction utilisés dans l'expérience ne sont pas inclus dans ce kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Consejo:** Si no se observa ningún resultado, presione el botón de reinicio de la placa micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Astuce:** Si aucun résultat n'est observé, veuillez appuyer sur le bouton de réinitialisation de la carte micro:bit.)</span>
 
 ![Img](./media/4bottom.png)

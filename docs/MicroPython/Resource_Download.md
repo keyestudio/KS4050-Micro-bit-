@@ -1,5 +1,5 @@
-## Descarga de código y librerías
+## Téléchargement du code et des bibliothèques
 
-Por favor descargue primero los recursos de MicroPython de este tutorial (incluyendo los códigos y las librerías). 
+Veuillez d'abord télécharger les ressources MicroPython de ce tutoriel (y compris les codes et les bibliothèques).
 
-Haga clic en [MicroPython_Resource](./MicroPython_Resource.7z) para descargarlo y guardarlo en una ruta que le resulte conveniente.
+Cliquez sur [MicroPython_Resource](./MicroPython_Resource.7z) pour le télécharger et enregistrez-le dans un emplacement qui vous convient.

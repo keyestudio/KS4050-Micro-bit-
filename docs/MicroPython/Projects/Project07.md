@@ -1,141 +1,141 @@
-### 4.3.7 Regulación de temperatura y humedad
+### 4.3.7 Régulation de la température et de l'humidité
 
-#### 4.3.7.1 Visión general
+#### 4.3.7.1 Aperçu
 
 ![Img](./media/top1.png)
 
-En este proyecto, introduciremos cómo construir un sistema de regulación de temperatura y humedad con una placa micro:bit, el sensor de temperatura y humedad XHT11, un motor 130, un módulo de atomización y una pantalla OLED.
+Dans ce projet, nous allons montrer comment construire un système de régulation de la température et de l'humidité avec une carte micro:bit, le capteur de température et d'humidité XHT11, un moteur 130, un module d'atomisation et un affichage OLED.
 
-El sistema mide la temperatura y humedad ambiental mediante el sensor XHT11 y las ajusta controlando la rotación del ventilador y la pulverización de niebla de agua mediante el módulo de atomización según sea necesario. Cuando la temperatura o la humedad superan el umbral establecido, activará el ventilador y pulverizará niebla de agua desde el módulo de atomización. Mientras tanto, la pantalla OLED mostrará la temperatura y humedad actuales en tiempo real.
+Le système mesure la température et l'humidité ambiantes grâce au capteur XHT11, et les ajuste en contrôlant la rotation du ventilateur et la pulvérisation de brume d'eau par le module d'atomisation selon les besoins. Lorsque la température ou l'humidité dépasse le seuil réglé, il allume le ventilateur et pulvérise de la brume d'eau depuis le module d'atomisation. Parallèlement, l'affichage OLED montrera la température et l'humidité actuelles en temps réel.
 
-Como puede regular la temperatura y la humedad, se aplica ampliamente a proyectos que necesitan controlar estas variables.
+Étant donné qu'il peut réguler la température et l'humidité, il est largement appliqué aux projets nécessitant le contrôle de ces paramètres.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.7.2 Conocimiento de los componentes
+#### 4.3.7.2 Connaissances sur les composants
 
 ![Img](./media/2top.png)
 
-**Sensor de temperatura y humedad XHT11**
+**Capteur de température et d'humidité XHT11**
 
 ![Img](./media/XHT11.png)
 
-El sensor de temperatura y humedad XHT11 ofrece señales digitales. Adquiere y convierte señales analógicas, y detecta temperatura y humedad para asegurar su excelente estabilidad a largo plazo y alta fiabilidad. Además, contiene un sensor de humedad resistivo de alta precisión y un sensor termossensitivo resistivo de temperatura, y está conectado a un microcontrolador de 8 bits de alto rendimiento.
+Le capteur de température et d'humidité XHT11 fournit des signaux numériques. Il acquiert et convertit des signaux analogiques, et détecte la température et l'humidité pour garantir une excellente stabilité à long terme et une haute fiabilité. De plus, il contient un capteur d'humidité résistif de haute précision et un capteur de température thermosensible résistif, et est connecté à un microcontrôleur 8 bits hautes performances.
 
-**Modo de comunicación del XHT11:**
+**Mode de communication du XHT11 :**
 
-El XHT11 adopta una comunicación simplificada de bus único. Un bus único significa que solo hay una línea de datos, por lo que el intercambio de datos y el control en el sistema se realizan ahí.
+Le XHT11 adopte une communication bus simplifiée à fil unique. Un bus unique signifie qu'il n'y a qu'une seule ligne de données, donc les échanges de données et le contrôle dans le système se font tous ici.
 
-- Definición de transmisión de bits de datos por bus único:
+- Définition de la transmission des bits de données sur le bus unique :
 
-	- Formato de datos por bus único: se transmiten 40 bits de datos a la vez, saliendo primero los bits de mayor peso.
-	- 8 bits entero de humedad + 8 bits decimal de humedad + 8 bits entero de temperatura + 8 bits decimal de temperatura + 8 bits de paridad. **Tenga en cuenta que la parte decimal de la humedad es 0**.
+	- Format des données sur le bus unique : 40 bits de données sont transmis à la fois, avec les bits les plus significatifs en premier.
+	- 8 bits entier humidité + 8 bits décimal humidité + 8 bits entier température + 8 bits décimal température + 8 bits de parité. **Notez que la partie décimale de l'humidité est 0**.
 
-- Definición del bit de paridad:
+- Définition du bit de parité :
 
-	- 8 bits entero de humedad + 8 bits decimal de humedad + 8 bits entero de temperatura + 8 bits decimal de temperatura. El bit de paridad de 8 bits son los últimos 8 bits del resultado.
+	- 8 bits entier humidité + 8 bits décimal humidité + 8 bits entier température + 8 bits décimal température. Les 8 bits de parité sont les 8 derniers bits du résultat.
 
 ![Img](./media/cou73-1.png)
 
-Diagrama de la secuencia temporal de datos:
+Diagramme temporel des données :
 
-Después de que el host (MCU) envía una señal de inicio una vez, el XHT11 cambia de modo de baja potencia a modo de alta velocidad. Una vez que la señal de inicio del host termina, el XHT11 envía una señal de respuesta, emite 40 bits de datos y realiza una adquisición de señal. La transmisión de la señal se muestra a continuación.
+Après que l'hôte (MCU) envoie un signal de démarrage une fois, le XHT11 passe du mode basse consommation au mode haute vitesse. Une fois le signal de démarrage de l'hôte terminé, le XHT11 envoie un signal de réponse, sort 40 bits de données et effectue une acquisition de signal. La transmission du signal est montrée ci-dessous.
 
 ![Img](./media/A229.png)
 
-⚠️ **Nota:** Los datos de temperatura y humedad leídos por el host desde XHT11 siempre corresponden a la medición anterior. Si el intervalo entre dos medidas es largo, por favor léalos dos veces consecutivas y tome el segundo valor obtenido como el valor en tiempo real.
+⚠️ **Remarque :** Les données de température et d'humidité lues par l'hôte depuis le XHT11 sont toujours la valeur de mesure précédente. Si l'intervalle entre deux mesures est long, veuillez lire deux fois consécutivement et prendre la deuxième valeur obtenue comme valeur en temps réel.
 
-**Diagrama esquemático:**
+**Schéma :**
 
 ![Img](./media/cou73-2.png)
 
-**Parámetros:**
+**Paramètres :**
 
-- Tensión de funcionamiento: DC 3.3V~5V 
-- Corriente de funcionamiento: (Max)2.5mA@5V
-- Potencia máxima: 0.0125W
-- Rango de temperatura: -25 ~ +60°C (±2℃)
-- Rango de humedad: 5 ~ 95%R (precisión de ±5%RH alrededor de 25 °C)
-- Señal de salida: bus único digital bidireccional
+- Tension de fonctionnement : DC 3.3V~5V 
+- Courant de fonctionnement : (Max)2.5mA@5V
+- Puissance maximale : 0.0125W
+- Plage de température : -25 ~ +60°C (±2℃)
+- Plage d'humidité : 5 ~ 95%R (précision de ±5%RH autour de 25 °C)
+- Signal de sortie : bus unique numérique bidirectionnel
 
-**Módulo de atomización**
+**Module d'atomisation**
 
 ![Img](./media/Atomization.jpg)
 
-El módulo de atomización está compuesto por un driver y una lámina atomizadora, que atomiza el agua. Puede ser controlado por un microcontrolador o por botones manuales.
+Le module d'atomisation est composé d'un pilote et d'une feuille d'atomisation, qui atomise l'eau. Il peut être contrôlé par un microcontrôleur ou par des boutons manuels.
 
-**Principio de funcionamiento:** El módulo de atomización generalmente emplea tecnología ultrasónica para generar la niebla de agua. Contiene una placa cerámica piezoeléctrica, que comienza a vibrar cuando se aplica sobre ella una tensión de alta frecuencia. La vibración recoge pequeñas gotas de agua en la superficie y las dispersa formando finas nieblas de agua.
+**Principe de fonctionnement :** Le module d'atomisation utilise généralement la technologie ultrasonique pour générer de la brume d'eau. Il contient une plaque piézoélectrique, qui commence à vibrer lorsqu'une tension haute fréquence lui est appliquée. La vibration rassemble de petites gouttelettes d'eau à la surface, qui sont ensuite dispersées pour former une fine brume d'eau.
 
-**Calidad de la niebla:** Este módulo puede convertir el agua en partículas muy finas, normalmente entre 1 y 5 micras. Esta fina niebla tiende a evaporarse y difundirse en el aire, actuando así como un humidificador eficaz.
+**Qualité de la brume :** Ce module peut convertir efficacement l'eau en minuscules particules d'eau, généralement entre 1 et 5 microns. Cette fine brume a plus de chances d'évaporer et de se diffuser dans l'air, agissant ainsi comme un humidificateur efficace.
 
-⚠️ **Atención:**
+⚠️ **Attention :**
 
-**1. Después de encender, la lámina atomizadora debe colocarse en el agua. Si se deja al aire por mucho tiempo, la lámina se calentará y se quemará.**
+**1. Après la mise sous tension, la feuille d'atomisation doit être placée dans l'eau. Si elle reste longtemps à l'air libre, la feuille chauffera et sera brûlée.**
 
-**2. Coloque la lámina atomizadora suavemente sobre la superficie del agua. Si está sumergida en el agua, no generará niebla.**
+**2. Placez doucement la feuille d'atomisation à la surface de l'eau. Si elle est submergée, elle ne produira pas de brume d'eau.**
 
-**Parámetros:**
+**Paramètres :**
 
-- Tensión de funcionamiento: DC 3.3 ~ 5V
-- Orificio de instalación: diámetro de 4.8mm, separación de 16mm
-- Dimensiones: 31mm de largo, 23mm de ancho y 8mm de alto
-- Peso: 4.5g
-- Temperatura de funcionamiento: -25°C a +60°C
-- Interfaz del módulo: pines curvados de 3 pines, separación de 2.54
-- Interfaz de la lámina atomizadora: conector PH2.0 hembra
-- Función: utilizada para transformar el agua en fina niebla de agua y liberarla al aire
+- Tension de fonctionnement : DC 3.3 ~ 5V
+- Trou d'installation : diamètre de 4.8mm, espacement de 16mm
+- Dimensions : 31mm de longueur, 23mm de largeur, et 8mm de hauteur
+- Poids : 4.5g
+- Température de fonctionnement : -25°C à +60°C
+- Interface du module : broches courbées 3 broches, espacement de 2.54
+- Interface de la feuille d'atomisation : prise femelle PH2.0
+- Fonction : utilisé pour transformer l'eau en fine brume d'eau et la libérer dans l'air
 
-**Dimensiones de la lámina atomizadora:**
+**Dimensions de la feuille d'atomisation :**
 
 ![Img](./media/AB10.jpg)
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Nota: Evite tirar del cable de la lámina en la medida de lo posible, de lo contrario su punto de soldadura podría desprenderse.</span>**
+⚠️ **<span style="color: rgb(255, 76, 65);">Remarque : Ne tirez pas sur le fil de la feuille autant que possible, sinon son point de soudure risque de se détacher.</span>**
 
-**Instrucciones de uso del módulo de atomización:**
+**Instructions d'utilisation du module d'atomisation :**
 
-Existen dos modos de control: por botones y por programación con MCU.
+Il existe deux modes de contrôle : par boutons et par programmation MCU.
 
-**Control por botón:** Presione el botón para encender el módulo de atomización. Presione de nuevo para apagarlo.
+**Contrôle par bouton :** Appuyez sur le bouton pour allumer le module d'atomisation. Appuyez de nouveau pour l'éteindre.
 
-**Control por programación con MCU:** Simula la pulsación de un botón. Bajo condiciones normales emite alto y cuando se presiona emite bajo. Al soltar el botón vuelve a emitir un nivel alto.
+**Contrôle par programmation MCU :** Simule l'appui d'un bouton. En condition normale il sort un niveau haut et passe à bas lorsqu'on appuie. Relâchez le bouton et il retourne à un niveau haut.
 
-Por lo tanto, al usar MCU solo necesitamos aplicar un breve nivel bajo al módulo, como si se pulsara el botón. Podemos controlar el tiempo de inicio o pausa del módulo de atomización ajustando el tiempo del nivel alto.
+Donc, en utilisant un MCU, nous n'avons qu'à envoyer un bref niveau bas au module, comme si l'on appuyait sur le bouton. Nous pouvons contrôler le temps de démarrage ou de pause du module d'atomisation en ajustant la durée du niveau haut.
 
-**<span style="color: rgb(255, 76, 65);">Instalar la mecha de algodón:</span>**
+**<span style="color: rgb(255, 76, 65);">Installer la tige en coton :</span>**
 
-1\. Empape completamente la mecha de algodón en agua (encuentre un recipiente de gran capacidad que cubra toda la mecha con agua y sumérjala durante más de 5 minutos para asegurar que absorba bien el agua).
+1\. Imbibez complètement la tige en coton d'eau (trouvez un contenant de grande capacité pour couvrir toute la tige avec de l'eau, et faites tremper pendant plus de 5 minutes pour s'assurer qu'elle absorbe entièrement l'eau).
 
 ![Img](./media/ASZX11.png)
 
-2\. Instale la lámina atomizadora dentro del soporte de plástico. Observe la dirección de la lámina. Coloque su cable en la ranura del soporte.
+2\. Installez la feuille d'atomisation à l'intérieur du support en plastique. Notez le sens de la feuille. Placez son fil dans la rainure du support.
 
 ![Img](./media/AB051.png)
 
 ![Img](./media/AB05.jpg)
 
-3\. Cierre el otro lado del soporte de plástico.
+3\. Fermez l'autre côté du support en plastique.
 
 ![Img](./media/AB06.jpg)
 
-4\. Inserte la mecha de algodón en el centro del soporte. <span style="color: rgb(255, 76, 65);">Debe introducirse hasta el fondo hasta tocar la lámina atomizadora.</span>
+4\. Insérez la tige en coton au milieu du support. <span style="color: rgb(255, 76, 65);">Elle doit être insérée complètement jusqu'à toucher la feuille d'atomisation.</span>
 
 ![Img](./media/AB07.jpg)
 
-5\. Conecte la lámina atomizadora al terminal hembra PH2.0 del módulo, como se muestra a continuación.
+5\. Connectez la feuille d'atomisation à la prise femelle PH2.0 du module, comme indiqué ci-dessous.
 
 ![Img](./media/AB09.png)
 
-6\. Conecte el módulo de atomización al shield de micro:bit y conecte una fuente de alimentación externa.
+6\. Connectez le module d'atomisation au micro:bit shield et connectez une alimentation externe.
 
 ![Img](./media/WPS010.png)
 
-7\. Sumerja la mecha de algodón en agua nuevamente durante más de 3 minutos. El agua debe cubrir la mecha en la medida de lo posible, pero no debe desbordarse.
+7\. Immergez à nouveau la tige en coton dans l'eau pendant plus de 3 minutes. L'eau doit couvrir la tige autant que possible, sans déborder.
 
 ![Img](./media/WPS11.jpg)
 
-8\. Presione el botón negro del módulo y podrá ver que comienza a pulverizar. La niebla de agua se pulveriza durante 3 segundos. Presione el botón de nuevo para apagarlo.
+8\. Appuyez sur le bouton noir du module, et vous verrez qu'il commence à pulvériser. La brume est pulvérisée pendant 3 secondes. Appuyez de nouveau pour l'éteindre.
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Atención: La lámina atomizadora no debe funcionar durante mucho tiempo; cada operación no debe exceder de 5 segundos. Es mejor detenerla durante 1 o 2 minutos hasta que la mecha de algodón esté llena de agua antes de continuar. De lo contrario, puede quemarse.</span>**
+⚠️ **<span style="color: rgb(255, 76, 65);">Attention : La feuille d'atomisation ne doit pas fonctionner longtemps, chaque fonctionnement ne doit pas dépasser 5 secondes. Il est préférable d'attendre 1 à 2 minutes jusqu'à ce que la tige en coton soit imbibée d'eau avant de continuer. Sinon, elle risque de brûler.</span>**
 
 ![Img](./media/sz12.png)
 
@@ -143,61 +143,61 @@ Por lo tanto, al usar MCU solo necesitamos aplicar un breve nivel bajo al módul
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.7.3 Componentes necesarios
+#### 4.3.7.3 Composants requis
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  | ![Img](./media/Atomization1.png)|
 | :--: | :--: | :--: |
-|          micro:bit V2 placa principal ×1           |         shield de micro:bit ×1         |      módulo de atomización ×1       |
+|          micro:bit V2 main board ×1           |         micro:bit shield ×1         |      atomization module ×1       |
 |![Img](./media/DHT11.png)|![Img](./media/OLED.png)|![Img](./media/motor.png) |
-| Sensor de temperatura y<br />humedad XHT11 ×1 |           pantalla OLED ×1           |           motor 130 ×1           |
+| XHT11 temperature and<br />humidity sensor ×1 |           OLED display ×1           |           130 motor ×1           |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/3pin.png)|
-|              cable micro USB ×1               | 2 cables de 4 pines |          2 cables de 3 pines           |
+|              micro USB cable ×1               | 4 pin wire ×2 |          3 pin wire ×2           |
 |![Img](./media/fan.png) |![Img](./media/batterycase.png)| ![Img](./media/AAbattery.png)|
-|                    ventilador ×1                     |          porta pilas ×1          | pilas AA (**proveídas por el usuario**) ×6 |
+|                    fan ×1                     |          battery holder ×1          | AA battery(**self-prepared**) ×6 |
 
-#### 4.3.7.4 Diagrama de conexiones
+#### 4.3.7.4 Schéma de câblage
 
-⚠️ **Al cablear, por favor preste atención al color de los cables.**
+⚠️ **Lors du câblage, veuillez faire attention à la couleur des fils.**
 
-| 130 motor | color del cable | pin del shield micro:bit | pin de la placa micro:bit |
+| 130 motor | wire color | micro:bit shield pin | micro:bit board pin |
 | :-------: | :--------: | :------------------: | :-----------------: |
-|     G     |   negro    |          G           |          G          |
-|     V     |    rojo     |          V2          |          V          |
-|    IN+    |    azul    |          2           |         P2          |
-|    IN-    |   verde    |          13          |         P13         |
+|     G     |   black    |          G           |          G          |
+|     V     |    red     |          V2          |          V          |
+|    IN+    |    blue    |          2           |         P2          |
+|    IN-    |   green    |          13          |         P13         |
 
-| pantalla OLED | color del cable | pin del shield micro:bit | pin de la placa micro:bit |
+| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
-|     GND      |   negro    |          G           |          G          |
-|     VCC      |    rojo     |          V2          |          V          |
-|     SDA      |    azul    |          20          |         P20         |
-|     SCL      |   verde    |          19          |         P19         |
+|     GND      |   black    |          G           |          G          |
+|     VCC      |    red     |          V2          |          V          |
+|     SDA      |    blue    |          20          |         P20         |
+|     SCL      |   green    |          19          |         P19         |
 
-| módulo de atomización | color del cable | pin del shield micro:bit | pin de la placa micro:bit |
+| atomization module | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------------: | :--------: | :------------------: | :-----------------: |
-|         G          |   negro    |          G           |          G          |
-|         V          |    rojo     |          V2          |          V          |
-|         S          |   amarillo   |          16          |         P16         |
+|         G          |   black    |          G           |          G          |
+|         V          |    red     |          V2          |          V          |
+|         S          |   yellow   |          16          |         P16         |
 
-| Sensor de temperatura y<br />humedad XHT11 | color del cable | pin del shield micro:bit | pin de la placa micro:bit |
+| XHT11 temperature and<br />humidity sensor | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------------------------------------: | :--------: | :------------------: | :-----------------: |
-|                     G                      |   negro    |          G           |          G          |
-|                     V                      |    rojo     |          V1          |          V          |
-|                     S                      |   amarillo   |          0           |         P0          |
+|                     G                      |   black    |          G           |          G          |
+|                     V                      |    red     |          V1          |          V          |
+|                     S                      |   yellow   |          0           |         P0          |
 
 ![Img](./media/couj7.png)
 
-#### 4.3.7.5 Flujo del código
+#### 4.3.7.5 Flux du code
 
 ![Img](./media/flow-chart-07.png)
 
-#### 4.3.7.6 Código de prueba
+#### 4.3.7.6 Code de test
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Consejo 1: Antes de descargar el código a la placa Microbit, por favor importe el archivo de la librería “oled_ssd1306\.py” y el archivo de la librería “DHT11\.py” siguiendo </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Astuce 1 : Avant de télécharger le code sur la carte Microbit, veuillez importer le fichier de bibliothèque “oled_ssd1306\.py” et le fichier de bibliothèque “DHT11\.py” en vous référant à </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
-⚠️ **Consejo 2: Los umbrales 30 y 70 en la condición if() se pueden modificar según la situación real.**
+⚠️ **Astuce 2 : Les seuils 30 et 70 dans la condition if() peuvent être modifiés selon la situation réelle.**
 
-**Código completo:**
+**Code complet :**
 
 ```Python
 '''
@@ -206,63 +206,63 @@ Function: OLED displays temperature and humidity, XHT11 sensor controls the moto
 Compiling IDE: MU 1.2.0
 Author: https://docs.keyestudio.com
 '''
-# importar bibliotecas relacionadas
+# importer les bibliothèques associées
 from microbit import *
 from oled_ssd1306 import *
 from DHT11 import *
 
-# inicializar y limpiar OLED
+# initialiser et effacer l'oled
 initialize()
 clear_oled()
 
-sensor = DHT11(pin0)  # establecer pines de temperatura y humedad
+sensor = DHT11(pin0)  # définir la broche du capteur de température et d'humidité
 
-# Añadir un tiempo de espera de inicialización
+# Ajouter un temps d'attente d'initialisation
 display.show(Image.ALL_CLOCKS, wait=False, loop=True)
-sleep(3000)  # Dar al sensor 3 segundos de tiempo de estabilización
+sleep(3000)  # Donner au capteur 3 secondes pour se stabiliser
 display.clear()
 
-pin16.write_digital(1) # poner el pin P16 en nivel alto
+pin16.write_digital(1) # mettre la broche P16 à l'état haut
 
-# Añadir un contador de lecturas
+# Ajouter un compteur de lecture
 read_count = 0
 last_valid_temp = 0
 last_valid_humid = 0
 
 while True:
-    # Intentar leer varias veces
+    # Tenter de lire plusieurs fois
     for i in range(3):
-        sensor.read() # leer los valores de temperatura y humedad
+        sensor.read() # lire les valeurs de température et d'humidité
         if sensor.temp != 0 or sensor.humid != 0:
             break
         sleep(1000)
-    T = sensor.temp  # almacenar los valores de temperatura en T
-    H = sensor.humid  # almacenar los valores de humedad en H
+    T = sensor.temp  # stocker la température dans T
+    H = sensor.humid  # stocker l'humidité dans H
 
-    # Comprobar la validez de los datos
+    # Vérifier la validité des données
     if T == 0 and H == 0 and read_count < 5:
-        # Las primeras lecturas pueden ser 0. Seguir intentando
+        # Les premières lectures peuvent être 0. Continuer d'essayer
         read_count += 1
         add_text(0, 0, "Initializing...")
         add_text(0, 2, "Attempt: " + str(read_count))
         sleep(1000)
         continue
 
-    # Si los datos son válidos, actualizar el último valor válido
+    # Si les données sont valides, mettre à jour la dernière valeur valide
     if T != 0 or H != 0:
         last_valid_temp = T if T != 0 else last_valid_temp
         last_valid_humid = H if H != 0 else last_valid_humid
-        read_count = 10  # La lectura se ha realizado correctamente
+        read_count = 10  # La lecture a été effectuée avec succès
 
-    # Usar datos válidos (si el valor actual es 0, usar el último valor válido
+    # Utiliser les données valides (si la valeur actuelle vaut 0, utiliser la dernière valeur valide
     display_temp = T if T != 0 else last_valid_temp
     display_humid = H if H != 0 else last_valid_humid
 
     clear_oled()
-    add_text(0, 0, "Temper: " + str(display_temp) + " C")   # Mostrar el valor de temperatura
-    add_text(0, 2, "Humid: " + str(display_humid) + " %RH")   # Mostrar el valor de humedad
+    add_text(0, 0, "Temper: " + str(display_temp) + " C")   # Afficher la valeur de la température
+    add_text(0, 2, "Humid: " + str(display_humid) + " %RH")   # Afficher la valeur de l'humidité
 
-    # lógica de control
+    # logique de contrôle
     if display_temp > 30 or display_humid > 70:
         add_text(0, 4, "Cooling/Humidifying")
         pin2.write_analog(500)
@@ -289,9 +289,9 @@ while True:
 
 ![Img](./media/line1.png)
 
-**Breve explicación:**
+**Brève explication :**
 
-① Importar las librerías microbit, oled_ssd1306 y DHT11.
+① Importer les bibliothèques microbit, oled_ssd1306 et DHT11.
 
 ```Python
 from microbit import *
@@ -299,20 +299,20 @@ from oled_ssd1306 import *
 from DHT11 import *
 ```
 
-② Inicializar los píxeles del OLED, limpiar el OLED.
+② Initialiser les pixels de l'OLED, effacer l'OLED.
 
 ```Python
 initialize()
 clear_oled()
 ```
 
-③ Inicializar el pin del sensor de temperatura y humedad XHT11.
+③ Initialiser la broche du capteur de température et d'humidité XHT11.
 
 ```Python
-sensor = DHT11(pin0)  # establecer pines de temperatura y humedad
+sensor = DHT11(pin0)  # définir la broche du capteur de température et d'humidité
 ```
 
-④ Definir variables y establecer sus valores iniciales a 0.
+④ Définir des variables et leur attribuer la valeur initiale 0.
 
 ```Python
 read_count = 0
@@ -320,23 +320,23 @@ last_valid_temp = 0
 last_valid_humid = 0
 ```
 
-⑤ Leer la temperatura y la humedad varias veces y asignar la temperatura leída a la variable T y la humedad a la variable H.
+⑤ Lire plusieurs fois la température et l'humidité, et assigner la température lue à la variable T et l'humidité à la variable H.
 
 ```Python
 for i in range(3):
-    sensor.read() # leer los valores de temperatura y humedad
+    sensor.read() # lire les valeurs de température et d'humidité
      if sensor.temp != 0 or sensor.humid != 0:
         break
     sleep(1000)
-T = sensor.temp  # almacenar los valores de temperatura en T
-H = sensor.humid  # almacenar los valores de humedad en H
+T = sensor.temp  # stocker la température dans T
+H = sensor.humid  # stocker l'humidité dans H
 ```
 
-⑥ Comprobar la validez de los valores de temperatura y humedad.
+⑥ Vérifier la validité des valeurs de température et d'humidité.
 
 ```Python
 if T == 0 and H == 0 and read_count < 5:
-   # Las primeras lecturas pueden ser 0. Seguir intentando
+   # Les premières lectures peuvent être 0. Continuer d'essayer
    read_count += 1
    add_text(0, 0, "Initializing...")
    add_text(0, 2, "Attempt: " + str(read_count))
@@ -344,32 +344,32 @@ if T == 0 and H == 0 and read_count < 5:
    continue
 ```
 
-⑦ Si son válidos, actualizar el último valor válido.
+⑦ Si elles sont valides, mettre à jour la dernière valeur valide.
 
 ```Python
 if T != 0 or H != 0:
     last_valid_temp = T if T != 0 else last_valid_temp
     last_valid_humid = H if H != 0 else last_valid_humid
-    read_count = 10  # La lectura se ha realizado correctamente
+    read_count = 10  # La lecture a été effectuée avec succès
 ```
 
-⑧ Usar los datos válidos (si el valor actual es 0, usar el último valor válido).
+⑧ Utiliser les données valides (si la valeur actuelle vaut 0, utiliser la dernière valeur valide).
 
 ```Python
 display_temp = T if T != 0 else last_valid_temp
 display_humid = H if H != 0 else last_valid_humid
 ```
 
-⑨ Mostrar en la OLED la temperatura y humedad detectadas por el sensor XHT11.
+⑨ Afficher la température et l'humidité détectées par le capteur XHT11 sur l'OLED.
 
 ```Python
-add_text(0, 0, "Temper: " + str(display_temp) + " C")   # Mostrar el valor de temperatura
-add_text(0, 2, "Humid: " + str(display_humid) + " %RH")   # Mostrar el valor de humedad
+add_text(0, 0, "Temper: " + str(display_temp) + " C")   # Afficher la valeur de la température
+add_text(0, 2, "Humid: " + str(display_humid) + " %RH")   # Afficher la valeur de l'humidité
 ```
 
-⑩ Sentencia de decisión: if()...else...
+⑩ Instruction conditionnelle : if()...else...
 
-Si la temperatura detectada supera 30℃ o la humedad supera 70%RH, el ventilador girará durante 2 segundos y luego se detendrá. A continuación, el módulo de atomización funciona y pulveriza niebla de agua para regular la temperatura y humedad ambiente. Mientras tanto, la OLED muestra “Cooling/Humidifying”.
+Si la température détectée est supérieure à 30℃ ou l'humidité est supérieure à 70%RH, le ventilateur s'arrêtera après avoir tourné pendant 2 secondes. Ensuite, le module d'atomisation fonctionne et pulvérise de la brume d'eau pour réguler la température et l'humidité ambiante. Parallèlement, l'OLED affiche “Cooling/Humidifying”.
 
 ```Python
 if display_temp > 30 or display_humid > 70:
@@ -390,7 +390,7 @@ if display_temp > 30 or display_humid > 70:
     sleep(1000)
 ```
 
-De lo contrario, el ventilador y el módulo de atomización no funcionarán, y la OLED mostrará “Normal State”.
+Sinon, le ventilateur et le module d'atomisation ne fonctionneront pas, et l'OLED affichera “Normal State”.
 
 ```Python
 else:
@@ -400,32 +400,32 @@ else:
     pin16.write_digital(1)
 ```
 
-⑪ Retardo de 500 ms (0.5 s)
+⑪ Délai de 500ms (0.5s)
 
 ```Python
 sleep(500)
 ```
 
-#### 4.3.7.7 Resultado de la prueba
+#### 4.3.7.7 Résultat du test
 
 ![Img](./media/4top.png)
 
-Después de cablear y alimentar mediante el cable micro USB, conecte la alimentación externa (6 pilas AA) para asegurar un suministro suficiente, y haga clic en “<span style="color: rgb(255, 76, 65);">Flash</span>” para descargar el código a la placa micro:bit.
+Après avoir réalisé le câblage et alimenté via le câble micro USB, connectez une alimentation externe (6 piles AA) pour assurer une alimentation suffisante, et cliquez sur “<span style="color: rgb(255, 76, 65);">Flash</span>” pour télécharger le code sur la carte micro:bit.
 
 ![Img](./media/A129.png)
 
-Después de subir el código de prueba, presione el botón de reinicio en la parte trasera de la micro:bit.
+Après avoir téléversé le code de test, appuyez sur le bouton reset au dos du micro:bit.
 
 ![Img](./media/A455.png)
 
-La matriz de LED 5×5 de la placa micro:bit muestra el patrón de puntero giratorio, la OLED muestra la información de inicialización del sensor de temperatura y humedad XHT11, y luego la OLED muestra en tiempo real el valor de temperatura y humedad detectado por el sensor XHT11.
+La matrice de LED 5×5 sur la carte micro:bit affiche le motif de pointeur tournant, l'OLED affiche les informations d'initialisation du capteur de température et d'humidité XHT11, puis l'OLED affiche en temps réel les valeurs de température et d'humidité détectées par le XHT11.
 
-Si la temperatura detectada supera 30℃ o la humedad supera 70%RH, el ventilador girará durante 2 segundos y luego se detendrá. A continuación, el módulo de atomización funcionará y pulverizará niebla de agua para regular la temperatura y humedad ambiente. Mientras tanto, la OLED mostrará “Cooling/Humidifying”. De lo contrario, el ventilador y el módulo de atomización no funcionarán, y la OLED mostrará “Normal State”.
+Si la température détectée est supérieure à 30℃ ou que l'humidité est supérieure à 70%RH, le ventilateur s'arrêtera après avoir tourné pendant 2 secondes. Ensuite, le module d'atomisation fonctionne et pulvérise de la brume d'eau pour réguler la température et l'humidité ambiantes. Parallèlement, l'OLED affiche “Cooling/Humidifying”. Sinon, le ventilateur et le module d'atomisation ne fonctionneront pas, et l'OLED affichera “Normal State”.
 
 ![Img](./media/dongtu-07.gif)
 
-⚠️ **Nota: Los bloques de construcción en el experimento no están incluidos en este kit.**
+⚠️ **Remarque : Les blocs de construction dans l'expérience ne sont pas inclus dans ce kit.**
 
-<span style="color: rgb(0, 209, 0);">(**Consejo:** Si no observa ningún resultado, por favor presione el botón de reinicio de la placa micro:bit.)</span>
+<span style="color: rgb(0, 209, 0);">(**Astuce :** Si aucun résultat n'est observé, veuillez appuyer sur le bouton reset de la carte micro:bit.)</span>
 
 ![Img](./media/4bottom.png)
