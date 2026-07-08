@@ -1,96 +1,96 @@
-## 3.2.1 About MakeCode
+## 3.2.1 Über MakeCode
 
-⚠️ **The following instructions are applied for Windows system (in Google Chrome or Microsoft Edge browser) but can also serve as a reference if you are using a different system.**
+⚠️ **Die folgenden Anweisungen gelten für das Windows-System (im Google Chrome- oder Microsoft Edge-Browser), können aber auch als Referenz dienen, wenn Sie ein anderes System verwenden.**
 
-**MakeCode programming:**
+**MakeCode-Programmierung:**
 
-Open the online version of Makecode: [https://makecode.microbit.org/](https://makecode.microbit.org/)
+Öffnen Sie die Online-Version von Makecode: [https://makecode.microbit.org/](https://makecode.microbit.org/)
 
 MakeCode:
 
 ![Img](./media/A637.png)
 
-In the code editing area, there are always two blocks, “**on start**” and “**forever**”. **After powering on/resetting, codes in “on start” runs once, while those in “forever” runs in a loop.**
+Im Code-Editor-Bereich gibt es immer zwei Blöcke, “**on start**” und “**forever**”. **Nach dem Einschalten/Reset läuft der Code in “on start” einmal, während der Code in “forever” in einer Schleife ausgeführt wird.**
 
-Click “**JS JavaScript**” to check JavaScript language.
+Klicken Sie auf “**JS JavaScript**”, um die JavaScript-Sprache zu prüfen.
 
 ![Img](./media/A754.png)
 
-Click the arrow to switch to “**Python**” language.
+Klicken Sie auf den Pfeil, um zur Sprache “**Python**” zu wechseln.
 
 ![Img](./media/A814.png)
 
-**Select the language of the interface:**
+**Wählen Sie die Sprache der Oberfläche:**
 
 ![Img](./media/Animation-3.gif)
 
-Detailed steps:
+Detaillierte Schritte:
 
-(1) Click settings:
+(1) Klicken Sie auf Einstellungen:
 
 ![Img](./media/A301.png)
 
-(2) Click “Language”:
+(2) Klicken Sie auf “Language”:
 
 ![Img](./media/A302.png)
 
-(3) Select a language you are familiar with. Here we set it to “English”.
+(3) Wählen Sie eine Ihnen vertraute Sprache. Hier stellen wir sie auf “English”.
 
 ![Img](./media/A303.png)
 
-## 3.2.2 MakeCode Extensions
+## 3.2.2 MakeCode-Erweiterungen
 
-### 3.2.2.1 Add an Extension
+### 3.2.2.1 Eine Erweiterung hinzufügen
 
-⚠️ **We provide you with hexadecimal code files(.hex) of each projects. You can directly import one to MakeCode or build code blocks manually. For the latter method, library files need to be added.**
+⚠️ **Wir stellen Ihnen die Hexadezimal-Code-Dateien (.hex) für jedes Projekt zur Verfügung. Sie können eine davon direkt in MakeCode importieren oder die Code-Blöcke manuell erstellen. Bei letzterer Methode müssen Bibliotheksdateien hinzugefügt werden.**
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Note:</span>** Search this link in the extension page: `https://github.com/keyestudio/pxt-environment-kit-master`
+⚠️ **<span style="color: rgb(255, 76, 65);">Hinweis:</span>** Suchen Sie diesen Link auf der Erweiterungsseite: `https://github.com/keyestudio/pxt-environment-kit-master`
 
 ![Img](./media/Animation-4.gif)
 
-Detailed steps:
+Detaillierte Schritte:
 
-1\. Open MakeCode and click ![Img](./media/A806.png)(settings) to enter “**Extensions**”.
+1\. Öffnen Sie MakeCode und klicken Sie auf ![Img](./media/A806.png)(Einstellungen), um zu den “**Extensions**” zu gelangen.
 
 ![Img](./media/A842.png)
 
-Or click “**Extensions**” above the **Advanced**.
+Oder klicken Sie oben unter **Advanced** auf “**Extensions**”.
 
 ![Img](./media/A900.png)
 
-2\. Search for the key words or GitHub link of the extension you want to load.
+2\. Suchen Sie nach Stichwörtern oder dem GitHub-Link der Erweiterung, die Sie laden möchten.
 
 ![Img](./media/A909.png)
 
-3\. Here search for: `https://github.com/keyestudio/pxt-environment-kit-master`. Click ![Img](./media/A3257.png) and you will see “**Environment-and-Science**”
+3\. Hier suchen wir nach: `https://github.com/keyestudio/pxt-environment-kit-master`. Klicken Sie ![Img](./media/A3257.png) und Sie sehen “**Environment-and-Science**”
 
 ![Img](./media/A306.png)
 
-4\. Load it. 
+4\. Laden Sie sie.
 
 ![Img](./media/A3316.png)
 
-5\. Loaded:
+5\. Geladen:
 
 ![Img](./media/A335.png)
 
-### 3.2.2.2 Update/Delete Extensions
+### 3.2.2.2 Erweiterungen aktualisieren/löschen
 
-⚠️ **Under normal circumstances, once extensions are added, there is no need to delete them. The following part is only for learning how to delete unnecessary extensions.**
+⚠️ **Unter normalen Umständen müssen Erweiterungen, nachdem sie hinzugefügt wurden, nicht gelöscht werden. Der folgende Abschnitt dient nur dazu, zu zeigen, wie man unnötige Erweiterungen entfernt.**
 
 ![Img](./media/Animation-4.gif)
 
-Detailed step:
+Detaillierter Schritt:
 
-1\. Click “**JavaScript**” to switch to text code.
+1\. Klicken Sie auf “**JavaScript**”, um in den Textcode zu wechseln.
 
 ![Img](./media/A724.png)
 
-2\. Click “**Explorer**”.
+2\. Klicken Sie auf “**Explorer**”.
 
 ![Img](./media/A749.png)
 
-3\. Find “**Environment-and-Science**” and click ![Img](./media/A813.png) to delete it.
+3\. Finden Sie “**Environment-and-Science**” und klicken Sie ![Img](./media/A813.png), um es zu löschen.
 
 ![Img](./media/A824.png)
 
@@ -98,27 +98,27 @@ Detailed step:
 
 ![Img](./media/A727.png)
 
-## 3.2.3 MakeCode Code Download
+## 3.2.3 MakeCode-Code herunterladen
 
-### 3.2.3.1 Import Code
+### 3.2.3.1 Code importieren
 
-Here we take the "**heartbeat**" project as an example to introduce how to import code to MakeCode.
+Hier nehmen wir das Projekt "**heartbeat**" als Beispiel, um zu zeigen, wie man Code in MakeCode importiert.
 
 ![Img](./media/Animation-2.gif)
 
-Detailed steps:
+Detaillierte Schritte:
 
-1\. Connect the board to computer via USB cable.
+1\. Verbinden Sie das Board über ein USB-Kabel mit dem Computer.
 
 ![Img](./media/A800.png)
 
-If the red LED on the back of the board is on, that means the board is powered. When your computer communicates with the main board via the USB cable, the yellow LED on it will flashes. 
+Wenn die rote LED auf der Rückseite des Boards leuchtet, bedeutet das, dass das Board mit Strom versorgt wird. Wenn Ihr Computer über das USB-Kabel mit dem Mainboard kommuniziert, blinkt die gelbe LED.
 
-Then micro:bit board will appear on your computer as a driver named “MICROBIT”. Please note that it is not an ordinary USB disk as shown below.
+Dann erscheint das micro:bit-Board auf Ihrem Computer als Laufwerk mit dem Namen “MICROBIT”. Bitte beachten Sie, dass es sich dabei nicht um ein gewöhnliches USB-Laufwerk handelt, wie unten gezeigt.
 
 ![Img](./media/A849.png)
 
-2\. Open the MakeCode of Web version or Windows 10 APP for programming, and click “**Import**”.
+2\. Öffnen Sie die Web-Version von MakeCode oder die Windows 10 APP zum Programmieren und klicken Sie auf “**Import**”.
 
 ![Img](./media/A956.png)
 
@@ -130,37 +130,37 @@ Then micro:bit board will appear on your computer as a driver named “MICROBIT�
 
 ![Img](./media/A06.png)
 
-5\. Choose the code file you want to open. Here we choose “**heartbeat.hex**”.
+5\. Wählen Sie die Code-Datei, die Sie öffnen möchten. Hier wählen wir “**heartbeat.hex**”.
 
 ![Img](./media/A28.png)
 
-6\. “**Go ahead √**” to import it to MakeCode.
+6\. “**Go ahead √**”, um sie in MakeCode zu importieren.
 
 ![Img](./media/A149.png)
 
-In addition, you can also directly drag the file into MakeCode.
+Außerdem können Sie die Datei auch direkt in MakeCode ziehen.
 
 ![Img](./media/A202.png)
 
-7\. Imported:
+7\. Importiert:
 
 ![Img](./media/A217.png)
 
-### 3.2.3.2 Download Code (WebUSB)
+### 3.2.3.2 Code herunterladen (WebUSB)
 
-If WebUSB of **Google Chrome**/**Microsoft Edge** is enabled, you can access your micro USB hardware device directly through the online webpage. Therefore, you may just click “**Download**” to download the code to micro:bit board.
+Wenn WebUSB von **Google Chrome**/**Microsoft Edge** aktiviert ist, können Sie über die Online-Webseite direkt auf Ihr micro USB-Hardwaregerät zugreifen. Daher können Sie einfach auf “**Download**” klicken, um den Code auf das micro:bit-Board herunterzuladen.
 
 ![Img](./media/Animation.gif)
 
-Detailed steps:
+Detaillierte Schritte:
 
-#### 3.2.3.2.1 Devices Pairing
+#### 3.2.3.2.1 Geräte koppeln
 
-1\. Connect the board to computer via USB cable.
+1\. Verbinden Sie das Board über ein USB-Kabel mit dem Computer.
 
 ![Img](./media/A951.png)
 
-2\. Click “**...**” and “**Connect device**”.
+2\. Klicken Sie auf “**...**” und “**Connect device**”.
 
 ![Img](./media/A028.png)
 
@@ -172,7 +172,7 @@ Detailed steps:
 
 ![Img](./media/A104.png)
 
-5\. Select to the corresponding “**device**”, and “**Connect**”.
+5\. Wählen Sie das entsprechende “**device**” und klicken Sie auf “**Connect**”.
 
 ![Img](./media/A127.png)
 
@@ -180,59 +180,58 @@ Detailed steps:
 
 ![Img](./media/A144.png)
 
-#### 3.2.3.2.2 Download Program
+#### 3.2.3.2.2 Programm herunterladen
 
-After connection, click “**Download**”![Img](./media/A212.png) and it will change into ![Img](./media/A220.png).
+Nach der Verbindung klicken Sie auf “**Download**” ![Img](./media/A212.png) und es ändert sich zu ![Img](./media/A220.png).
 
 ![Img](./media/A232.png)
 
-⚠️ **ATTENTION:**
+⚠️ **ACHTUNG:**
 
-If there is no device to choose from, please refer to the following link for troubleshooting:
+Wenn kein Gerät zur Auswahl steht, lesen Sie bitte den folgenden Link zur Fehlerbehebung:
 
 [https://makecode.microbit.org/device/usb/webusb/troubleshoot](https://makecode.microbit.org/device/usb/webusb/troubleshoot)
 
-If your micro:bit board needs to update its firmware, please refer to:
+Wenn Ihr micro:bit-Board seine Firmware aktualisieren muss, siehe bitte:
 
 [https://microbit.org/guide/firmware/](https://microbit.org/guide/firmware/)
 
-### 3.2.3.3 Download Code (non-WebUSB)
+### 3.2.3.3 Code herunterladen (non-WebUSB)
 
-1\. Connect the board to computer via USB cable.
+1\. Verbinden Sie das Board über ein USB-Kabel mit dem Computer.
 
 ![Img](./media/A800.png)
 
-If the red LED on the back of the board is on, that means the board is powered. When your computer communicates with the main board via the USB cable, the yellow LED on it will flashes. 
+Wenn die rote LED auf der Rückseite des Boards leuchtet, bedeutet das, dass das Board mit Strom versorgt wird. Wenn Ihr Computer über das USB-Kabel mit dem Mainboard kommuniziert, blinkt die gelbe LED.
 
-Then micro:bit board will appear on your computer as a driver named “MICROBIT”. Please note that it is not an ordinary USB disk as shown below.
+Dann erscheint das micro:bit-Board auf Ihrem Computer als Laufwerk mit dem Namen “MICROBIT”. Bitte beachten Sie, dass es sich dabei nicht um ein gewöhnliches USB-Laufwerk handelt, wie unten gezeigt.
 
 ![Img](./media/A849.png)
 
-2\. If you import the code on another browser, please follow:
+2\. Wenn Sie den Code in einem anderen Browser importiert haben, gehen Sie bitte wie folgt vor:
 
 ![Img](./media/Animations-1.gif)
 
-Detailed steps:
+Detaillierte Schritte:
 
-① Click “**Download**” to store a “**.hex**” file (a format that can be read by micro:bit). After that, copy and paste it to micro:bit board. 
+① Klicken Sie auf “**Download**”, um eine “**.hex**”-Datei zu speichern (ein Format, das vom micro:bit gelesen werden kann). Kopieren Sie diese anschließend auf das micro:bit-Laufwerk.
 
-For Windows, you can also select it to “**Send to → MICROBIT**” to copy “**.hex**” to micro:bit. During this process, the yellow indicator on the back of the board will flash. When done, the light stops flashing and remains on.
+Für Windows können Sie es auch über “**Send to → MICROBIT**” auswählen, um die “**.hex**” auf das micro:bit zu kopieren. Während dieses Vorgangs blinkt die gelbe Anzeige auf der Rückseite des Boards. Wenn der Vorgang abgeschlossen ist, hört die Lampe auf zu blinken und bleibt an.
 
 ![Img](./media/A319.png)
 
 ![Img](./media/A449.png)
 
-Or directly drag “**.hex**” into MICROBIT.
+Oder ziehen Sie die “**.hex**” direkt in MICROBIT.
 
 ![Img](./media/A341.png)
 
 ![Img](./media/A345.png)
 
-② After uploading the code to micro:bit board, the on-board 5×5 LED matrix shows ![Img](./media/A903.png) and ![Img](./media/A910.png) in a loop.
+② Nachdem Sie den Code auf das micro:bit-Board hochgeladen haben, zeigt die eingebaute 5×5-LED-Matrix ![Img](./media/A903.png) und ![Img](./media/A910.png) in einer Schleife an.
 
 ![Img](./media/A22.png)
 
-⚠️ **Tip 1:** For Windows 10 system, you can also choose the MakeCode Windows 10 App. Click to [Get Windows 10 App](https://apps.microsoft.com/detail/9nmqdq2xzkwk?hl=en-gb&gl=CN) for programming, and then just click “**Download**” to save code in micro:bit board.
+⚠️ **Tipp 1:** Für Windows-10-Systeme können Sie auch die MakeCode Windows 10 App wählen. Klicken Sie auf [Get Windows 10 App](https://apps.microsoft.com/detail/9nmqdq2xzkwk?hl=en-gb&gl=CN) zum Programmieren, und klicken Sie dann einfach auf “**Download**”, um den Code auf dem micro:bit-Board zu speichern.
 
-⚠️ **Tip 2:** Each time you program, the MICROBIT disk will automatically pop up and return, but the hexadecimal(**.hex**) file you have copied to it will not be displayed. The board only receives and runs the latest uploaded file(**.hex**) but will not store it!
-
+⚠️ **Tipp 2:** Jedes Mal, wenn Sie programmieren, wird das MICROBIT-Laufwerk automatisch eingeblendet und wieder ausgeblendet, aber die hexadezimale (.hex)-Datei, die Sie darauf kopiert haben, wird nicht angezeigt. Das Board empfängt und führt nur die zuletzt hochgeladene Datei (.hex) aus, speichert sie jedoch nicht!

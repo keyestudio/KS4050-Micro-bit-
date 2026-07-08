@@ -1,18 +1,18 @@
 ### 4.3.2 Light Intensity Detector
 
-#### 4.3.2.1 Overview
+#### 4.3.2.1 Übersicht
 
 ![Img](./media/top1.png)
 
-The light intensity detector, also known as the illuminance meter or Lux meter, is a specialized instrument used to measure the total amount of light (i.e., illuminance) that shines on a surface. It works mainly based on the photoelectric effect.
+Der Lichtstärkemesser, auch bekannt als Beleuchtungsstärke-Messgerät oder Lux-Meter, ist ein spezielles Instrument zur Messung der Gesamtmenge an Licht (d.h. Beleuchtungsstärke), die auf eine Oberfläche fällt. Er arbeitet hauptsächlich auf Basis des photoelektrischen Effekts.
 
-In this project, the brightness detected by the light sensor will be displayed in real time on the OLED. When it exceeds a certain value, the speaker on the board will alarm to serve as a warning and reminder.
+In diesem Projekt wird die vom Lichtsensor erkannte Helligkeit in Echtzeit auf dem OLED angezeigt. Wenn sie einen bestimmten Wert überschreitet, gibt der Lautsprecher auf dem Board einen Alarm als Warnung und Erinnerung aus.
 
-Light intensity detectors are widely used in almost all situations that require the quantification of “light”, such as outdoor and road lighting, indoor lighting design and acceptance, photography and video production, architecture and health, etc.
+Lichtstärkemesser werden in nahezu allen Situationen eingesetzt, in denen „Licht“ quantifiziert werden muss, z. B. Außen- und Straßenbeleuchtung, Innenbeleuchtungsplanung und Abnahme, Foto- und Videoproduktion, Architektur und Gesundheit usw.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.2.2 Component Knowledge
+#### 4.3.2.2 Komponentenwissen
 
 ![Img](./media/2top.png)
 
@@ -20,29 +20,29 @@ Light intensity detectors are widely used in almost all situations that require 
 
 ![Img](./media/j101.png)
 
-Since the micro:bit board does not contains its own photoresistor, the LED matrix will shoulder this job. The light signal will convert into input, and the voltage decay time is sampled so that the detected light intensity is a relative value. (**Note**: the light brightness is output to the serial port, and it is a relative value.)
+Da das micro:bit Board keinen eigenen Fotowiderstand enthält, übernimmt die LED-Matrix diese Aufgabe. Das Lichtsignal wird in einen Eingang umgewandelt, und die Abklingzeit der Spannung wird abgetastet, sodass die erkannte Lichtstärke ein relativer Wert ist. (**Hinweis**: die Lichthelligkeit wird auf die serielle Schnittstelle ausgegeben und ist ein relativer Wert.)
 
 **Microbit Speaker**
 
 ![Img](./media/j901.png)
 
-Micro: Bit board boasts an built-in speaker, which makes sound to the programs easier. It is also able to make sound such as utter giggles, greetings and yawning as well as all kinds of tones, notes and beats. For example, it can play the song *Ode to Joy*.
+Das Micro:bit-Board verfügt über einen eingebauten Lautsprecher, der das Ausgeben von Tönen in Programmen erleichtert. Er kann Geräusche wie Kichern, Begrüßungen oder Gähnen sowie verschiedene Tonhöhen, Noten und Rhythmen erzeugen. Zum Beispiel kann er das Lied Ode to Joy spielen.
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.2.3 Required Components
+#### 4.3.2.3 Benötigte Komponenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    micro:bit V2 main board ×1    |         micro:bit shield ×1         |         OLED display ×1         |
+|    micro:bit V2 Hauptplatine ×1    |         micro:bit Shield ×1         |         OLED-Anzeige ×1         |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-|        micro USB cable ×1        | 4 pin wire ×1 |        battery holder ×1        |
+|        micro USB-Kabel ×1        | 4-poliges Kabel ×1 |        Batteriefach ×1        |
 |![Img](./media/AAbattery.png)| | |
-|AA battery(**self-prepared**) ×6| | |
+|AA-Batterien(**selbst bereitgestellt**) ×6| | |
 
-#### 4.3.2.4 Wiring Diagram
+#### 4.3.2.4 Anschlussdiagramm
 
-⚠️ **When wiring, please pay attention to the wire color.**
+⚠️ **Beim Anschließen bitte auf die Kabelfarben achten.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
@@ -53,19 +53,19 @@ Micro: Bit board boasts an built-in speaker, which makes sound to the programs e
 
 ![Img](./media/couj2.png)
 
-#### 4.3.2.5 Code Flow
+#### 4.3.2.5 Programmfluss
 
 ![Img](./media/flow-chart-02.png)
 
-#### 4.3.2.6 Test Code
+#### 4.3.2.6 Testcode
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: Before downloading the code to the Microbit board, please import the library file “oled_ssd1306\.py” refering to </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Tipp 1: Bevor Sie den Code auf das Microbit-Board herunterladen, importieren Sie bitte die Bibliotheksdatei “oled_ssd1306\.py” entsprechend </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Tip 2: The threshold in the “if()...elif()...” condition can be modified according to the actual situation.**
+⚠️ **Tipp 2: Der Schwellenwert in der “if()...elif()...” Bedingung kann je nach tatsächlicher Situation angepasst werden.**
 
-**Complete code:**
+**Vollständiger Code:**
 
 ```Python
 '''
@@ -110,9 +110,9 @@ while True:
 
 ![Img](./media/line1.png)
 
-**Brief explanation:**
+**Kurze Erklärung:**
 
-① Import libraries of microbit, oled_ssd1306 and music.
+① Importiere die Bibliotheken microbit, oled_ssd1306 und music.
 
 ```Python
 # import related libraries
@@ -121,21 +121,21 @@ from oled_ssd1306 import *
 import music
 ```
 
-② Define two patterns.
+② Definiere zwei Muster.
 
 ```Python
 val1 = Image("90909:""09990:""99999:""09990:""90909")  # Set pattern
 val2 = Image("00000:""00900:""09990:""00900:""00000")  # Set pattern
 ```
 
-③ Initialize OLED pixels, clear the OLED. 
+③ Initialisiere das OLED und lösche es.
 
 ```Python
 initialize()  # initialize oled
 clear_oled()  # clear oled
 ```
 
-④ Read the brightness value by the microbit and display it on the OLED.
+④ Lese den Helligkeitswert vom micro:bit und zeige ihn auf dem OLED an.
 
 ```Python
 Lightintensity = display.read_light_level() # Read the light intensity detected by the microbit light sensor and assign it to the variable Lightintensity
@@ -143,9 +143,9 @@ add_text(0, 0, 'Lightintensity:')  # Display the character string in the corresp
 add_text(16, 0, str(Lightintensity))  # Display Lightintensity in the corresponding position of OLED
 ```
 
-⑤ Judgement statement: if()...elif()...else...
+⑤ Entscheidungsanweisung: if()...elif()...else...
 
-When the detected brightness is greater than or equal to 100, the 5×5LED matrix shows ![Img](./media/AAB2.png), and the speaker makes the alarm sound 1.
+Wenn die erkannte Helligkeit größer oder gleich 100 ist, zeigt die 5×5-LED-Matrix ![Img](./media/AAB2.png) und der Lautsprecher gibt Warnton 1 aus.
 
 ```Python
 if Lightintensity >= 100: # when Light intensity > 100
@@ -158,7 +158,7 @@ if Lightintensity >= 100: # when Light intensity > 100
    sleep(50)
 ```
 
-If the detected brightness is between 0 and 100, the 5×5LED matrix shows ![Img](./media/AAB1.png), and the speaker makes the alarm sound 2.
+Wenn die erkannte Helligkeit zwischen 0 und 100 liegt, zeigt die 5×5-LED-Matrix ![Img](./media/AAB1.png) und der Lautsprecher gibt Warnton 2 aus.
 
 ```Python
 elif Lightintensity > 0 and Lightintensity < 100:  # when 0 < Light intensity < 100
@@ -166,7 +166,7 @@ elif Lightintensity > 0 and Lightintensity < 100:  # when 0 < Light intensity < 
    music.play("C3:1")   # speaker plays C3 tone
 ```
 
-Otherwise, the 5×5LED matrix shows nothing and the speaker does not sound.
+Andernfalls zeigt die 5×5-LED-Matrix nichts und der Lautsprecher bleibt stumm.
 
 ```Python
 else: # or
@@ -174,30 +174,30 @@ else: # or
    music.reset()    # no tone
 ```
 
-⑥ Delay 1000ms(1s).
+⑥ Warte 1000 ms (1 s).
 
 ```Python
 sleep(1000)
 ```
 
-#### 4.3.2.7 Test Result
+#### 4.3.2.7 Testergebnis
 
 ![Img](./media/4top.png)
 
-After wiring up and power on by micro USB cable, connect to external power(6 AA batteries) to ensure sufficient power supply, and click “<span style="color: rgb(255, 76, 65);">Flash</span>” to download the code to micro:bit board.
+Nach dem Anschließen und Einschalten über das micro USB-Kabel, schließen Sie die externe Stromversorgung (6 AA-Batterien) an, um eine ausreichende Stromversorgung sicherzustellen, und klicken Sie auf “<span style="color: rgb(255, 76, 65);">Flash</span>”, um den Code auf das micro:bit Board herunterzuladen.
 
 ![Img](./media/A124.png)
 
-After uploading test code, press the reset button on the back of micro:bit.
+Nach dem Hochladen des Testcodes drücken Sie die Reset-Taste auf der Rückseite des micro:bit.
 
 ![Img](./media/A455.png)
 
-The OLED shows the brightness value detected by the light sensor in real time. When the detected brightness is greater than 100, the 5×5 LED matrix shows ![Img](./media/AAB2.png), and the speaker makes the alarm sound 1 as a high-level warning. If the detected brightness is between 0 and 100, the 5×5 LED matrix shows ![Img](./media/AAB1.png), and the speaker makes the alarm sound 2 as a low-level warning. Otherwise, the 5×5 LED matrix shows nothing and the speaker does not sound.
+Das OLED zeigt den vom Lichtsensor erfassten Helligkeitswert in Echtzeit an. Wenn die erkannte Helligkeit größer als 100 ist, zeigt die 5×5-LED-Matrix ![Img](./media/AAB2.png) und der Lautsprecher gibt Warnton 1 als hohe Warnstufe aus. Liegt die erkannte Helligkeit zwischen 0 und 100, zeigt die 5×5-LED-Matrix ![Img](./media/AAB1.png) und der Lautsprecher gibt Warnton 2 als niedrige Warnstufe aus. Andernfalls zeigt die 5×5-LED-Matrix nichts und der Lautsprecher bleibt stumm.
 
 ![Img](./media/dongtu-2.gif)
 
-⚠️ **Note: The building blocks in the experiment are not included in this kit.**
+⚠️ **Hinweis: Die Bausteine im Experiment sind nicht in diesem Kit enthalten.**
 
-<span style="color: rgb(0, 209, 0);">(**Tip:** If no result is observed, please press the reset button of the micro:bit board.)</span>
+<span style="color: rgb(0, 209, 0);">(**Tipp:** Wenn kein Ergebnis beobachtet wird, drücken Sie bitte die Reset-Taste des micro:bit Boards.)</span>
 
 ![Img](./media/4bottom.png)

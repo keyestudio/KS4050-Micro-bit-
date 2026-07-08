@@ -1,116 +1,116 @@
-### 3.3.2 Light Intensity Detector
+### 3.3.2 Lichtintensitätsdetektor
 
-#### 3.3.2.1 Overview
+#### 3.3.2.1 Überblick
 
 ![Img](./media/top1.png)
 
-The light intensity detector, also known as the illuminance meter or Lux meter, is a specialized instrument used to measure the total amount of light (i.e., illuminance) that shines on a surface. It works mainly based on the photoelectric effect.
+Der Lichtintensitätsdetektor, auch bekannt als Beleuchtungsstärkemesser oder Luxmeter, ist ein spezialisiertes Messgerät zur Erfassung der gesamten Lichtmenge (d. h. der Beleuchtungsstärke), die auf eine Oberfläche fällt. Er arbeitet hauptsächlich auf Basis des photoelektrischen Effekts.
 
-In this project, the brightness detected by the light sensor will be displayed in real time on the OLED. When it exceeds a certain value, the speaker on the board will alarm to serve as a warning and reminder.
+In diesem Projekt wird die vom Lichtsensor erkannte Helligkeit in Echtzeit auf dem OLED angezeigt. Überschreitet sie einen bestimmten Wert, gibt der Lautsprecher auf dem Board einen Alarmton aus, der als Warnung und Erinnerung dient.
 
-Light intensity detectors are widely used in almost all situations that require the quantification of “light”, such as outdoor and road lighting, indoor lighting design and acceptance, photography and video production, architecture and health, etc.
+Lichtintensitätsdetektoren werden in nahezu allen Situationen eingesetzt, in denen „Licht“ quantifiziert werden muss, z. B. Außen- und Straßenbeleuchtung, Innenraumbeleuchtungsplanung und -abnahme, Foto- und Videoproduktion, Architektur und Gesundheit usw.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.2.2 Component Knowledge
+#### 3.3.2.2 Komponentenkenntnisse
 
 ![Img](./media/2top.png)
 
-**Microbit Light Sensor**
+**micro:bit Lichtsensor**
 
 ![Img](./media/j101.png)
 
-Since the micro:bit board does not contains its own photoresistor, the LED matrix will shoulder this job. The light signal will convert into input, and the voltage decay time is sampled so that the detected light intensity is a relative value. (**Note**: the light brightness is output to the serial port, and it is a relative value.)
+Da das micro:bit board keinen eigenen Fotowiderstand enthält, übernimmt die LED-Matrix diese Aufgabe. Das Lichtsignal wird in einen Eingangswert umgewandelt, und die Spannungsabfallzeit wird abgetastet, sodass die ermittelte Lichtintensität ein relativer Wert ist. (**Hinweis**: die Lichthelligkeit wird an die serielle Schnittstelle ausgegeben und ist ein relativer Wert.)
 
-**Microbit Speaker**
+**micro:bit Lautsprecher**
 
 ![Img](./media/j901.png)
 
-Micro: Bit board boasts an built-in speaker, which makes sound to the programs easier. It is also able to make sound such as utter giggles, greetings and yawning as well as all kinds of tones, notes and beats. For example, it can play the song *Ode to Joy*.
+Das micro:bit-Board verfügt über einen eingebauten Lautsprecher, wodurch das Erzeugen von Tönen in Programmen vereinfacht wird. Er kann Geräusche wie Kichern, Begrüßungen und Gähnen sowie verschiedene Töne, Noten und Rhythmen wiedergeben. Zum Beispiel kann er das Lied *Ode an die Freude* spielen.
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.2.3 Required Components
+#### 3.3.2.3 Benötigte Komponenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    micro:bit V2 main board ×1    |        micro:bit shield ×1         |OLED display ×1 |
+|    micro:bit V2 Hauptplatine ×1    |        micro:bit Shield ×1         |OLED Anzeige ×1 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-| micro USB cable ×1 |4 pin wire ×1 |battery holder ×1|
+| micro USB-Kabel ×1 |4-poliges Kabel ×1 |Batteriehalter ×1|
 |![Img](./media/AAbattery.png)| | |
-|AA battery(**self-prepared**) ×6| | |
+|AA-Batterien (**selbst bereitgestellt**) ×6| | |
 
-#### 3.3.2.4 Wiring Diagram
+#### 3.3.2.4 Verdrahtungsdiagramm
 
-⚠️ **When wiring, please pay attention to the wire color.**
+⚠️ **Beim Verdrahten beachten Sie bitte die Kabelfarben.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
-| GND | black | G | G |
-| VCC | red | V2 | V |
-| SDA | blue | 20 | P20 |
-| SCL | green | 19 | P19 |
+| GND | schwarz | G | G |
+| VCC | rot | V2 | V |
+| SDA | blau | 20 | P20 |
+| SCL | grün | 19 | P19 |
 
 ![Img](./media/couj2.png)
 
-#### 3.3.2.5 Code Flow
+#### 3.3.2.5 Code-Ablauf
 
 ![Img](./media/flow-chart-2.png)
 
-#### 3.3.2.6 Test Code
+#### 3.3.2.6 Testcode
 
-⚠️ **Note the threshold in the “if()...else if()...” condition can be modified according to the actual situation.**
+⚠️ **Beachten Sie, dass die Schwelle in der Bedingung „if()...else if()...“ je nach tatsächlicher Situation angepasst werden kann.**
 
-**Complete code:**
+**Vollständiger Code:**
 
 ![Img](./media/couj02.png)
 
 ![Img](./media/line1.png)
 
-**Brief explanation:**
+**Kurze Erläuterung:**
 
-① Initialize OLED pixels, clear the OLED. 
+① OLED initialisieren und OLED löschen. 
 
 ![Img](./media/cou06.png)
 
-② OLED shows the brightness value on one line.
+② Das OLED zeigt den Helligkeitswert in einer Zeile an.
 
 ![Img](./media/cou07.png)
 
-③ Judgement statement: if()...else if()...else...
+③ Bedingte Anweisung: if()...else if()...else...
 
-When the detected brightness is greater than or equal to 100, the 5×5LED matrix shows ![Img](./media/AAB2.png), and the speaker makes the alarm sound 1.
+Wenn die erkannte Helligkeit größer oder gleich 100 ist, zeigt die 5×5 LED-Matrix ![Img](./media/AAB2.png) und der Lautsprecher gibt den Alarmton 1 aus.
 
 ![Img](./media/cou08.png)
 
-If the detected brightness is between 0 and 100, the 5×5LED matrix shows ![Img](./media/AAB1.png), and the speaker makes the alarm sound 2.
+Liegt die erkannte Helligkeit zwischen 0 und 100, zeigt die 5×5 LED-Matrix ![Img](./media/AAB1.png) und der Lautsprecher gibt den Alarmton 2 aus.
 
 ![Img](./media/cou09.png)
 
-Otherwise, the 5×5LED matrix shows nothing and the speaker does not sound.
+Andernfalls zeigt die 5×5 LED-Matrix nichts und der Lautsprecher bleibt stumm.
 
 ![Img](./media/cou10.png)
 
-④ Delsy 1000ms(1s).
+④ Verzögerung 1000 ms (1 s).
 
 ![Img](./media/cou05.png)
 
-#### 3.3.2.7 Test Result
+#### 3.3.2.7 Testergebnis
 
 ![Img](./media/4top.png)
 
-After wiring up and power on by micro USB cable, connect to external power(6 AA batteries) to ensure sufficient power supply.
+Nachdem die Verdrahtung abgeschlossen und über das micro USB-Kabel eingeschaltet wurde, schließen Sie die externe Stromversorgung (6 AA-Batterien) an, um eine ausreichende Stromversorgung sicherzustellen.
 
-For Windows 10 App, just click download. For browser, send the “.hex” file to the micro:bit board.
+Für die Windows 10 App einfach auf Download klicken. Im Browser senden Sie die ".hex"-Datei an das micro:bit-Board.
 
-After uploading test code to micro:bit board, the OLED shows the brightness value detected by the light sensor in real time.
+Nachdem der Testcode auf das micro:bit-Board hochgeladen wurde, zeigt das OLED in Echtzeit den vom Lichtsensor erfassten Helligkeitswert an.
 
-When the detected brightness is greater than 100, the 5×5 LED matrix shows ![Img](./media/AAB2.png), and the speaker makes the alarm sound 1 as a high-level warning. If the detected brightness is between 0 and 100, the 5×5 LED matrix shows ![Img](./media/AAB1.png), and the speaker makes the alarm sound 2 as a low-level warning. Otherwise, the 5×5LED matrix shows nothing and the speaker does not sound.
+Wenn die erkannte Helligkeit größer als 100 ist, zeigt die 5×5 LED-Matrix ![Img](./media/AAB2.png) und der Lautsprecher gibt den Alarmton 1 als hochstufige Warnung aus. Liegt die erkannte Helligkeit zwischen 0 und 100, zeigt die 5×5 LED-Matrix ![Img](./media/AAB1.png) und der Lautsprecher gibt den Alarmton 2 als niedrigstufige Warnung aus. Andernfalls zeigt die 5×5 LED-Matrix nichts und der Lautsprecher bleibt stumm.
 
 ![Img](./media/dongtu-2.gif)
 
-⚠️ **Note: The building blocks in the experiment are not included in this kit.**
+⚠️ **Hinweis: Die Bausteine im Experiment sind nicht in diesem Kit enthalten.**
 
-<span style="color: rgb(0, 209, 0);">(**Tip:** If no result is observed, please press the reset button of the micro:bit board.)</span>
+<span style="color: rgb(0, 209, 0);">(**Tipp:** Wenn kein Ergebnis angezeigt wird, drücken Sie bitte die Reset-Taste des micro:bit-Boards.)</span>
 
 ![Img](./media/4bottom.png)

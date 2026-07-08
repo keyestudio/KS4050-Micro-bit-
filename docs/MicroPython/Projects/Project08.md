@@ -1,89 +1,89 @@
-### 4.3.8 PM2.5 Dust Detection
+### 4.3.8 PM2.5 Feinstaub-Erkennung
 
-#### 4.3.8.1 Overview
+#### 4.3.8.1 Übersicht
 
 ![Img](./media/top1.png)
 
-In PM2.5 dust detection, a laser dust meter is used to measure the concentration of PM2.5 in the air. It can continuously monitor the dust concentration while collecting particulate matter and analyzing its components. Particulate matter with an aerodynamic diameter of less than 2.5 micrometers, is what we call PM2.5. If its particle size reduces, the absorption rate of the respiratory system will increase.
+Bei der PM2.5-Feinstaub-Erkennung wird ein Laser-Staubsensor verwendet, um die Konzentration von PM2.5 in der Luft zu messen. Er kann die Staubkonzentration kontinuierlich überwachen, während Partikel gesammelt und deren Bestandteile analysiert werden. Partikel mit einem aerodynamischen Durchmesser von weniger als 2,5 Mikrometern nennt man PM2.5. Bei kleinerer Partikelgröße steigt die Aufnahme im Atmungssystem.
 
-In this project, we will build a PM2.5 dust detection system with a micro:bit board, PM2.5 dust sensor, OLED display, atomization module and the on-board speaker. The PM2.5 dust sensor detects PM2.5 particles in the air, and the OLED shows the detected PM2.5 value in real time. When the value reaches a threshold, the speaker alarms, and the atomization module sprays water mist to reduce dust.
+In diesem Projekt bauen wir ein PM2.5-Feinstaub-Erkennungssystem mit einem micro:bit-Board, PM2.5-Staubsensor, OLED-Anzeige, Zerstäubungsmodul und dem eingebauten Lautsprecher. Der PM2.5-Staubsensor erkennt PM2.5-Partikel in der Luft, und das OLED zeigt den erfassten PM2.5-Wert in Echtzeit an. Wenn der Wert einen Schwellenwert erreicht, löst der Lautsprecher Alarm aus und das Zerstäubungsmodul sprüht Wasserdampf, um den Staub zu reduzieren.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.8.2 Component Knowledge
+#### 4.3.8.2 Komponentenkenntnisse
 
 ![Img](./media/2top.png)
 
-**PM2.5 Dust Sensor**
+**PM2.5-Staubsensor**
 
 ![Img](./media/PM2.5.png)
 
-The PM2.5 dust sensor comes with a GP2Y1014AU0F chip to effectively detect extremely fine particles with a diameter greater than 0.8μm, like cigarette smoke. It also equipped with an infrared LED and a phototransistor arranged diagonally to detect the reflected light of dust in the air. It features ultra-low power consumption (maximum 20mA, typical 11mA), and its analog voltage output varies linearly with the dust density, so it is widely applied in air purifiers, air conditioning air monitors, PM2.5 detectors, etc.
+Der PM2.5-Staubsensor ist mit einem GP2Y1014AU0F-Chip ausgestattet, um sehr feine Partikel mit einem Durchmesser größer als 0,8 μm, wie Zigarettenrauch, effektiv zu erkennen. Er verfügt außerdem über eine Infrarot-LED und einen diagonal angeordneten Phototransistor, die das von Staubpartikeln in der Luft reflektierte Licht erfassen. Er zeichnet sich durch sehr geringen Stromverbrauch aus (maximal 20 mA, typisch 11 mA) und sein analoger Spannungsausgang variiert linear mit der Staubdichte, weshalb er häufig in Luftreinigern, Luftqualitätsmonitoren von Klimaanlagen, PM2.5-Detektoren usw. eingesetzt wird.
 
-⚠️ **Note: PM2.5 dust sensor with GP2Y1014AU0F chip requires at least 30 seconds to 2 minutes of power-on preheating time to obtains relatively accurate readings.**
+⚠️ **Hinweis: Der PM2.5-Staubsensor mit GP2Y1014AU0F-Chip benötigt mindestens 30 Sekunden bis 2 Minuten Einschaltaufheizzeit, um relativ genaue Messwerte zu erhalten.**
 
-**Parameters:**
+**Parameter:**
 
-- Power supply voltage: DC 5 ~ 7V
-- Operating current: 20mA(Max)
-- Minimum particle detection value: 0.8μm
-- Sensitivity: 0.5V/(0.1mg/m³)
-- Voltage in clean air: 0.9V (typical)
-- Operating temperature: -10℃~65℃
+- Versorgungsspannung: DC 5 ~ 7V
+- Betriebsstrom: 20mA(Max)
+- Minimale Partikelgröße zur Erkennung: 0.8μm
+- Empfindlichkeit: 0.5V/(0.1mg/m³)
+- Spannung in sauberer Luft: 0.9V (typisch)
+- Betriebstemperatur: -10℃~65℃
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.8.3 Required Components
+#### 4.3.8.3 Benötigte Komponenten
 
 | ![Img](./media/microbitV2.png)|![Img](./media/ExpansionBoard.png)|![Img](./media/Atomization1.png)|
 | :--: | :--: | :--: |
-|   micro:bit V2 main board ×1    |        micro:bit shield ×1         |atomization module ×1|
+|   micro:bit V2 main board ×1    |        micro:bit shield ×1         |Zerstäubungsmodul ×1|
 |![Img](./media/PM2.5-1.png)|![Img](./media/OLED.png)| ![Img](./media/AAbattery.png)|
-|PM2.5 dust sensor ×1|OLED display ×1 |AA battery(**self-prepared**) ×6|
+|PM2.5 Staubsensor ×1|OLED display ×1 |AA-Batterien (**selbst bereitstellen**) ×6|
 |![Img](./media/batterycase.png) |![Img](./media/4pin.png)|![Img](./media/3pin.png)|
-|battery holder ×1|4 pin wire ×2 |3 pin wire ×1 |
+|Batteriehalter ×1|4-poliges Kabel ×2 |3-poliges Kabel ×1 |
 |![Img](./media/usb.png) |  |    |
-| micro USB cable ×1 |  |  |
+| micro USB Kabel ×1 |  |  |
 
-#### 4.3.8.4 Wiring Diagram
+#### 4.3.8.4 Verdrahtungsdiagramm
 
-⚠️ **When wiring, please pay attention to the wire color.**
+⚠️ **Beim Verdrahten bitte auf die Kabelfarben achten.**
 
-| PM2.5 dust sensor | wire color | micro:bit shield pin | micro:bit board pin |
+| PM2.5 Staubsensor | Kabelfarbe | micro:bit shield Pin | micro:bit Board Pin |
 | :---------------: | :--------: | :------------------: | :-----------------: |
-|        GND        |   black    |          G           |          G          |
-|        VCC        |    red     |          V2          |          V          |
-|        LED        |    blue    |          1           |         P1          |
-|        OUT        |   green    |          2           |         P2          |
+|        GND        |   schwarz  |          G           |          G          |
+|        VCC        |    rot     |          V2          |          V          |
+|        LED        |    blau    |          1           |         P1          |
+|        OUT        |   grün     |          2           |         P2          |
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| OLED display | Kabelfarbe | micro:bit shield Pin | micro:bit Board Pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
-|     GND      |   black    |          G           |          G          |
-|     VCC      |    red     |          V2          |          V          |
-|     SDA      |    blue    |          20          |         P20         |
-|     SCL      |   green    |          19          |         P19         |
+|     GND      |   schwarz  |          G           |          G          |
+|     VCC      |    rot     |          V2          |          V          |
+|     SDA      |    blau    |          20          |         P20         |
+|     SCL      |   grün     |          19          |         P19         |
 
-| Atomization module | wire color | micro:bit shield pin | micro:bit board pin |
+| Zerstäubungsmodul | Kabelfarbe | micro:bit shield Pin | micro:bit Board Pin |
 | :----------------: | :--------: | :------------------: | :-----------------: |
-|         G          |   black    |          G           |          G          |
-|         V          |    red     |          V2          |          V          |
-|         S          |   yellow   |          16          |         P16         |
+|         G          |   schwarz  |          G           |          G          |
+|         V          |    rot     |          V2          |          V          |
+|         S          |   gelb     |          16          |         P16         |
 
 ![Img](./media/couj8.png)
 
-#### 4.3.8.5 Code Flow
+#### 4.3.8.5 Programmablauf
 
 ![Img](./media/flow-chart-08.png)
 
-#### 4.3.8.6 Test Code
+#### 4.3.8.6 Testcode
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: Before downloading the code to the Microbit board, please import the library file “oled_ssd1306\.py” refering to </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Tipp 1: Bevor Sie den Code auf das Microbit-Board herunterladen, importieren Sie bitte die Bibliotheksdatei “oled_ssd1306\.py” entsprechend </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Tip 2: The threshold 500 in the if() condition can be modified according to the actual situation.**
+⚠️ **Tipp 2: Der Schwellwert 500 in der if()-Bedingung kann je nach tatsächlicher Situation angepasst werden.**
 
-**Complete code:**
+**Vollständiger Code:**
 
 ```Python
 '''
@@ -168,9 +168,9 @@ while True:
 
 ![Img](./media/line1.png)
 
-**Brief explanation:**
+**Kurze Erklärung:**
 
-① Import libraries of microbit, oled_ssd1306, music and time.
+① Bibliotheken microbit, oled_ssd1306, music und time importieren.
 
 ```Python
 from microbit import *
@@ -179,26 +179,26 @@ import music
 import time
 ```
 
-② Initialize OLED pixels, clear the OLED.
+② OLED initialisieren und löschen.
 
 ```Python
 initialize()
 clear_oled()
 ```
 
-③ Initialize the pins of PM2.5 dust sensor.
+③ Die Pins des PM2.5-Staubsensors initialisieren.
 
 ```Python
 led_Pin = pin1
 out_Pin = pin2
 ```
 
-④ Connect the atomization module to pin P16, and set it off initially.
+④ Das Zerstäubungsmodul an Pin P16 anschließen und zunächst ausschalten.
 
 ```Python
 pin16.write_digital(1)
 ```
-⑤ Set the initial value of the time variable.
+⑤ Anfangswerte der Zeitvariablen setzen.
 
 ```Python
 delayTime = 280
@@ -206,7 +206,7 @@ delayTime2 = 40
 offTime = 9680
 ```
 
-⑥ Define a sub-function of microsecond delay time.
+⑥ Eine Unterfunktion für mikrosekunden-genaue Verzögerung definieren.
 
 ```Python
 def microsecond_delay(us):
@@ -216,24 +216,24 @@ def microsecond_delay(us):
         pass
 ```
 
-⑦ Set the control of measurement timing of PM2.5 dust sensor, which is mainly used to detect the dust concentration in the air.
+⑦ Steuerung der Messzeitpunkte des PM2.5-Staubsensors einstellen, hauptsächlich zur Erfassung der Staubkonzentration in der Luft.
 
 ```Python
-led_Pin.write_digital(0)      # LED OFF
+led_Pin.write_digital(0)      # LED AUS
 microsecond_delay(delayTime)   # 280μs
 
-dustVal = out_Pin.read_analog()  # Read the sensor
+dustVal = out_Pin.read_analog()  # Sensor auslesen
 
 microsecond_delay(delayTime2)  # 40μs
-led_Pin.write_digital(1)      # LED ON
+led_Pin.write_digital(1)      # LED EIN
 microsecond_delay(offTime)     # 9680μs
 ```
 
-⑧ Judgement statement: if()...else...
+⑧ Verzweigung: if()...else...
 
-When the analog value of PM2.5 dust particles exceeds 36.455, its concentration value can be calculated and displayed on the OLED. 
+Wenn der analoge Wert des PM2.5-Staubsensors größer als 36.455 ist, kann der Konzentrationswert berechnet und auf dem OLED angezeigt werden. 
 
-Otherwise, the serial monitor prints the corresponding dust analog values.
+Andernfalls gibt der serielle Monitor die entsprechenden analogen Staubwerte aus.
 
 ```Python
 if dustVal > 36.455:
@@ -250,11 +250,11 @@ else:
     display.show(Image.NO)
 ```
 
-⑨ Judgement statement: if()...else...
+⑨ Verzweigung: if()...else...
 
-When the detected concentration of PM2.5 dust particles exceeds 500ug/m³, the 5×5LED matrix shows ![Img](./media/ab2.png), and the speaker alarms. After 1 second, the atomization module sprays water mist.
+Wenn die ermittelte PM2.5-Konzentration 500ug/m³ überschreitet, zeigt die 5×5-LED-Matrix ![Img](./media/ab2.png) und der Lautsprecher gibt Alarm. Nach 1 Sekunde sprüht das Zerstäubungsmodul Wasserdampf.
 
-Otherwise, the 5×5LED shows ![Img](./media/ab3.png), the speaker does not alarm, and the atomization module does not work.
+Andernfalls zeigt die 5×5-LED ![Img](./media/ab3.png), der Lautsprecher löst keinen Alarm aus und das Zerstäubungsmodul arbeitet nicht.
 
 ```Python
 if pm25  > 500 :    # PM2.5 value > 500
@@ -275,36 +275,35 @@ else: # or
     pin16.write_digital(1) # set P16 pin to high level
 ```
 
-#### 4.3.8.7 Test Result
+#### 4.3.8.7 Testergebnis
 
 ![Img](./media/4top.png)
 
-After wiring up and power on by micro USB cable, connect to external power(6 AA batteries) to ensure sufficient power supply, and click “<span style="color: rgb(255, 76, 65);">Flash</span>” to download the code to micro:bit board.
+Nach dem Verdrahten und dem Einschalten über das micro USB-Kabel, schließen Sie die externe Stromversorgung (6 AA-Batterien) an, um eine ausreichende Stromversorgung sicherzustellen, und klicken Sie “<span style="color: rgb(255, 76, 65);">Flash</span>”, um den Code auf das micro:bit-Board zu übertragen.
 
 ![Img](./media/A130.png)
 
-After uploading test code, press the reset button on the back of micro:bit.
+Nach dem Hochladen des Testcodes drücken Sie die Reset-Taste auf der Rückseite des micro:bit.
 
 ![Img](./media/A455.png)
 
-Sweep the floor indoors / light matches / burn a small amount of paper safely to produce obvious PM2.5 dust particles, and they will be detected by the PM2.5 dust sensor and then its concentration will be shown on the OLED in real time.
+Fegen Sie den Boden im Innenraum / zünden Sie ein leichtes Streichholz / verbrennen Sie sicher eine kleine Menge Papier, um deutlich sichtbare PM2.5-Partikel zu erzeugen. Diese werden vom PM2.5-Staubsensor erkannt und ihre Konzentration wird in Echtzeit auf dem OLED angezeigt.
 
-When the detected concentration of PM2.5 dust particles exceeds 500ug/m³, the 5×5LED matrix shows ![Img](./media/ab2.png), and the speaker alarms. After 1 second, the atomization module sprays water mist. Otherwise, the 5×5LED shows ![Img](./media/ab3.png), the speaker does not alarm, and the atomization module does not work.
+Wenn die ermittelte PM2.5-Konzentration 500ug/m³ überschreitet, zeigt die 5×5-LED-Matrix ![Img](./media/ab2.png) und der Lautsprecher gibt Alarm. Nach 1 Sekunde sprüht das Zerstäubungsmodul Wasserdampf. Andernfalls zeigt die 5×5-LED ![Img](./media/ab3.png), der Lautsprecher löst keinen Alarm aus und das Zerstäubungsmodul arbeitet nicht.
 
-| Detected values on OLED | Air quality |
-| :---------------------: | :---------: |
-|          0-75           |  Excellent  |
-|         75-150          |    Great    |
-|         150-300         |    Good     |
-|        300-1050         |   Normal    |
-|        1050-3000        |    Poor     |
-|         3000 +          |  Very poor  |
+| Auf dem OLED erkannte Werte | Luftqualität |
+| :-------------------------: | :----------: |
+|            0-75             |  Ausgezeichnet  |
+|           75-150            |    Sehr gut     |
+|           150-300           |      Gut        |
+|          300-1050           |     Normal      |
+|         1050-3000           |      Schlecht   |
+|          3000 +             |   Sehr schlecht |
 
 ![Img](./media/dongtu-8.gif)
 
-⚠️ **Note: The building blocks in the experiment are not included in this kit.**
+⚠️ **Hinweis: Die Bausteine für das Experiment sind nicht in diesem Bausatz enthalten.**
 
-<span style="color: rgb(0, 209, 0);">(**Tip:** If no result is observed, please press the reset button of the micro:bit board.)</span>
+<span style="color: rgb(0, 209, 0);">(**Tipp:** Wenn kein Ergebnis angezeigt wird, drücken Sie bitte die Reset-Taste des micro:bit-Boards.)</span>
 
 ![Img](./media/4bottom.png)
-

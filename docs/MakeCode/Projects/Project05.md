@@ -1,52 +1,52 @@
-### 3.3.5 Earthquake Detection Alarm
+### 3.3.5 Erdbeben-Erkennungsalarm
 
-#### 3.3.5.1 Overview
+#### 3.3.5.1 Übersicht
 
 ![Img](./media/top1.png)
 
-An earthquake detection alarm is a device that triggers an audible and visual alarm by detecting earthquake waves or mechanical vibrations. It is mainly used for early warning of earthquake risks.
+Ein Erdbeben-Erkennungsalarm ist ein Gerät, das durch Erkennen von Erdbebenwellen oder mechanischen Vibrationen akustischen und visuellen Alarm auslöst. Es wird hauptsächlich zur Frühwarnung vor Erdbebenrisiken eingesetzt.
 
-In this project, the OLED display will show the values detected by the micro:bit accelerometer in real time. When tilting or slight shaking is detected, the speaker will sound, and the 5×5 LED matrix will display an alarm pattern for warning and reminding.
+In diesem Projekt zeigt das OLED-Display die vom micro:bit-Beschleunigungssensor in Echtzeit erfassten Werte an. Bei Kippen oder leichtem Schütteln ertönt der Lautsprecher und die 5×5-LED-Matrix zeigt ein Alarmmuster zur Warnung und Erinnerung an.
 
-These devices (specifically referring to earthquake early warning receiving terminals) are widely used in schools, families, public places, and geological disaster monitoring areas. Their core value lies in “racing against time”.
+Diese Geräte (insbesondere Empfangsgeräte für Erdbebenfrühwarnungen) werden vielfach in Schulen, Privathaushalten, öffentlichen Orten und geologischen Gefahrenüberwachungsgebieten eingesetzt. Ihr Kernnutzen liegt im „Kampf gegen die Zeit“.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.5.2 Component Knowledge
+#### 3.3.5.2 Komponentenkenntnisse
 
 ![Img](./media/2top.png)
 
-**Microbit Accelerometer**
+**micro:bit-Beschleunigungssensor**
 
 ![Img](./media/j701.png)
 
-The LSM303AGR is an ultra-low power high-performance accelerometer integrated into the micro:bit board, and it is mainly used for three-dimensional (X-axis, Y-axis, Z-axis) motion detection. It integrates a digital linear accelerometer and magnetometer to achieve precise attitude measurement ‌. The core features of this sensor include:
+Der LSM303AGR ist ein extrem energieeffizienter, leistungsfähiger Beschleunigungssensor, der in das micro:bit-Board integriert ist und hauptsächlich zur dreidimensionalen (X-Achse, Y-Achse, Z-Achse) Bewegungserkennung verwendet wird. Er integriert einen digitalen linearen Beschleunigungssensor und ein Magnetometer, um eine präzise Lagebestimmung zu ermöglichen. Die Kernmerkmale dieses Sensors umfassen:
 
-Communication interface: It supports I2C serial bus interface (compatible with standard, fast mode, fast mode plus and high-speed mode, with maximum rates up to 100kHz, 400kHz, 1MHz and 3.4MHz) and SPI serial standard interface, facilitating connection with microcontrollers or other peripherals.
+Kommunikationsschnittstelle: Unterstützt I2C-Serienbus-Schnittstelle (kompatibel mit Standard-, Fast Mode, Fast Mode Plus und High-Speed Mode, mit maximalen Raten bis zu 100 kHz, 400 kHz, 1 MHz und 3,4 MHz) und SPI-Serienschnittstelle, wodurch die Verbindung mit Mikrocontrollern oder anderen Peripheriegeräten erleichtert wird.
 
-Resolution: It can be configured as 8-bit, 10-bit or 12-bit output, depending on the working mode (for example: 8-bit in low-power mode and 12-bit in high-resolution mode) ‌.
+Auflösung: Kann je nach Betriebsmodus als 8-Bit-, 10-Bit- oder 12-Bit-Ausgabe konfiguriert werden (z. B. 8-Bit im Energiesparmodus und 12-Bit im Hochauflösungsmodus).
 
-Range setting: The acceleration range can be programmed as ±2g, ±4g, ±8g or ±16g, meeting the sensitivity requirements of different application scenarios.
+Einstellbarer Messbereich: Der Beschleunigungsbereich kann auf ±2g, ±4g, ±8g oder ±16g programmiert werden, um die Empfindlichkeitsanforderungen unterschiedlicher Anwendungsszenarien zu erfüllen.
 
-The X, Y, and Z directions corresponding to the accelerometer are shown below:
+Die den Achsen X, Y und Z entsprechenden Richtungen des Beschleunigungssensors sind unten dargestellt:
 
 ![Img](./media/j701-1.png)
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.5.3 Required Components
+#### 3.3.5.3 Benötigte Komponenten
 
 | ![Img](./media/microbitV2.png)|![Img](./media/ExpansionBoard.png)|![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    micro:bit V2 main board ×1    |        micro:bit shield ×1         |OLED display ×1 |
+|    micro:bit V2 Hauptplatine ×1    |        micro:bit shield ×1         |OLED-Display ×1 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-| micro USB cable ×1 |4 pin wire ×1 |battery holder ×1|
+| Micro-USB-Kabel ×1 | 4-Pin-Kabel ×1 | Batteriehalter ×1|
 |![Img](./media/AAbattery.png)| | |
-|AA battery(**self-prepared**) ×6| | |
+|AA-Batterien (**selbst vorzubereiten**) ×6| | |
 
-#### 3.3.5.4 Wiring Diagram
+#### 3.3.5.4 Schaltplan
 
-⚠️ **When wiring, please pay attention to the wire color.**
+⚠️ **Achten Sie beim Verdrahten auf die Kabel­farbe.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
@@ -57,50 +57,50 @@ The X, Y, and Z directions corresponding to the accelerometer are shown below:
 
 ![Img](./media/couj5.png)
 
-#### 3.3.5.5 Code Flow
+#### 3.3.5.5 Ablauf des Codes
 
 ![Img](./media/flow-chart-5.png)
 
-#### 3.3.5.6 Test Code
+#### 3.3.5.6 Testcode
 
-⚠️ **Note the threshold 900 and 1200 in the if() condition can be modified according to the actual situation.**
+⚠️ **Beachten Sie: Die Schwellenwerte 900 und 1200 in der if()-Bedingung können je nach tatsächlicher Situation angepasst werden.**
 
-**Complete code:**
+**Vollständiger Code:**
 
 ![Img](./media/couj05.png)
 
 ![Img](./media/line1.png)
 
-**Brief explanation:**
+**Kurze Erklärung:**
 
-① Initialize OLED pixels, clear the OLED. Set the initial value of variable strength to 0.
+① OLED-Pixel initialisieren, das OLED löschen. Setzen Sie den Anfangswert der Variablen strength auf 0.
 
 ![Img](./media/cou15.png)
 
-② Assign the acceleration read by micro:bit to the strength.
+② Weist die vom micro:bit gelesene Beschleunigung der Variablen strength zu.
 
 ![Img](./media/cou16.png)
 
-③ Judgement statement: if()...else...
+③ Verzweigung: if()...else...
 
-When the detected acceleration value is less than 900 or greater than 1200, the OLED displays the string and the value, and the 5×5 LED matrix shows ![Img](./media/ab4.png), and the speaker alarms. Or else, the OLED and 5×5 LED matrix shows nothing and the speaker does not sound.
+Wenn der ermittelte Beschleunigungswert kleiner als 900 oder größer als 1200 ist, zeigt das OLED den Text und den Wert an, die 5×5-LED-Matrix zeigt ![Img](./media/ab4.png) und der Lautsprecher gibt Alarm. Andernfalls zeigen OLED und 5×5-LED-Matrix nichts an und der Lautsprecher bleibt stumm.
 
 ![Img](./media/cou17.png)
 
-#### 3.3.5.7 Test Result
+#### 3.3.5.7 Testergebnis
 
 ![Img](./media/4top.png)
 
-After wiring up and power on by micro USB cable, connect to external power(6 AA batteries) to ensure sufficient power supply.
+Nachdem die Verdrahtung vorgenommen wurde und das Gerät über das Micro-USB-Kabel eingeschaltet ist, schließen Sie eine externe Stromversorgung (6 AA-Batterien) an, um eine ausreichende Stromversorgung sicherzustellen.
 
-For Windows 10 App, just click download. For browser, send the “.hex” file to the micro:bit board.
+Für die Windows 10 App einfach auf Download klicken. Im Browser die .hex-Datei an das micro:bit-Board senden.
 
-After uploading test code to micro:bit board. Tilt or slightly shake the micro:bit board. When the detected acceleration value is less than 900 or greater than 1200, the OLED displays the string and the value, and the 5×5 LED matrix shows ![Img](./media/ab4.png), and the speaker alarms. Or else, the OLED and 5×5 LED matrix shows nothing and the speaker does not sound.
+Nachdem der Testcode auf das micro:bit-Board hochgeladen wurde: Kippen oder leichtes Schütteln des micro:bit-Boards ausführen. Wenn der ermittelte Beschleunigungswert kleiner als 900 oder größer als 1200 ist, zeigt das OLED den Text und den Wert an, die 5×5-LED-Matrix zeigt ![Img](./media/ab4.png) und der Lautsprecher gibt Alarm. Andernfalls zeigen OLED und 5×5-LED-Matrix nichts an und der Lautsprecher bleibt stumm.
 
 ![Img](./media/dongtu-5.gif)
 
-⚠️ **Note: The building blocks in the experiment are not included in this kit.**
+⚠️ **Hinweis: Die Bausteine im Experiment sind nicht in diesem Kit enthalten.**
 
-<span style="color: rgb(0, 209, 0);">(**Tip:** If no result is observed, please press the reset button of the micro:bit board.)</span>
+<span style="color: rgb(0, 209, 0);">(**Tipp:** Wenn kein Ergebnis angezeigt wird, drücken Sie bitte die Reset-Taste des micro:bit-Boards.)</span>
 
 ![Img](./media/4bottom.png)

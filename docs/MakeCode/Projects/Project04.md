@@ -1,18 +1,18 @@
-### 3.3.4 Smart Noise Tester
+### 3.3.4 Intelligenter Lärmmesser
 
-#### 3.3.4.1 Overview
+#### 3.3.4.1 Überblick
 
 ![Img](./media/top1.png)
 
-The smart noise tester, also known as the sound level meter or decibel meter, is used to detect noise. Noise is classified into different levels, and the microphone on the micro:bit will detect its intensity in the environment in real time. According to the levels, micro:bit divides it into several grades.
+Der intelligente Lärmmesser, auch bekannt als Schallpegelmessgerät oder Dezibelmesser, dient zur Erfassung von Lärm. Lärm wird in verschiedene Stufen eingeteilt, und das Mikrofon des micro:bit erkennt dessen Intensität in der Umgebung in Echtzeit. Je nach Pegel teilt der micro:bit ihn in mehrere Grade ein.
 
-In this project, the OLED display will show the current noise level in real time, and the 5×5LED matrix will light up/turn off some LED according to the noise level.
+In diesem Projekt zeigt das OLED-Display den aktuellen Lärmpegel in Echtzeit an, und die 5×5-LED-Matrix schaltet einige LEDs entsprechend dem Lärmpegel ein/aus.
 
-This kind of device has significantly lowered the technical threshold and cost of noise monitoring, so is widely applied to environment noise monitoring, occupational health and safety, construction sites, and entertainment venues, etc.
+Diese Art von Gerät hat die technische Hürde und die Kosten der Lärmüberwachung deutlich gesenkt und wird daher häufig in der Umweltlärmmessung, Arbeitsschutz, auf Baustellen und in Unterhaltungsstätten usw. eingesetzt.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.4.2 Component Knowledge
+#### 3.3.4.2 Komponentenwissen
 
 ![Img](./media/2top.png)
 
@@ -20,31 +20,31 @@ This kind of device has significantly lowered the technical threshold and cost o
 
 ![Img](./media/j1101.png)
 
-The micro:bit V2 board is built with a microphone which detects sounds and audio signals. The microphone is placed on the top of the board (the small hole, which is used for picking up ambient sound signals, and an LED indicator is next to the hole). The chip that controls and handles the microphone is located on the back of the board.
+Das micro:bit V2-Board ist mit einem Mikrofon ausgestattet, das Geräusche und Audiosignale erkennt. Das Mikrofon befindet sich oben auf dem Board (das kleine Loch, das zur Erfassung von Umgebungsgeräuschen dient; eine LED-Anzeige befindet sich neben dem Loch). Der Chip, der das Mikrofon steuert und verarbeitet, befindet sich auf der Rückseite des Boards.
 
-When using, simply place the micro:bit board face up.
+Beim Gebrauch einfach das micro:bit-Board mit der Vorderseite nach oben legen.
 
 ![Img](./media/j1113.png)
 
-When the board detects sound, the microphone LED indicator lights up.
+Wenn das Board einen Ton erkennt, leuchtet die LED-Anzeige des Mikrofons auf.
 
 ![Img](./media/j1112.png)
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.4.3 Required Components
+#### 3.3.4.3 Benötigte Komponenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|    micro:bit V2 main board ×1    |        micro:bit shield ×1         |OLED display ×1 |
+|    micro:bit V2 Hauptplatine ×1    |        micro:bit Shield ×1         |OLED-Anzeige ×1 |
 |![Img](./media/usb.png) |![Img](./media/4pin.png)|![Img](./media/batterycase.png)|
-| micro USB cable ×1 |4 pin wire ×1 |battery holder ×1|
+| Micro-USB-Kabel ×1 |4-Pin-Kabel ×1 |Batteriehalter ×1|
 |![Img](./media/AAbattery.png)| | |
-|AA battery(**self-prepared**) ×6| | |
+|AA-Batterien (**selbst bereitgestellt**) ×6| | |
 
-#### 3.3.4.4 Wiring Diagram
+#### 3.3.4.4 Schaltplan
 
-⚠️ **When wiring, please pay attention to the wire color.**
+⚠️ **Beim Verdrahten bitte auf die Drahtfarbe achten.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :--: | :--: | :--: | :--: |
@@ -55,48 +55,48 @@ When the board detects sound, the microphone LED indicator lights up.
 
 ![Img](./media/couj4.png)
 
-#### 3.3.4.5 Code Flow
+#### 3.3.4.5 Programmablauf
 
 ![Img](./media/flow-chart-4.png)
 
-#### 3.3.4.6 Test Code
+#### 3.3.4.6 Testcode
 
-**Complete code:**
+**Vollständiger Code:**
 
 ![Img](./media/couj04.png)
 
 ![Img](./media/line1.png)
 
-**Brief explanation:**
+**Kurze Erklärung:**
 
-① Initialize OLED pixels, clear the OLED. 
+① OLED-Pixel initialisieren, das OLED löschen. 
 
 ![Img](./media/cou06.png)
 
-② The OLED shows “Acoustic Sound Level: ”, and reveals the sound intensity in the next line.
+② Das OLED zeigt „Schallpegel:“, und zeigt die Schallintensität in der nächsten Zeile an.
 
 ![Img](./media/cou13.png)
 
-③ Plot a bar graph based on the “value” and “maximum value”. If the “maximum value” is 0, the chart will adjust itself automatically. The number of lit LED on the 5×5LED matrix will increase when sound gets louder, like a bar graph. On the contrary, they will decrease.
+③ Zeichnet ein Balkendiagramm basierend auf den Werten „value“ und „maximum value“. Wenn der „maximum value“ 0 ist, passt sich das Diagramm automatisch an. Die Anzahl der leuchtenden LEDs auf der 5×5-LED-Matrix erhöht sich bei zunehmender Lautstärke wie bei einem Balkendiagramm. Im Gegenzug verringert sie sich wieder.
 
 ![Img](./media/cou14.png)
 
-#### 3.3.4.7 Test Result
+#### 3.3.4.7 Testergebnis
 
 ![Img](./media/4top.png)
 
-After wiring up and power on by micro USB cable, connect to external power(6 AA batteries) to ensure sufficient power supply.
+Nachdem die Verkabelung vorgenommen und das Gerät über das Micro-USB-Kabel eingeschaltet wurde, schließen Sie die externe Stromversorgung (6 AA-Batterien) an, um eine ausreichende Stromversorgung zu gewährleisten.
 
-For Windows 10 App, just click download. For browser, send the “.hex” file to the micro:bit board.
+Bei der Windows 10 App einfach auf Download klicken. Im Browser die “.hex” Datei an das micro:bit-Board senden.
 
-After uploading test code to micro:bit board, the OLED shows the sound values in real time.
+Nachdem der Testcode auf das micro:bit-Board hochgeladen wurde, zeigt das OLED die Schallwerte in Echtzeit an.
 
-Make noise towards the microphone on the micro:bit board, the number of lit LED on the 5×5LED matrix will increase or decrease according to the sound volume.
+Machen Sie Geräusche in Richtung des Mikrofons auf dem micro:bit-Board; die Anzahl der leuchtenden LEDs auf der 5×5-LED-Matrix erhöht oder verringert sich entsprechend der Lautstärke.
 
 ![Img](./media/dongtu-4.gif)
 
-⚠️ **Note: The building blocks in the experiment are not included in this kit.**
+⚠️ **Hinweis: Die Bausteine im Experiment sind nicht in diesem Kit enthalten.**
 
-<span style="color: rgb(0, 209, 0);">(**Tip:** If no result is observed, please press the reset button of the micro:bit board.)</span>
+<span style="color: rgb(0, 209, 0);">(**Tipp:** Wenn kein Ergebnis zu sehen ist, drücken Sie bitte die Reset-Taste des micro:bit-Boards.)</span>
 
 ![Img](./media/4bottom.png)

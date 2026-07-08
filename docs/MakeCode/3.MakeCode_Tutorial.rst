@@ -1,8 +1,8 @@
 =========
-3. MakeCode Tutorial
+3. MakeCode-Anleitung
 =========
 
-3.1 Resource Download
+3.1 Ressourcen-Download
 =========
 
 .. toctree::
@@ -10,7 +10,7 @@
 
     Resource_Download      
 
-3.2 MakeCode development environment
+3.2 MakeCode-Entwicklungsumgebung
 =========
 
 .. toctree::
@@ -18,7 +18,7 @@
 
     MakeCode_development_environment
 
-3.3 Projects
+3.3 Projekte
 =========
 
 .. toctree::
@@ -35,13 +35,10 @@
     Projects/Project09
 
   
-3.4 Troubleshooting
+3.4 Fehlerbehebung
 =========
 
 .. toctree::
     :maxdepth: 1
 
     Troubleshooting
-    
-
-    

@@ -1,64 +1,64 @@
-### 3.3.6 Rainwater Monitoring
+### 3.3.6 Regenwasserüberwachung
 
-#### 3.3.6.1 Overview
+#### 3.3.6.1 Übersicht
 
 ![Img](./media/top1.png)
 
-When the steam sensor detects rain, it sends a signal to the micro:bit board to trigger various actions. For instance, the micro:bit speaker can emit an alarm to alert users that it is raining, and the current amount of rain will be displayed in real time on the OLED. This is particularly useful in outdoor weather or environment, enabling users to take necessary preventive measures. In addition, a rainwater monitoring system, including steam sensor, OLED display and micro:bit board, can detect leaks in roofs or buildings to prevent damage caused by water intrusion. 
+Wenn der Wassersensor Regen erkennt, sendet er ein Signal an das micro:bit-Board, um verschiedene Aktionen auszulösen. Zum Beispiel kann der micro:bit-Lautsprecher einen Alarm ausgeben, um Benutzer darauf hinzuweisen, dass es regnet, und die aktuelle Regenmenge wird in Echtzeit auf dem OLED angezeigt. Dies ist besonders nützlich im Freien oder in Umweltanwendungen, sodass Benutzer notwendige Schutzmaßnahmen ergreifen können. Darüber hinaus kann ein Regenwasserüberwachungssystem, bestehend aus Wassersensor, OLED-Anzeige und micro:bit-Board, Lecks in Dächern oder Gebäuden erkennen, um Schäden durch Wassereintritt zu verhindern.
 
-Overall, it is a multi-functional and effective tool that can detect the presence of rainwater in various applications.
+Insgesamt ist es ein multifunktionales und effektives Werkzeug, das das Vorhandensein von Regenwasser in verschiedenen Anwendungen erkennen kann.
 
 ![Img](./media/bottom1.png)
 
-#### 3.3.6.2 Component Knowledge
+#### 3.3.6.2 Komponentenkenntnisse
 
 ![Img](./media/2top.png)
 
-**Steam Sensor**
+**Wassersensor**
 
 ![Img](./media/steam.png)
 
-The steam sensor can detect the presence of water so is typically employed in rainwater detection systems. When rainwater comes into contact with the conductive pad(detection area) on the sensor, it will send a signal to the development board (micro:bit, etc.) to trigger various actions. The more water there is in the detection area, the greater the analog value will be.
+Der Wassersensor kann das Vorhandensein von Wasser erfassen und wird daher typischerweise in Regenwasser-Erkennungssystemen eingesetzt. Wenn Regenwasser mit der leitfähigen Fläche (Erfassungsbereich) auf dem Sensor in Kontakt kommt, sendet er ein Signal an das Entwicklungsboard (micro:bit usw.), um verschiedene Aktionen auszulösen. Je mehr Wasser sich im Erfassungsbereich befindet, desto größer wird der analoge Wert.
 
 ![Img](./media/cou41.png)
 
-**Schematic diagram:**
+**Schaltplan:**
 
 ![Img](./media/couy41.png)
 
-It detects the amount of water by the exposed parallel lines on the circuit board. The more water there is, the more wires will be connected. As the contact area for conduction increases, the voltage output at pin 2 of the sensing area will gradually rise, and the greater the analog value detected at the signal terminal S will be. In addition to water, it can also detect water vapor in the air.
+Er erkennt die Wassermenge über die freiliegenden parallelen Leiterbahnen auf der Leiterplatte. Je mehr Wasser vorhanden ist, desto mehr Leiterbahnen werden verbunden. Mit zunehmender Kontaktfläche für die Leitfähigkeit steigt die Spannung am Anschluss 2 des Erfassungsbereichs allmählich an, und desto größer ist der an der Signalklemme S erkannte Analogwert. Zusätzlich zu Wasser kann er auch Wasserdampf in der Luft erfassen.
 
-**Parameters:**
+**Parameter:**
 
-- Operating voltage: DC 3.3V~5V
-- Operating current: (Max)1.5mA@5V
-- Maximum power: 0.075W
-- Signal type: Analog signal
+- Betriebsspannung: DC 3.3V~5V
+- Betriebsstrom: (Max)1.5mA@5V
+- Maximale Leistung: 0.075W
+- Signaltyp: Analoges Signal
 
 ![Img](./media/2bottom.png)
 
-#### 3.3.6.3 Required Components
+#### 3.3.6.3 Benötigte Komponenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
-|   micro:bit V2 main board ×1   |        micro:bit shield ×1         |OLED display ×1 |
+|   micro:bit V2 Hauptplatine ×1   |        micro:bit shield ×1         |OLED-Display ×1 |
 |![Img](./media/steam1.png)|![Img](./media/usb.png) |![Img](./media/4pin.png)|
-| steam sensor ×1 |micro USB cable ×1|4 pin wire ×1 |
+| Wassersensor ×1 |micro USB-Kabel ×1|4-Pin-Kabel ×1 |
 |![Img](./media/3pin.png)|![Img](./media/batterycase.png)|![Img](./media/AAbattery.png)|
-|3 pin wire ×1 |battery holder ×1|AA battery(**self-prepared**) ×6|
+|3-Pin-Kabel ×1 |Batteriehalter ×1|AA-Batterien(**selbst bereitgestellt**) ×6|
 
-#### 3.3.6.4 Wiring Diagram
+#### 3.3.6.4 Verdrahtungsdiagramm
 
-⚠️ **When wiring, please pay attention to the wire color.**
+⚠️ **Achten Sie beim Verdrahten bitte auf die Drahtfarben.**
 
-| OLED display | wire color | micro:bit shield pin | micro:bit board pin |
+| OLED display | Drahtfarbe | micro:bit shield Pin | micro:bit Board Pin |
 | :--: | :--: | :--: | :--: |
 | GND | black | G | G |
 | VCC | red | V2 | V |
 | SDA | blue | 20 | P20 |
 | SCL | green | 19 | P19 |
 
-|steam sensor| wire color | micro:bit shield pin | micro:bit board pin |
+| Wassersensor | Drahtfarbe | micro:bit shield Pin | micro:bit Board Pin |
 | :--: | :--: | :--: | :--: |
 | G | black | G | G |
 | V | red | V1 | V |
@@ -66,64 +66,64 @@ It detects the amount of water by the exposed parallel lines on the circuit boar
 
 ![Img](./media/couj6.png)
 
-#### 3.3.6.5 Code Flow
+#### 3.3.6.5 Programmablauf
 
 ![Img](./media/flow-chart-6.png)
 
-#### 3.3.6.6 Test Code
+#### 3.3.6.6 Testcode
 
-⚠️ **Note the threshold in the “if()...else if()...” condition can be modified according to the actual situation.**
+⚠️ **Beachten Sie, dass der Schwellenwert in der Bedingung “if()...else if()...” je nach tatsächlicher Situation angepasst werden kann.**
 
-**Complete code:**
+**Vollständiger Code:**
 
 ![Img](./media/couj06.png)
 
 ![Img](./media/line1.png)
 
-**Brief explanation:**
+**Kurze Erklärung:**
 
-① Initialize OLED pixels, clear the OLED. Set the initial value of variable rain to 0, and the 5×5LED matrix shows ![Img](./media/ab3.png).
+① Initialisieren der OLED-Pixel, OLED löschen. Setzen Sie den Anfangswert der Variablen rain auf 0, und die 5×5-LED-Matrix zeigt ![Img](./media/ab3.png).
 
 ![Img](./media/cou18.png)
 
-② Assign the rain volume read by the steam sensor to the rain, and the OLED shows the rain volume in one line.
+② Die vom Wassersensor gelesene Regenmenge wird der Variable rain zugewiesen, und das OLED zeigt die Regenmenge in einer Zeile an.
 
 ![Img](./media/cou19.png)
 
-③ Judgement statement: if()...else if()...else...
+③ Entscheidungsanweisung: if()...else if()...else...
 
-When the detected rain volume is greater than 15% but less than 60%, the 5×5LED matrix displays ![Img](./media/ab2.png) and the speaker plays C3 flat tone as a warning.
+Wenn die erkannte Regenmenge größer als 15% und kleiner als 60% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab2.png) und der Lautsprecher gibt einen C3 flat Ton als Warnung aus.
 
 ![Img](./media/cou20.png)
 
-If the detected rain volume is greater than or equal to 60%, the 5×5LED matrix shows ![Img](./media/ab5.png), and the speaker plays B5 sharp tone as a warning.
+Wenn die erkannte Regenmenge größer oder gleich 60% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab5.png) und der Lautsprecher gibt einen B5 sharp Ton als Warnung aus.
 
 ![Img](./media/cou21.png)
 
-Otherwise, the 5×5LED shows ![Img](./media/ab3.png) with the speaker being quiet.
+Andernfalls zeigt die 5×5-LED-Matrix ![Img](./media/ab3.png) und der Lautsprecher bleibt stumm.
 
 ![Img](./media/cou22.png)
 
-④ Delay 1000ms(1s).
+④ Verzögerung 1000ms (1s).
 
 ![Img](./media/cou05.png)
 
-#### 3.3.6.7 Test Result
+#### 3.3.6.7 Testergebnis
 
 ![Img](./media/4top.png)
 
-After wiring up and power on by micro USB cable, connect to external power(6 AA batteries) to ensure sufficient power supply.
+Nach dem Anschließen der Verdrahtung und dem Einschalten über das micro USB-Kabel schließen Sie die externe Stromversorgung (6 AA-Batterien) an, um eine ausreichende Stromversorgung sicherzustellen.
 
-For Windows 10 App, just click download. For browser, send the “.hex” file to the micro:bit board.
+Für die Windows 10 App einfach auf Download klicken. Für den Browser die “.hex”-Datei auf das micro:bit-Board übertragen.
 
-After uploading test code to micro:bit board, the OLED shows the detected rain volume in real time.(**<span style="color: rgb(255, 76, 65);">For example: Use a damp hand to touch the detection area of the steam sensor to simulate rain falling</span>**)
+Nach dem Hochladen des Testcodes auf das micro:bit-Board zeigt das OLED die erkannte Regenmenge in Echtzeit an. (**<span style="color: rgb(255, 76, 65);">Zum Beispiel: Verwenden Sie eine feuchte Hand, um den Erfassungsbereich des Wassersensors zu berühren, um fallenden Regen zu simulieren</span>**)
 
-When the detected rain volume is greater than 15% but less than 60%, the 5×5 LED matrix displays ![Img](./media/ab2.png) and the speaker plays C3 flat tone as a warning. If the detected rain volume is greater than or equal to 60%, the 5×5 LED matrix shows ![Img](./media/ab5.png), and the speaker plays B5 sharp tone as a warning. Otherwise, when the detected rain volume is less than 15%, the 5×5 LED shows ![Img](./media/ab3.png) with the speaker being quiet.
+Wenn die erkannte Regenmenge größer als 15% und kleiner als 60% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab2.png) und der Lautsprecher gibt einen C3 flat Ton als Warnung aus. Wenn die erkannte Regenmenge größer oder gleich 60% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab5.png) und der Lautsprecher gibt einen B5 sharp Ton als Warnung aus. Andernfalls, wenn die erkannte Regenmenge kleiner als 15% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab3.png) und der Lautsprecher bleibt stumm.
 
 ![Img](./media/dongtu-6.gif)
 
-⚠️ **Note: The building blocks in the experiment are not included in this kit.**
+⚠️ **Hinweis: Die Bausteine im Experiment sind in diesem Kit nicht enthalten.**
 
-<span style="color: rgb(0, 209, 0);">(**Tip:** If no result is observed, please press the reset button of the micro:bit board.)</span>
+<span style="color: rgb(0, 209, 0);">(**Tipp:** Wenn kein Ergebnis angezeigt wird, drücken Sie bitte die Reset-Taste des micro:bit-Boards.)</span>
 
 ![Img](./media/4bottom.png)

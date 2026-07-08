@@ -1,6 +1,5 @@
-## Code and Firmware Download
+## Code- und Firmware-Download
 
-Please first download the MakeCode resources of this tutorial (including codes and firmware). 
+Bitte laden Sie zuerst die MakeCode-Ressourcen dieses Tutorials herunter (einschließlich Codes und Firmware).
 
-Click [MakeCode_Resource](./MakeCode_Resource.7z) to download and save it to a path that is convenient for you to use.
-
+Klicken Sie auf [MakeCode_Resource](./MakeCode_Resource.7z), um sie herunterzuladen und an einem für Sie praktischen Pfad zu speichern.

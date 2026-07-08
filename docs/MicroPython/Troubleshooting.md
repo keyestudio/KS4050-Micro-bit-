@@ -1,11 +1,11 @@
-## Troubleshooting
+## Fehlerbehebung
 
-1\. After uploading the code, micro:bit on-board dot matrix shows a crying face and then scrolls to display the error messages.
+1\. Nachdem Sie den Code hochgeladen haben, zeigt die integrierte Punktmatrix des micro:bit ein weinendes Gesicht und scrollt dann, um die Fehlermeldungen anzuzeigen.
 
-2\. If you upload the code of Micro:bit basic projects, please click ![Img](./media/5457.png) to check whether any characters or signs are accidentally added or deleted. Yet some warnings may show up after checking, which are not errors.
+2\. Wenn Sie den Code von Micro:bit-Basisprojekten hochladen, klicken Sie bitte auf ![Img](./media/5457.png), um zu prüfen, ob versehentlich Zeichen hinzugefügt oder gelöscht wurden. Es kann jedoch vorkommen, dass nach der Prüfung einige Warnungen angezeigt werden, die keine Fehler sind.
 
-3\. If you upload the code of the smart car projects, please check whether the micro:bit library is imported. For how, please refer to "**Import Library to Micro:bit on MU**".
+3\. Wenn Sie den Code von Smart-Car-Projekten hochladen, prüfen Sie bitte, ob die micro:bit-Bibliothek importiert wurde. Wie das geht, siehe "**Bibliothek in Micro:bit mit MU importieren**".
 
-4\. After uploading the code, there is no message on the serial monitor after you click ![Img](./media/5530.png). Please remember to press the on-board reset button at the back of Micro:bit, as shown below:
+4\. Nachdem Sie den Code hochgeladen haben, erscheint nach einem Klick auf ![Img](./media/5530.png) keine Meldung im seriellen Monitor. Bitte denken Sie daran, den Reset-Knopf auf der Rückseite des Micro:bit zu drücken, wie unten gezeigt:
 
 ![Img](./media/455.png)

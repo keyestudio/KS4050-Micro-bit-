@@ -1,75 +1,75 @@
 ### 4.3.1 Smart Temperature Control Fan
 
-#### 4.3.1.1 Overview
+#### 4.3.1.1 Überblick
 
 ![Img](./media/top1.png)
 
-When the indoor temperature exceeds the pre-set standard value, the smart fan will turn on to cool down the room to a comfortable temperature. Besides, the OLED display will show the current indoor temperature and the operating status of the fan in real time, providing users with intuitive temperature control feedback.
+Wenn die Raumtemperatur den voreingestellten Grenzwert überschreitet, schaltet sich der intelligente Ventilator ein, um den Raum auf eine angenehme Temperatur abzukühlen. Außerdem zeigt das OLED-Display die aktuelle Raumtemperatur und den Betriebszustand des Ventilators in Echtzeit an und bietet dem Benutzer eine anschauliche Rückmeldung zur Temperaturregelung.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.1.2 Component Knowledge
+#### 4.3.1.2 Bauteilkenntnisse
 
 ![Img](./media/2top.png)
 
-**Microbit Temperature Sensor**
+**Microbit Temperatursensor**
 
 ![Img](./media/j501.png)
 
-The micro:bit main board is actually not equipped with a dedicated temperature sensor, but uses the nRF52833 chip for temperature detection. Therefore, the detected value is much closer to the temperature of the processor, so there may be some deviation from the ambient value.
+Das micro:bit Hauptboard ist tatsächlich nicht mit einem dedizierten Temperatursensor ausgestattet, sondern verwendet den nRF52833-Chip zur Temperaturerfassung. Daher ist der gemessene Wert näher an der Temperatur des Prozessors, sodass es Abweichungen zur Umgebungstemperatur geben kann.
 
-Its detection range is -40 ~ 105℃.
+Sein Messbereich liegt bei -40 ~ 105℃.
 
 **OLED Display**
 
 ![Img](./media/A636.png)
 
-OLED technology has significant advantages of rich color performance, high contrast and wide perspective, providing clear and vivid pictures, especially outstanding in black.
+Die OLED-Technologie bietet deutliche Vorteile wie reichhaltige Farbwiedergabe, hohen Kontrast und weite Betrachtungswinkel und liefert klare und lebendige Bilder, besonders bei Schwarz.
 
-Each pixel of the OLED display emits light itself without a backlight, so it consumes relatively low power. With its small size (0.96 inches), high resolution (128×64 pixels) and low power consumption, it is very suitable for wearable devices.
+Jeder Pixel des OLED-Displays strahlt selbst Licht aus, es wird keine Hintergrundbeleuchtung benötigt, wodurch der Stromverbrauch relativ gering ist. Mit seiner kleinen Größe (0,96 Zoll), hohen Auflösung (128×64 Pixel) und niedrigem Stromverbrauch eignet es sich sehr gut für Wearables.
 
-⚠️ **Note:** In this project, the OLED display module connects the SDA interface to pin P20 and SCL to pin P19.
+⚠️ **Hinweis:** In diesem Projekt ist das OLED-Modul so angeschlossen, dass die SDA-Schnittstelle an Pin P20 und SCL an Pin P19 angeschlossen ist.
 
-**Parameters:**
+**Parameter:**
 
-- Operating voltage: DC 3.3V-5V
-- Working current: 30mA
-- Interface: pin headers spacing 2.54mm
-- Communication mode: I2C communication
-- Internal drive chip: SSD1306
-- Resolution: 128×64
-- Viewing Angle: greater than 150°
+- Betriebsspannung: DC 3.3V-5V
+- Betriebsstrom: 30mA
+- Schnittstelle: Stiftleiste, Raster 2.54mm
+- Kommunikationsmodus: I2C communication
+- Interner Treiberchip: SSD1306
+- Auflösung: 128×64
+- Betrachtungswinkel: größer als 150°
 
 **130 Motor**
 
 ![Img](./media/cou710.png)
 
-There is a DC motor on the 130 motor module that works based on electromagnetic induction and Lorentz force. It mainly consists of a stator, a rotor and a commutator. The stator generates a fixed magnetic field, while the rotor(armature), composed of coil windings, generates a magnetic field when energized. When current passes through the brushes and commutator and then enters the rotor coil, the rotor magnetic field interacts with the stator magnetic field, generating a Lorentz force that drives the rotor to rotate. During this rotation, the commutator switches the direction of the current, ensuring that the rotor is continuously subjected to a force in the same direction, thereby maintaining rotation. With electromagnetic induction and Lorentz force, DC motor converts electrical energy into mechanical one.
+Auf dem 130-Motor-Modul befindet sich ein Gleichstrommotor, der auf elektromagnetischer Induktion und Lorentzkraft basiert. Er besteht hauptsächlich aus einem Stator, einem Rotor und einem Kommutator. Der Stator erzeugt ein festes Magnetfeld, während der Rotor (Anker), bestehend aus Spulenwicklungen, beim Erregen ein Magnetfeld erzeugt. Wenn Strom über die Bürsten und den Kommutator in die Rotorwicklung gelangt, interagiert das Magnetfeld des Rotors mit dem Magnetfeld des Stators und erzeugt eine Lorentzkraft, die den Rotor in Rotation versetzt. Während dieser Rotation ändert der Kommutator die Stromrichtung, wodurch der Rotor kontinuierlich in dieselbe Richtung eine Kraft erfährt und die Drehung aufrechterhalten wird. Durch elektromagnetische Induktion und Lorentzkraft wandelt der Gleichstrommotor elektrische Energie in mechanische Energie um.
 
-Due to its excellent speed regulation performance and large starting torque, DC motors are widely used in electric power tools, vehicles and household appliances.
+Aufgrund seiner ausgezeichneten Drehzahlregelung und seines hohen Anlaufmoments werden Gleichstrommotoren häufig in Elektrowerkzeugen, Fahrzeugen und Haushaltsgeräten eingesetzt.
 
 ![j124](./media/j124.png)
 
-The 130 motor can be speed-regulated by PWM. When in use, two pins need to be connected for control. It is suitable for application scenarios where the fan speed needs to be adjusted, such as computer cooling and industrial production. It is small, lightweight and easy to install, making it very practical.
+Der 130-Motor kann per PWM geregelt werden. Im Einsatz müssen zwei Pins zur Steuerung verbunden werden. Er eignet sich für Anwendungsszenarien, in denen die Lüfterdrehzahl angepasst werden muss, wie z. B. Computerkühlung und industrielle Produktion. Er ist klein, leicht und einfach zu montieren, wodurch er sehr praktisch ist.
 
-**Schematic diagram:**
+**Schaltplan:**
 
 ![Img](./media/cou712.png)
 
-The HR1124S chip assists in driving the motor. However, the motor requires a large current and cannot be driven by a transistor, let alone directly by an IO port. As long as voltage is applied to both ends of the motor, it can be made to rotate. The rotation direction of the motor varies with different voltage directions. Within the rated voltage range, the higher the voltage is, the faster the motor will rotate. Conversely, the lower the voltage is, the slower the motor will rotate, or in some cases, it may not rotate at all. 
+Der HR1124S-Chip unterstützt die Ansteuerung des Motors. Allerdings benötigt der Motor einen hohen Strom und kann nicht von einem Transistor, geschweige denn direkt von einem IO-Port, betrieben werden. Sobald an beiden Enden des Motors Spannung anliegt, kann er in Drehung versetzt werden. Die Drehrichtung des Motors hängt von der Polung der Spannung ab. Innerhalb des Nennspannungsbereichs gilt: Je höher die Spannung, desto schneller die Drehzahl; je niedriger die Spannung, desto langsamer die Drehzahl oder in manchen Fällen keine Drehung.
 
-There are two control modes: by high and low level (controlling rotation and stopping), and by PWM (controlling rotational speed).
+Es gibt zwei Steuerungsarten: über High- und Low-Pegel (Drehen/Stopp) und über PWM (Drehzahlregelung).
 
-**Parameters:**
+**Parameter:**
 
-- Working voltage: DC 5V
-- Operating current: (Max)400mA@5V
-- Maximum power: 2W
-- Rotation speed: (16000+10%) turn/min@5V
+- Betriebsspannung: DC 5V
+- Betriebstrom: (Max)400mA@5V
+- Maximale Leistung: 2W
+- Drehzahl: (16000+10%) U/min@5V
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.1.3 Required Components
+#### 4.3.1.3 Benötigte Komponenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
@@ -77,11 +77,11 @@ There are two control modes: by high and low level (controlling rotation and sto
 |![Img](./media/motor.png) |![Img](./media/usb.png) |![Img](./media/4pin.png)|
 |          130 motor ×1          |         micro USB cable ×1         | 4 pin wire ×2 |
 |![Img](./media/fan.png) |![Img](./media/batterycase.png)| ![Img](./media/AAbattery.png)|
-|             fan ×1             |         battery holder ×1          |  AA battery(**self-prepared**) ×6   |
+|             fan ×1             |         battery holder ×1          |  AA-Batterie(**selbst bereitgestellt**) ×6   |
 
-#### 4.3.1.4 Wiring Diagram
+#### 4.3.1.4 Verkabelungsdiagramm
 
-⚠️ **When wiring, please pay attention to the wire color.**
+⚠️ **Achten Sie beim Verkabeln auf die Kabelfarbe.**
 
 | 130 motor | wire color | micro:bit shield pin | micro:bit board pin |
 | :-------: | :--------: | :------------------: | :-----------------: |
@@ -99,19 +99,19 @@ There are two control modes: by high and low level (controlling rotation and sto
 
 ![Img](./media/couj1.png)
 
-#### 4.3.1.5 Code Flow
+#### 4.3.1.5 Codeablauf
 
 ![Img](./media/flow-chart-01.png)
 
-#### 4.3.1.6 Test Code
+#### 4.3.1.6 Testcode
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: Before downloading the code to the Microbit board, please import the library file “oled_ssd1306\.py” refering to </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Tipp 1: Bevor Sie den Code auf das Microbit-Board herunterladen, importieren Sie bitte die Bibliotheksdatei “oled_ssd1306\.py” gemäß </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Tip 2: The threshold 28 in the if() condition can be modified according to the actual situation.**
+⚠️ **Tipp 2: Der Schwellwert 28 in der if()-Bedingung kann je nach tatsächlicher Situation angepasst werden.**
 
-**Complete code:**
+**Vollständiger Code:**
 
 ```Python
 """
@@ -146,43 +146,43 @@ while True:
     sleep(1000)
 ```
 
-⚠️ **Tip 3: The code uses C instead of ℃, because ℃ will be garbled when displayed on OLED.**
+⚠️ **Tipp 3: Der Code verwendet C anstelle von ℃, da ℃ auf dem OLED fehlerhaft dargestellt wird.**
 
 ![Img](./media/line1.png)
 
-**Brief explanation:**
+**Kurze Erklärung:**
 
-① Import libraries of microbit and oled_ssd1306.
+① Importiere die Bibliotheken microbit und oled_ssd1306.
 
 ```Python
 from microbit import *
 from oled_ssd1306 import *
 ```
 
-② The Microbit 5×5LED matrix shows ![Img](./media/ab3.png).
+② Die Microbit 5×5-LED-Matrix zeigt ![Img](./media/ab3.png).
 
 ```Python
-display.show(Image.HAPPY)  # LED matrix displays a happy pattern 
+display.show(Image.HAPPY)  # LED-Matrix zeigt ein fröhliches Muster
 ```
 
-③ Initialize OLED pixels, and clear the OLED.
+③ Initialisiere die OLED-Pixels und lösche das OLED.
 
 ```Python
-initialize()  # initialize oled
-clear_oled()  # clear oled
+initialize()  # initialisiere OLED
+clear_oled()  # lösche OLED
 ```
 
-④ Read the temperature value and display it on the OLED.
+④ Lese den Temperaturwert und zeige ihn auf dem OLED an.
 
 ```Python
-Temperature = temperature()  # Read microbit temperature sensor 
-add_text(0, 0, "Temperature:")  # Display the character string in the corresponding position of OLED
-add_text(13, 0, str(Temperature) + " C")  # Display temperature in the corresponding position of OLED
+Temperature = temperature()  # Lese micro:bit Temperatursensor
+add_text(0, 0, "Temperature:")  # Zeige die Zeichenkette an der entsprechenden Position auf dem OLED an
+add_text(13, 0, str(Temperature) + " C")  # Zeige die Temperatur an der entsprechenden Position auf dem OLED an
 ```
 
-⑤ Judgement statement: if()...else...
+⑤ Verzweigung: if()...else...
 
-When the temperature detected by the sensor is greater than or equal to 28℃, the OLED displays "Fan on", and the fan rotates. Otherwise, the OLED shows "Fan off" and the fan does not work.
+Wenn die vom Sensor gemessene Temperatur größer oder gleich 28℃ ist, zeigt das OLED "Fan on" an und der Ventilator dreht sich. Andernfalls zeigt das OLED "Fan off" an und der Ventilator läuft nicht.
 
 ```Python
 if Temperature >= 28:  # when Temperature >= 28℃, fan rotates
@@ -195,32 +195,32 @@ else:  # or fan does not work
    pin16.write_analog(0)  # set P16 pin to analog 0
 ```
 
-⑥ Delay 1000ms(1s).
+⑥ Verzögerung 1000 ms (1 s).
 
 ```Python
 sleep(1000)
 ```
 
-#### 4.3.1.7 Test Result
+#### 4.3.1.7 Testergebnis
 
 ![Img](./media/4top.png)
 
-After wiring up and power on by micro USB cable, connect to external power(6 AA batteries) to ensure sufficient power supply, and click “<span style="color: rgb(255, 76, 65);">Flash</span>” to download the code to micro:bit board.
+Nach dem Verdrahten und Anschließen über das micro USB-Kabel sowie dem Verbinden mit einer externen Stromquelle (6 AA-Batterien) zur Sicherstellung einer ausreichenden Stromversorgung, klicken Sie auf “<span style="color: rgb(255, 76, 65);">Flash</span>”, um den Code auf das micro:bit Board zu laden.
 
 ![Img](./media/A123.png)
 
-After uploading test code, press the reset button on the back of micro:bit.
+Nach dem Hochladen des Testcodes drücken Sie die Reset-Taste auf der Rückseite des micro:bit.
 
 ![Img](./media/A455.png)
 
-The on-board 5×5LED matrix shows ![Img](./media/ab3.png), and the OLED display reveals the temperature and fan state in real time. When the temperature is above 28℃, the fan rotates. Otherwise, the fan will not work.
+Die on-board 5×5-LED-Matrix zeigt ![Img](./media/ab3.png), und das OLED-Display zeigt Temperatur und Lüfterstatus in Echtzeit an. Wenn die Temperatur über 28℃ liegt, dreht sich der Ventilator. Andernfalls läuft der Ventilator nicht.
 
 ![Img](./media/dongtu-1.gif)
 
-⚠️ **Note: The code uses C instead of ℃, because ℃ will be garbled when displayed on OLED.**
+⚠️ **Hinweis: Der Code verwendet C anstelle von ℃, da ℃ auf dem OLED fehlerhaft dargestellt wird.**
 
-⚠️ **Note: The building blocks in the experiment are not included in this kit.**
+⚠️ **Hinweis: Die Bauklötze im Experiment sind nicht in diesem Kit enthalten.**
 
-<span style="color: rgb(0, 209, 0);">(**Tip:** If no result is observed, please press the reset button of the micro:bit board.)</span>
+<span style="color: rgb(0, 209, 0);">(**Tipp:** Wenn kein Ergebnis angezeigt wird, drücken Sie bitte die Reset-Taste des micro:bit Boards.)</span>
 
 ![Img](./media/4bottom.png)

@@ -1,43 +1,43 @@
-### 4.3.6 Rainwater Monitoring
+### 4.3.6 Regenwasserüberwachung
 
-#### 4.3.6.1 Overview
+#### 4.3.6.1 Übersicht
 
 ![Img](./media/top1.png)
 
-When the steam sensor detects rain, it sends a signal to the micro:bit board to trigger various actions. For instance, the micro:bit speaker can emit an alarm to alert users that it is raining, and the current amount of rain will be displayed in real time on the OLED. This is particularly useful in outdoor weather or environment, enabling users to take necessary preventive measures. In addition, a rainwater monitoring system, including steam sensor, OLED display and micro:bit board, can detect leaks in roofs or buildings to prevent damage caused by water intrusion. 
+Wenn der Regenwasser-Sensor Regen erkennt, sendet er ein Signal an die micro:bit-Platine, um verschiedene Aktionen auszulösen. Zum Beispiel kann der micro:bit-Lautsprecher einen Alarm ausgeben, um die Benutzer darauf hinzuweisen, dass es regnet, und die aktuelle Regenmenge wird in Echtzeit auf dem OLED angezeigt. Dies ist besonders im Freien bei Wetter- oder Umgebungsüberwachung nützlich und ermöglicht es den Benutzern, notwendige Vorsorgemaßnahmen zu ergreifen. Darüber hinaus kann ein Regenwasser-Überwachungssystem, bestehend aus Regenwasser-Sensor, OLED-Display und micro:bit-Platine, Lecks in Dächern oder Gebäuden erkennen, um Schäden durch Wassereintritt zu verhindern.
 
-Overall, it is a multi-functional and effective tool that can detect the presence of rainwater in various applications.
+Insgesamt ist es ein multifunktionales und effizientes Werkzeug, das in verschiedenen Anwendungen das Vorhandensein von Regenwasser erkennen kann.
 
 ![Img](./media/bottom1.png)
 
-#### 4.3.6.2 Component Knowledge
+#### 4.3.6.2 Komponentenwissen
 
 ![Img](./media/2top.png)
 
-**Steam Sensor**
+**Regenwasser-Sensor**
 
 ![Img](./media/steam.png)
 
-The steam sensor can detect the presence of water so is typically employed in rainwater detection systems. When rainwater comes into contact with the conductive pad (detection area) on the sensor, it will send a signal to the development board (micro:bit, etc.) to trigger various actions. The more water there is in the detection area, the greater the analog value will be.
+Der Regenwasser-Sensor kann das Vorhandensein von Wasser erkennen und wird daher typischerweise in Regenwasser-Erkennungssystemen eingesetzt. Wenn Regenwasser mit der leitfähigen Fläche (Detektionsbereich) des Sensors in Kontakt kommt, sendet er ein Signal an das Entwicklungsboard (micro:bit usw.), um verschiedene Aktionen auszulösen. Je mehr Wasser sich im Detektionsbereich befindet, desto größer wird der analoge Wert sein.
 
 ![Img](./media/cou41.png)
 
-**Schematic diagram:**
+**Schaltbild:**
 
 ![Img](./media/couy41.png)
 
-It detects the amount of water by the exposed parallel lines on the circuit board. The more water there is, the more wires will be connected. As the contact area for conduction increases, the voltage output at pin 2 of the sensing area will gradually rise, and the greater the analog value detected at the signal terminal S will be. In addition to water, it can also detect water vapor in the air.
+Er erkennt die Wassermenge über die freiliegenden parallel verlaufenden Leiterbahnen auf der Leiterplatte. Je mehr Wasser vorhanden ist, desto mehr Leitungen werden verbunden. Mit zunehmender Kontaktfläche für die Leitung steigt die Spannung am Pin 2 des Sensors allmählich an, und desto größer ist der analoge Wert, der am Signalausgang S detektiert wird. Zusätzlich zu Wasser kann er auch Wasserdampf in der Luft erkennen.
 
-**Parameters:**
+**Parameter:**
 
-- Operating voltage: DC 3.3V~5V
-- Operating current: (Max)1.5mA@5V
-- Maximum power: 0.075W
-- Signal type: Analog signal
+- Betriebs­spannung: DC 3.3V~5V
+- Betriebsstrom: (Max)1.5mA@5V
+- Maximale Leistung: 0.075W
+- Signaltyp: Analogsignal
 
 ![Img](./media/2bottom.png)
 
-#### 4.3.6.3 Required Components
+#### 4.3.6.3 Benötigte Komponenten
 
 | ![Img](./media/microbitV2.png)| ![Img](./media/ExpansionBoard.png)  |![Img](./media/OLED.png) |
 | :--: | :--: | :--: |
@@ -47,9 +47,9 @@ It detects the amount of water by the exposed parallel lines on the circuit boar
 |![Img](./media/3pin.png)|![Img](./media/batterycase.png)|![Img](./media/AAbattery.png)|
 |         3 pin wire ×1          |         battery holder ×1          |  AA battery(**self-prepared**) ×6   |
 
-#### 4.3.6.4 Wiring Diagram
+#### 4.3.6.4 Verdrahtungsdiagramm
 
-⚠️ **When wiring, please pay attention to the wire color.**
+⚠️ **Achten Sie beim Verdrahten bitte auf die Kabelfarben.**
 
 | OLED display | wire color | micro:bit shield pin | micro:bit board pin |
 | :----------: | :--------: | :------------------: | :-----------------: |
@@ -66,19 +66,19 @@ It detects the amount of water by the exposed parallel lines on the circuit boar
 
 ![Img](./media/couj6.png)
 
-#### 4.3.6.5 Code Flow
+#### 4.3.6.5 Code-Ablauf
 
 ![Img](./media/flow-chart-06.png)
 
-#### 4.3.6.6 Test Code
+#### 4.3.6.6 Test-Code
 
-⚠️ **<span style="color: rgb(255, 76, 65);">Tip 1: Before downloading the code to the Microbit board, please import the library file “oled_ssd1306\.py” refering to </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
+⚠️ **<span style="color: rgb(255, 76, 65);">Tipp 1: Bevor Sie den Code auf die Microbit-Platine herunterladen, importieren Sie bitte die Bibliotheksdatei “oled_ssd1306\.py” gemäß </span>** “[Import Library on MU](https://docs.keyestudio.com/projects/KS4050/en/latest/docs/MicroPython/MU_development_environment.html#import-library-on-mu)” .
 
 ![Img](./media/WPSA1.png)
 
-⚠️ **Tip 2: The threshold in the “if()...elif()...” condition can be modified according to the actual situation.**
+⚠️ **Tipp 2: Der Schwellenwert in der Bedingung “if()...elif()...” kann je nach tatsächlicher Situation angepasst werden.**
 
-**Complete code:**
+**Vollständiger Code:**
 
 ```Python
 '''
@@ -163,9 +163,9 @@ while True:
 
 ![Img](./media/line1.png)
 
-**Brief explanation:**
+**Kurze Erklärung:**
 
-① Import libraries microbit, oled_ssd1306, music and math.
+① Bibliotheken microbit, oled_ssd1306, music und math importieren.
 
 ```Python
 from microbit import *
@@ -174,14 +174,14 @@ import music
 import math
 ```
 
-② Initialize OLED pixels, clear the OLED.
+② OLED-Pixel initialisieren, das OLED löschen.
 
 ```Python
 initialize()  # initialize oled
 clear_oled()  # clear oled
 ```
 
-③ Initialize the pin, maximum and minimum value variables of the steam sensor.
+③ Pin sowie Maximal- und Minimalwert-Variablen des Regenwasser-Sensors initialisieren.
 
 ```Python
 RAIN_PIN = pin1
@@ -189,7 +189,7 @@ WET_VALUE = 1023
 DRY_VALUE = 0
 ```
 
-④ Define a map sub-function (to map any number range to another).
+④ Definieren einer Map-Subfunktion (um beliebige Zahlenbereiche auf einen anderen abzubilden).
 
 ```Python
 def map_value(value, in_min, in_max, out_min, out_max):
@@ -199,7 +199,7 @@ def map_value(value, in_min, in_max, out_min, out_max):
     return (value - in_min) * (out_max - out_min) // (in_max - in_min) + out_min
 ```
 
-⑤ Define a sub-function to obtain the intensity of rain volume.
+⑤ Definieren einer Subfunktion zur Ermittlung der Intensität der Regenmenge.
 
 ```Python
 def get_rain_percentage():
@@ -208,7 +208,7 @@ def get_rain_percentage():
     return max(0, min(100, percentage)), raw_value 
 ```
 
-⑥ Define a sub-function to obtain the level of rain volume.
+⑥ Definieren einer Subfunktion zur Bestimmung der Regenstufe.
 
 ```Python
 def get_rain_level(percentage):
@@ -224,7 +224,7 @@ def get_rain_level(percentage):
         return "hydrops", 4
 ```
 
-⑦ Define a sub-function to show information of rain volume on the OLED.
+⑦ Definieren einer Subfunktion zur Anzeige der Regeninformationen auf dem OLED.
 
 ```Python
 def display_rain_info():
@@ -243,15 +243,15 @@ def display_rain_info():
     return percentage, level_text
 ```
 
-⑧ Assign the values on the OLED to variables percentage and status.
+⑧ Die auf dem OLED angezeigten Werte Variablen percentage und status zuweisen.
 
 ```Python
 percentage, status = display_rain_info()
 ```
 
-⑨ Judgement statement: if()...elif()...elif()...elif()...else...
+⑨ Entscheidungsstruktur: if()...elif()...elif()...elif()...else...
 
-When the detected rain volume is greater than or equal to 10% but less than 20%, the 5×5LED matrix displays ![Img](./media/ab7.png) and the speaker plays C3 flat tone as a warning.
+Wenn die erkannte Regenmenge größer oder gleich 10% und kleiner als 20% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab7.png) an und der Lautsprecher spielt zur Warnung den Ton C3.
 
 ```Pytho
 if percentage >= 10 and percentage < 20:
@@ -259,7 +259,7 @@ if percentage >= 10 and percentage < 20:
     music.play("C3:1")  # speaker plays C3 tone
 ```
 
-If the detected rain volume is greater than or equal to 20% but less than 40%, the 5×5LED matrix displays ![Img](./media/ab8.png) and the speaker plays C4 tone as a warning.
+Wenn die erkannte Regenmenge größer oder gleich 20% und kleiner als 40% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab8.png) an und der Lautsprecher spielt zur Warnung den Ton C4.
 
 ```Python
 elif percentage >= 20 and percentage < 40:
@@ -267,7 +267,7 @@ elif percentage >= 20 and percentage < 40:
     music.play("C4:1")  # speaker plays C4 tone
 ```
 
-If the detected rain volume is greater than or equal to 40% but less than 60%, the 5×5LED matrix displays ![Img](./media/ab9.png), and the speaker plays C5 sharp tone as a warning.
+Wenn die erkannte Regenmenge größer oder gleich 40% und kleiner als 60% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab9.png) an und der Lautsprecher spielt zur Warnung den Ton C5.
 
 ```Python
 elif percentage >= 40 and percentage < 60:
@@ -275,7 +275,7 @@ elif percentage >= 40 and percentage < 60:
     music.play("C5:1")  # speaker plays C5 tone
 ```
 
-If the detected rain volume is greater than or equal to 60%, the 5×5LED matrix displays ![Img](./media/ab10.png), and the speaker plays B5 sharp tone as a warning.
+Wenn die erkannte Regenmenge größer oder gleich 60% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab10.png) an und der Lautsprecher spielt zur Warnung den Ton B5.
 
 ```Python
 elif percentage >= 60:
@@ -283,47 +283,47 @@ elif percentage >= 60:
     music.play("B5:1")  # speaker plays B5 tone
 ```
 
-Otherwise, the 5×5LED shows nothing with the speaker being quiet.
+Andernfalls zeigt die 5×5-LED-Matrix nichts an und der Lautsprecher bleibt stumm.
 
 ```Python
 display.show(Image("00000:00000:00000:00000:00000"))  # do not display any patterns
 music.reset()  # no tone
 ```
 
-④ Delay 1000ms(1s).
+④ Verzögerung 1000 ms (1 s).
 
 ```Python
 sleep(1000)  # Update every second
 ```
 
-#### 4.3.6.7 Test Result
+#### 4.3.6.7 Testergebnis
 
 ![Img](./media/4top.png)
 
-After wiring up and power on by micro USB cable, connect to external power(6 AA batteries) to ensure sufficient power supply, and click “<span style="color: rgb(255, 76, 65);">Flash</span>” to download the code to micro:bit board.
+Nach dem Verdrahten und dem Einschalten per micro USB-Kabel schließen Sie die externe Stromversorgung (6 AA-Batterien) an, um eine ausreichende Stromversorgung sicherzustellen, und klicken Sie „<span style="color: rgb(255, 76, 65);">Flash</span>“, um den Code auf die micro:bit-Platine herunterzuladen.
 
 ![Img](./media/A128.png)
 
-After uploading test code, press the reset button on the back of micro:bit.
+Nach dem Hochladen des Testcodes drücken Sie die Reset-Taste auf der Rückseite des micro:bit.
 
 ![Img](./media/A455.png)
 
-The OLED shows the detected rain volume in real time. (**<span style="color: rgb(255, 76, 65);">For example: Use a damp hand to touch the detection area of the steam sensor to simulate rain falling</span>**).
+Das OLED zeigt die erkannte Regenmenge in Echtzeit an. (**<span style="color: rgb(255, 76, 65);">Beispiel: Verwenden Sie eine feuchte Hand, um den Detektionsbereich des Regenwasser-Sensors zu berühren, um fallenden Regen zu simulieren</span>**).
 
-If the detected rain volume is greater than or equal to 10% but less than 20%, the 5×5 LED matrix displays ![Img](./media/ab7.png) and the speaker plays C3 flat tone as a warning.
+Wenn die erkannte Regenmenge größer oder gleich 10% und kleiner als 20% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab7.png) an und der Lautsprecher spielt zur Warnung den Ton C3.
 
-If the detected rain volume is greater than or equal to 20% but less than 40%, the 5×5 LED matrix displays ![Img](./media/ab8.png) and the speaker plays C4 tone as a warning.
+Wenn die erkannte Regenmenge größer oder gleich 20% und kleiner als 40% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab8.png) an und der Lautsprecher spielt zur Warnung den Ton C4.
 
-If the detected rain volume is greater than or equal to 40% but less than 60%, the 5×5 LED matrix displays ![Img](./media/ab9.png), and the speaker plays C5 sharp tone as a warning.
+Wenn die erkannte Regenmenge größer oder gleich 40% und kleiner als 60% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab9.png) an und der Lautsprecher spielt zur Warnung den Ton C5.
 
-If the detected rain volume is greater than or equal to 60%, the 5×5 LED matrix displays ![Img](./media/ab10.png), and the speaker plays B5 sharp tone as a warning.
+Wenn die erkannte Regenmenge größer oder gleich 60% ist, zeigt die 5×5-LED-Matrix ![Img](./media/ab10.png) an und der Lautsprecher spielt zur Warnung den Ton B5.
 
-If the detected rain volume is less than 10%, the 5×5 LED shows nothing with the speaker being quiet.
+Wenn die erkannte Regenmenge kleiner als 10% ist, zeigt die 5×5-LED-Matrix nichts an und der Lautsprecher bleibt stumm.
 
 ![Img](./media/dongtu-06.gif)
 
-⚠️ **Note: The building blocks in the experiment are not included in this kit.**
+⚠️ **Hinweis: Die Bausteine im Experiment sind nicht in diesem Kit enthalten.**
 
-<span style="color: rgb(0, 209, 0);">(**Tip:** If no result is observed, please press the reset button of the micro:bit board.)</span>
+<span style="color: rgb(0, 209, 0);">(**Tipp:** Wenn kein Ergebnis angezeigt wird, drücken Sie bitte die Reset-Taste des micro:bit-Boards.)</span>
 
 ![Img](./media/4bottom.png)
