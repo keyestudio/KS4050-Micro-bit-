@@ -50,7 +50,7 @@ Passaggi dettagliati:
 
 Passaggi dettagliati:
 
-1\. Open MakeCode and click ![Img](./media/A806.png)(settings) to enter “**Extensions**”.
+1\. Aprire MakeCode e cliccare ![Img](./media/A806.png) (impostazioni) per accedere a "**Extensions**".
 
 ![Img](./media/A842.png)
 
