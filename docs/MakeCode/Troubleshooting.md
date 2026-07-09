@@ -1,112 +1,112 @@
-## Troubleshooting
+## Solución de problemas
 
-Code fails to download to Micro:bit and MAINTENANCE driver appears.
+El código no se descarga en Micro:bit y aparece la unidad MAINTENANCE.
 
-#### 1. Problem
+#### 1. Problema
 
-Recently, many users encounter the issue that Micro:bit board doesn’t respond when download code.
+Recientemente, muchos usuarios encuentran el problema de que la placa Micro:bit no responde al descargar el código.
 
-If the way you operate is correct, maybe you accidentally press the reset button and enter the Maintenance mode or the firmware is lost due to mis-operation.
+Si la forma en que operas es correcta, quizá hayas pulsado accidentalmente el botón de reinicio e ingresado en el modo Maintenance o el firmware se perdió por una mala operación.
 
-Plug in Micro:bit board, the “**MAINTENANCE**” drive appears, which means the program can’t be downloaded. 
+Conecta la placa Micro:bit, aparece la unidad “**MAINTENANCE**”, lo que significa que no se puede descargar el programa.
 
-MAINTENANCE is shown as below:
+MAINTENANCE se muestra a continuación:
 
 ![Img](./media/158.png)
 
-#### 2. Solution
+#### 2. Solución
 
-(1). Download the **<span style="color: rgb(255, 76, 65);">.hex</span> file** from this page to your computer.
+(1). Descargue el archivo **<span style="color: rgb(255, 76, 65);">.hex</span>** desde esta página a su ordenador.
 
 Download the latest micro:bit firmware-0255: [https://www.microbit.org/get-started/user-guide/firmware/](https://www.microbit.org/get-started/user-guide/firmware/)
 
-**<span style="color: rgb(255, 76, 65);">Nota:</span>** If you do not want to download from this website, we also provide it in our tutorial.
+**<span style="color: rgb(255, 76, 65);">Nota:</span>** Si no desea descargarlo desde este sitio web, también lo proporcionamos en nuestro tutorial.
 
-(2). After the latest firmware(Firmware for V2.20_V2.21.hex) is downloaded, then drag it into the “<span style="color: rgb(255, 76, 65);">MAINTENANCE</span>” to make Micro:bit back to normal mode. <span style="color: rgb(255, 76, 65);">Please select different firmware according to the model of the Micro:bit board. Here, Firmware for V2.20_V2.21 is taken as an example.</span>
+(2). Después de descargar el firmware más reciente (Firmware for V2.20_V2.21.hex), arrástrelo a la unidad “<span style="color: rgb(255, 76, 65);">MAINTENANCE</span>” para que Micro:bit vuelva al modo normal. <span style="color: rgb(255, 76, 65);">Por favor seleccione un firmware diferente según el modelo de la placa Micro:bit. Aquí, Firmware for V2.20_V2.21 se toma como ejemplo.</span>
 
 ![Img](./media/326.png)
 
 ![Img](./media/331.png)
 
-#### 3. Avoid to Enter “MAINTENANCE”
+#### 3. Evitar entrar en “MAINTENANCE”
 
-(1) Make sure the reset button is **not** pressed when plugging the board by USB cable. Many beginners accidentally press the reset button when plugging in the USB cable, so then the firmware flashing mode is enabled (**<span style="color: rgb(255, 76, 65);">a common mistake made by beginners</span>**).
+(1) Asegúrese de que no se presione el botón de reinicio al conectar la placa por el cable USB. Muchos principiantes presionan accidentalmente el botón de reinicio al enchufar el cable USB, por lo que se habilita el modo de flasheo del firmware (**<span style="color: rgb(255, 76, 65);">un error común cometido por principiantes</span>**).
 
 ![Img](./media/228.png)
 
-(2) Do not unplug the cable suddenly during downloading program, otherwise, the firmware will be lost and micro:bit will enter “MAINTENANCE” mode.
+(2) No desconecte el cable de manera repentina durante la descarga del programa; de lo contrario, el firmware se perderá y micro:bit entrará en modo “MAINTENANCE”.
 
-(3) In the experiment, wrong wiring also cause a short circuit or firmware lost.
+(3) En el experimento, un cableado incorrecto también puede causar un cortocircuito o la pérdida del firmware.
 
 #### 4. Download with WebUSB
 
-Having trouble pairing the Micro: bit with WebUSB (/ device/usb/webusb)?
+¿Tiene problemas para emparejar el Micro: bit con WebUSB (/ device/usb/webusb)?
 
 **Step 1: Check cable**
 
-Make sure that your micro:bit is connected to your computer with a micro USB cable. You should see a MICROBIT drive appear in Windows Explorer when it’s connected.
+Asegúrese de que su micro:bit esté conectado a su ordenador con un cable micro USB. Debería ver que aparece una unidad MICROBIT en el Explorador de Windows cuando esté conectada.
 
 ![Img](./media/321.png)
 
-If you can see the MICROBIT, please go to step 2. 
+Si puede ver la unidad MICROBIT, pase al paso 2.
 
-If you can’t:
+Si no puede:
 
-- Make sure that the USB cable is working. Does the cable works on another computer? If not, find a different cable to use. Some cables may only provide a power connection and don’t actually transfer data.
-- Try another USB port on your computer. 
-- Is the cable good but you still can’t see the MICROBIT drive? Hmm, you might have a problem with your micro:bit. Try the additional steps described in the [fault finding](https://support.microbit.org/support/solutions/articles/19000024000-fault-finding-with-a-micro-bit) at microbit.org.
-- If this doesn’t help, you can create a [support ticket](https://support.microbit.org/support/tickets/new) to notify the Micro:bit Foundation of the problem. If you do so, skip the rest of these steps.
+- Asegúrese de que el cable USB funcione. ¿Funciona el cable en otro ordenador? Si no, busque otro cable para usar. Algunos cables pueden proporcionar solo alimentación y en realidad no transfieren datos.
+- Pruebe otro puerto USB en su ordenador.
+- ¿El cable está bien pero aún no puede ver la unidad MICROBIT? Hmm, puede que tenga un problema con su micro:bit. Pruebe los pasos adicionales descritos en el [fault finding](https://support.microbit.org/support/solutions/articles/19000024000-fault-finding-with-a-micro-bit) en microbit.org.
+- Si esto no ayuda, puede crear un [support ticket](https://support.microbit.org/support/tickets/new) para notificar al Micro:bit Foundation sobre el problema. Si lo hace, omita el resto de estos pasos.
 
 **Step 2: Check firmware version**
 
-It’s possible that the firmware version on the micro:bit needs an update. Let’s check:
+Es posible que la versión del firmware en el micro:bit necesite una actualización. Vamos a comprobarlo:
 
-① Go to the MICROBIT drive.
+① Vaya a la unidad MICROBIT.
 
 ![Img](./media/A8491.png)
 
-② Open the DETAILS.TXT file.
+② Abra el archivo DETAILS.TXT.
 
 ![Img](./media/0452.png)
 
-③ Search for relevant information of interface versions and the boot loader in the file.
+③ Busque en el archivo la información relevante sobre las versiones de la interfaz y el cargador de arranque.
 
 ![Img](./media/501.png)
 
-If the version is 0234, 0241, 0243, you need to update the firmware on your micro:bit. Go to Step 3 and follow the upgrade instructions.
+Si la versión es 0234, 0241, 0243, necesita actualizar el firmware en su micro:bit. Vaya al Step 3 y siga las instrucciones de actualización.
 
-If the version is 0249, 0257 or higher, you have the right firmware, just go to step 4.
+Si la versión es 0249, 0257 o superior, tiene el firmware correcto; simplemente vaya al step 4.
 
 **Step 3: Update firmware**
 
-① Disconnect the USB cable and the external power from the micro:bit board.
+① Desconecte el cable USB y la alimentación externa de la placa micro:bit.
 
-② Re-connect the USB cable after pressing and holding the reset button. Once you insert the cable, you can release the reset button. You should now see MAINTENANCE (instead of the MICROBIT) drive. Also, a yellow LED indicator will stay on. 
+② Vuelva a conectar el cable USB después de pulsar y mantener presionado el botón de reinicio. Una vez que inserte el cable, puede soltar el botón de reinicio. Ahora debería ver la unidad MAINTENANCE (en lugar de MICROBIT). Además, el indicador LED amarillo permanecerá encendido.
 
 ![Img](./media/551.png)
 
 ![Img](./media/AAC1.webp)
 
-③. Download firmware .hex file: [https://microbit.org/guide/firmware/](https://microbit.org/guide/firmware/). <span style="color: rgb(255, 76, 65);">Please select different firmware according to the model of the Micro:bit board. Here, Firmware for V2.20_V2.21 is taken as an example.</span>
+③. Descargue el archivo .hex del firmware: [https://microbit.org/guide/firmware/](https://microbit.org/guide/firmware/). <span style="color: rgb(255, 76, 65);">Por favor seleccione un firmware diferente según el modelo de la placa Micro:bit. Aquí, Firmware for V2.20_V2.21 se toma como ejemplo.</span>
 
 ![Img](./media/0629.png)
 
-④ Drag the <span style="color: rgb(255, 76, 65);">.hex</span> file into the **MAINTENANCE** drive.
+④ Arrastre el archivo <span style="color: rgb(255, 76, 65);">.hex</span> a la unidad **MAINTENANCE**.
 
 ![Img](./media/331.png)
 
-⑤ The yellow LED will flash while the <span style="color: rgb(255, 76, 65);">.hex</span> file is copying. After that, the LED will go off and the micro:bit resets. The MAINTENANCE drive now changes to MICROBIT.
+⑤ El LED amarillo parpadeará mientras se copia el archivo <span style="color: rgb(255, 76, 65);">.hex</span>. Después de eso, el LED se apagará y el micro:bit se reiniciará. La unidad MAINTENANCE ahora cambia a MICROBIT.
 
-⑥ The upgrade is complete! You can open the <span style="color: rgb(255, 76, 65);">DETAILS.TXT</span> file to check the firmware version that matches the one of the .hex file you copied.
+⑥ ¡La actualización está completa! Puede abrir el archivo <span style="color: rgb(255, 76, 65);">DETAILS.TXT</span> para comprobar la versión del firmware y verificar que coincide con la del archivo .hex que copió.
 
-If you want to know more about connecting the board, MAINTENANCE Mode, and upgrading the firmware, please refer to [Firmware guide](https://microbit.org/guide/firmware/).
+Si desea saber más sobre cómo conectar la placa, el modo MAINTENANCE y la actualización del firmware, consulte la [Firmware guide](https://microbit.org/guide/firmware/).
 
 **Step 4: Check version of Browser**
 
-WebUSB may require you to update your browser. Check that your browser version matches one of these: Android, Chrome OS, Linux, macOS and Windows 10 Chrome 65+.
+WebUSB puede requerir que actualice su navegador. Compruebe que la versión de su navegador coincida con una de estas: Android, Chrome OS, Linux, macOS y Windows 10 Chrome 65+.
 
 **Step 5: Pair device**
 
-Once you’ve updated the firmware, open the Chrome Browser, go to the editor and click on Pair Device in settings. 
+Una vez que haya actualizado el firmware, abra el navegador Chrome, vaya al editor y haga clic en Pair Device en settings.
 
-See [WebUSB](https://microbit.org/get-started/user-guide/web-usb/) (/ device / usb / webusb) for pairing instructions.
+Consulte [WebUSB](https://microbit.org/get-started/user-guide/web-usb/) (/ device / usb / webusb) para obtener instrucciones de emparejamiento.
